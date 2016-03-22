@@ -8,4 +8,4 @@ The optical scheme consists of the following elements:
 - a watch point showing the intensity of the beam just after propagation through the aperture;
 - a watch point showing the intensity in the far field at 3 m from the aperture (Fresnel number F=0.1).
 
-Another [example](http://alpha.sirepo.com/find-by-name/srw/wavefront/Young's%20Double%20Slit%20Experiment%20(green%20laser%2C%20no%20lens)) replicates the optical scheme of the above example, but a focusing lens is removed.
+Another [example](http://alpha.sirepo.com/find-by-name/srw/wavefront/Young's%20Double%20Slit%20Experiment%20(green%20laser,%20no%20lens)) replicates the optical scheme of the above example, but a focusing lens is removed.
