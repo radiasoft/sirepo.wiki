@@ -1,2 +1,2 @@
 Electron Beam parameters description:
-- `Drift` field - electron beam longitudinal drift [m] to be performed before a required calculation.
+- `Drift` field - electron beam longitudinal drift [m] to be performed before a required calculation. The drift is applied (if != 0) to given lattice parameters (or second order moments) at undulator radiation calculation.
