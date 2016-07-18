@@ -74,7 +74,7 @@ def fixup_old_data(data):
         del data['models']['farFieldPowerDensityReport']['method']
 ```
 
-This example doen't require any changes to the application's jinja tmplate. Instead, the model values will get copied into the existing powerDensityReport model prior to generating the python code.
+This example doen't require any changes to the application's jinja template. Instead, the model values will get copied into the existing powerDensityReport model prior to generating the python code.
 ```
 def generate_parameters_file(data, schema, run_dir=None, run_async=False):
     ...
