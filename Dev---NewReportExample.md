@@ -84,7 +84,7 @@ def generate_parameters_file(data, schema, run_dir=None, run_async=False):
             data['models']['powerDensityReport']['method'] = 2
 ```
 
-Update the sirepo/pkcli/ module for the application to set any final arguments prior to running the simulation. In this case, the same values are used for the powerDensityReport.
+Update the sirepo/pkcli module for the application to set any final arguments prior to running the simulation. In this case, the same values are used for the powerDensityReport.
 
 ```
     ...
