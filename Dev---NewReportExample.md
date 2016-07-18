@@ -1,6 +1,15 @@
 ### Adding a New Report to Sirepo
 
-Create a new model and view in the application schema. In this case, we'll add a new report named farFieldPowerDensityReport to srw-schema.json:
+* Create the model and view definitions in the application schema file.
+* Add the reportPanel directive to the html template used by the angularjs route.
+* Increment the global schema version.
+* Update the application template python module to add the new model data to existing simulation files.
+* Update the application package_data jinja template to use the new model values.
+* Update the application pkcli python module to handle the output produced.
+
+In the example below, we'll add a new report named farFieldPowerDensityReport which has the same fields as the powerDensityReport.
+
+Create a new model and view in the application schema, srw-schema.json:
 ```
 "model": {
   ...
@@ -49,7 +58,7 @@ Add the following to the html template used by the angularjs route. In this case
   </div>
 ```
 
-The schema version number needs to be changed so the web browser will request a new template, rather than using the existing cached template. Increment the version number in package_data/static/json/schema-common.json. Usually setting the current date is enough. If you make multiple changes in a day, add a prefix. ex. 20160717-1
+The schema version number needs to be changed so the web browser will request a new template, rather than using the existing cached template. Increment the version number in package_data/static/json/schema-common.json. Usually setting the current date is enough. If you make multiple changes in a day, add a prefix. ex. 20160717-3
 ```
     "version": "20160717",
 ```
@@ -63,7 +72,7 @@ def fixup_old_data(data):
         del data['models']['farFieldPowerDensityReport']['method']
 ```
 
-Update the sirepo/template modeuls to generate the
+Update the sirepo/template module to generate the
 ```
 def generate_parameters_file(data, schema, run_dir=None, run_async=False):
     ...
@@ -79,7 +88,6 @@ Update the sirepo/pkcli/ module for the application to set any final arguments p
 ```
     elif data['report'] == 'powerDensityReport' or data['report'] == 'farFieldPowerDensityReport':
 ```
-
 
 If the model has new fields which aren't already available in the generated python script, add the new values to the sirepo/package_data/<app>.py.jinja template. The model values are flattened into jinja variables, for example the model value powerDensityReport.verticalRange becomes the value {{ powerDensityReport_verticalRange }} in the jinja template.
 
