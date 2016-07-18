@@ -92,4 +92,4 @@ Update the sirepo/pkcli module for the application to set any final arguments pr
         ...
 ```
 
-If the model has new fields which aren't already available in the generated python script, add the new values to the sirepo/package_data jinja template. The model values are flattened into jinja variables, for example the model value powerDensityReport.verticalRange becomes the value {{ powerDensityReport_verticalRange }} in the jinja template.
+If the model has new fields which aren't already available in the generated python script, add the new values to the sirepo/package_data jinja template. The model values are flattened into jinja variables, for example the model value `powerDensityReport.verticalRange` becomes the value `{{ powerDensityReport_verticalRange }}` in the jinja template.
