@@ -56,7 +56,7 @@ Create a new model and view in the application schema, srw-schema.json:
 Add the following to the html template used by the angularjs route. In this case srw-source.html:
 ```
   <div class="col-md-6 col-xl-4">
-   <div data-report-panel="3d" data-model-name="farFieldPowerDensityReport" }}"></div>
+   <div data-report-panel="3d" data-model-name="farFieldPowerDensityReport"></div>
   </div>
 ```
 
