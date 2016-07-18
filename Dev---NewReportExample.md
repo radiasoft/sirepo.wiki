@@ -87,9 +87,9 @@ def generate_parameters_file(data, schema, run_dir=None, run_async=False):
 Update the sirepo/pkcli/ module for the application to set any final arguments prior to running the simulation. In this case, the same values are used for the powerDensityReport.
 
 ```
-    elif data['report'] == 'powerDensityReport' **or data['report'] == 'farFieldPowerDensityReport'**:
+    ...
+    elif data['report'] == 'powerDensityReport' or data['report'] == 'farFieldPowerDensityReport':
+        ...
 ```
 
 If the model has new fields which aren't already available in the generated python script, add the new values to the sirepo/package_data/<app>.py.jinja template. The model values are flattened into jinja variables, for example the model value powerDensityReport.verticalRange becomes the value {{ powerDensityReport_verticalRange }} in the jinja template.
-
-
