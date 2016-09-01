@@ -1,4 +1,4 @@
-# Backup Sirepo simulations
+# Backup SRW-Sirepo simulations
 
 Currently Sirepo operates with the cookies saved in a browser to identify users, and therefore it's possible that you may lose all your calculations if the browser's cache/cookies were cleaned, or if you use another browser to access the Sirepo server. When the calculations you are doing are important and should be referenced in the future, it's highly recommended to backup your data.
 
