@@ -7,7 +7,7 @@ The best way to backup your calculations is to use JSON exporting feature. JSON 
 Export JSON file:
 --
 - Click the wheel in the top right corner of the page and then click <kbd>Export JSON Data File</kbd>:
-![Export JSON snapshot](images/export_json.png)
+![Export JSON snapshot](images/srw_export.png)
 - If you use tabulated undulator, please download and save the corresponding `magn_meas_*.zip` files.
 - If you use any height profile error `.dat` files, download and save them too.
 
@@ -17,7 +17,8 @@ The exported JSON file can be imported to the same Sirepo server, or even to ano
 - Go to the desired Sirepo server, e.g. https://beta.sirepo.com/light.
 - Go to the expert mode by clicking <kbd>Expert users only</kbd> button.
 - On the simulations list page click <kbd>Import</kbd> button.
-- In the pop-up window click <kbd>Choose File</kbd> button, select the desired JSON file and click <kbd>Import File</kbd> button.
+- In the pop-up window click <kbd>Choose File</kbd>/<kbd>Browse</kbd> button, select the desired JSON file and click <kbd>Import File</kbd> button:
+![Import JSON snapshot](images/srw_import.png)
 - You will be redirected to the page with the imported simulation.
 - Upload your `magn_meas_*.zip` and `.dat` files if you have them.
 
