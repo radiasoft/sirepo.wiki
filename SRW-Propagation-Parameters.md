@@ -1,10 +1,12 @@
+# Propagation Parameters
+
 SRW manages wavefront propagation using so-called "Propagation Parameters":
 
 ![Propagation Parameters](images/propagation_parameters.png)
 
 The propagation parameters are specified for each optical element and drift in both Sirepo and SRW to transform the wavefront to allow better resolution and to achieve the desired field of view at the necessary watch point.
 
-Here is the description of the propagation parameters:
+## Description of the propagation parameters
 
 (format: `[number of column].` `description`)
 
