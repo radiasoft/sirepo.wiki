@@ -1,11 +1,22 @@
-Here is the description of propagation parameters used in Sirepo and SRW for each optical element and drift:
+SRW manages wavefront propagation using so-called "Propagation Parameters":
 
-(format: `[number of column]. description`)
+![Propagation Parameters](images/propagation_parameters.png)
+
+The propagation parameters are specified for each optical element and drift in both Sirepo and SRW to transform the wavefront to allow better resolution and to achieve the desired field of view at the necessary watch point.
+
+Here is the description of the propagation parameters:
+
+(format: `[number of column].` `description`)
 
 1. Auto-Resize (`1`) or not (`0`) Before propagation.
 2. Auto-Resize (`1`) or not (`0`) After propagation.
 3. Relative Precision for propagation with Auto-Resizing (`1.0` is nominal).
-4. Allow (`1`) or not (`0`) for semi-analytical treatment of the quadratic (leading) phase terms at the propagation.
+4. Type of the propagator:
+  - `0 - Standard` - Fresnel (it uses two FFTs);
+  - `1 - Quadratic Term` - with semi-analytical treatment of the quadratic (leading) phase terms (it uses two FFTs);
+  - `2 - Quadratic Term - Special` - special case;
+  - `3 - From Waist` - good for propagation from "waist" over a large distance (it uses one FFT);
+  - `4 - To Waist` - good for propagation to a "waist" (e.g. some 2D focus of an optical system) over some distance (it uses one FFT).
 5. Do any Resizing on Fourier side, using FFT, (`1`) or not (`0`).
 6. Horizontal Range modification factor at Resizing (`1.0` means no modification).
 7. Horizontal Resolution modification factor at Resizing (`1.0` means no modification).
