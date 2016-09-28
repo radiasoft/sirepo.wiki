@@ -16,6 +16,6 @@ In Sirepo we provide two simulations similar to ones in the above-mentioned pape
 | Boron Fiber (CRL with 4 lenses) | [[images/srw_4lenses.png]] | [[images/sirepo_4lenses.png]] |
 
 Dynamical accessing of the optical constants:
-[[images/srw_fiber.png]]
+[[images/srw_fiber.gif]]
 
 Contributors: @DmitrySmalyuk, @mrakitin
