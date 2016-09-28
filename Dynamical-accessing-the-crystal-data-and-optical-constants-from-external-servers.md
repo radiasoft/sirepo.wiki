@@ -7,6 +7,8 @@
  - `Crystal reflecting planes d-spacing [A]` – data is taken directly from the server.
  - `0-th`, `H-th` and `-H-th` Fourier components of the real and imaginary parts of crystal polarizability are taken from the server as well.
 
+![crystal parameters](images/srw_crystal.gif)
+
 ### Accessing Index of Refraction and X-Ray Attenuation Length from http://henke.lbl.gov/optical_constants for some optical elements (e.g., CRL, fiber, etc.):
 - Add a fiber to the beamline.
 - In the drop-down menu make sure `Method of Getting Delta/Attenuation Length` is set to `Server http://henke.lbl.gov` and change the `Material of the CRL` to `B` for the external material, and to `W` for the core – the following parameters will be updated automatically with the data from the server:
