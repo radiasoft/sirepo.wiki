@@ -1,4 +1,4 @@
-### Accessing crystal polarizabilities / susceptibilities X0, Xh (chi-zero, chi-h) for x-ray scattering and Bragg diffraction data from http://x-server.gmca.aps.anl.gov/x0h.html:
+### How to access crystal polarizabilities / susceptibilities X0, Xh (chi-zero, chi-h) for x-ray scattering and Bragg diffraction data from http://x-server.gmca.aps.anl.gov/x0h.html
 
 - At https://beta.sirepo.com/srw#/simulations create a new simulation.
 - Go to the `Beamline` page and place a crystal to it.
@@ -9,7 +9,7 @@
 
 ![crystal parameters](images/srw_crystal.gif)
 
-### Accessing Index of Refraction and X-Ray Attenuation Length from http://henke.lbl.gov/optical_constants for some optical elements (e.g., CRL, fiber, etc.):
+### How to access Index of Refraction and X-Ray Attenuation Length from http://henke.lbl.gov/optical_constants for some optical elements (e.g., CRL, fiber, etc.):
 - Add a fiber to the beamline.
 - In the drop-down menu make sure `Method of Getting Delta/Attenuation Length` is set to `Server http://henke.lbl.gov` and change the `Material of the CRL` to `B` for the external material, and to `W` for the core – the following parameters will be updated automatically with the data from the server:
  - `Refractive Index Decrement of Material` (closest data value for the specified photon energy is taken).
