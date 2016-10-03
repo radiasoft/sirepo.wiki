@@ -15,6 +15,6 @@ In Sirepo we provide two simulations similar to ones in the above-mentioned pape
 | Boron Fiber (CRL with 3 lenses) | [[images/srw_3lenses.png]] | [[images/sirepo_3lenses.png]] |
 | Boron Fiber (CRL with 4 lenses) | [[images/srw_4lenses.png]] | [[images/sirepo_4lenses.png]] |
 
-See [[Dynamical-accessing-the-crystal-data-and-optical-constants-from-external-servers]] for details about automatic accessing the optical constants from http://henke.lbl.gov/optical_constants/.
+See [[Dynamical-access-of-crystal-data-and-optical-constants-from-external-servers]] for details about automatic accessing the optical constants from http://henke.lbl.gov/optical_constants/.
 
 Contributors: @DmitrySmalyuk, @mrakitin
