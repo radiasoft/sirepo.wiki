@@ -1,4 +1,4 @@
-***Synchrotron Radiation Workshop***
+***Synchrotron Radiation Workshop (SRW)***
 
 **SRW Examples**
 * [[Diffraction by an aperture example]]
@@ -11,8 +11,8 @@
 * [[SRW CRL]]
 * [[SRW Crystal]]
 * [[SRW Electron Beam]]
-* [[Phase I task list]]
-* [[Phase I task list]]
+* [[SRW Fiber]]
+* [[SRW Fully Coherent Gaussian Beam]]
 * [[Phase I task list]]
 
 **SRW Developer Docs**
