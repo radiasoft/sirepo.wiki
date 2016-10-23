@@ -13,7 +13,7 @@
 * [[SRW Electron Beam]]
 * [[SRW Fiber]]
 * [[SRW Fully Coherent Gaussian Beam]]
-* [[Phase I task list]]
+* [[SRW Propagation Parameters]]
 
 **SRW Developer Docs**
 * [[Dev NewReportExample]]
