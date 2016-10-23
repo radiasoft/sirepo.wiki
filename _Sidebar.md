@@ -1,12 +1,20 @@
-***Codes***
+***SRW - Synchrotron Radiation Workshop***
 
-**SRW**
+**SRW Examples**
 * [[Phase I task list]]
 * [[Tasks and Key Personnel (R1 2017)]]
 * [[Instructions for the commercialization plan]]
 
+**SRW Inline Docs**
+* [[Backup SRW Sirepo simulations]]
+* [[Phase I task list]]
+* [[Phase I task list]]
+
+**SRW Developer Docs
+* [[Dev NewReportExample]]
+
 **Elegant**
-* [[Tasks and Key Personnel (Dec 2017)]]
+* [[]]
 
 **Warp**
-* [[Digital Data Management Plan Requirement (Required)]]
+* [[]]
