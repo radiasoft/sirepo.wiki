@@ -14,6 +14,13 @@
 * [[SRW Fully Coherent Gaussian Beam]]
 * [[SRW Propagation Parameters]]
 
+**SRW on YouTube**
+* [Getting Started](https://www.youtube.com/watch?v=1hhivULQwOM)
+* [Sharing Simulations - pt 1](https://www.youtube.com/watch?v=Ioa7TZ3PkGc)
+* [Sharing Simulations - pt 2](https://www.youtube.com/watch?v=DJBCrmB7Kc0)
+* [Crystal Database at ANL](https://www.youtube.com/watch?v=r6JEAUXfJoI)
+* [CRL Database at LBNL](https://www.youtube.com/watch?v=d0Vxj8yYZQA)
+
 **SRW Developer Docs**
 * [[Dev NewReportExample]]
 * [[ManualAlphaTest]]
