@@ -24,6 +24,7 @@
 **SRW Developer Docs**
 * [[Dev NewReportExample]]
 * [[ManualAlphaTest]]
+* [[OAuth-Login]]
 
 **Elegant**
 * [[]]
