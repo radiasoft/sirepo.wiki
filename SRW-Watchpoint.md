@@ -1,0 +1,1 @@
+The Watchpoint element is used to observe the intensity distribution at the specified distance from the source. It can also be used to introduce an auxiliary drift.
