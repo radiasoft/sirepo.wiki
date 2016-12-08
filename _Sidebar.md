@@ -18,6 +18,7 @@
 * [[SRW Crystal]]
 * [[SRW Fiber]]
 * [[SRW Aperture]]
+* [[SRW Watchpoint]]
 * [[SRW Electron Beam]]
 * [[SRW Fully Coherent Gaussian Beam]]
 * [[SRW Propagation Parameters]]
