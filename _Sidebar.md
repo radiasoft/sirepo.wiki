@@ -13,7 +13,7 @@
 
 **SRW features**
 * [[Dynamical access of crystal data and optical constants from external servers]]
-* [[Backup SRW Sirepo simulations]]
+* [[Exchange & Backup SRW Sirepo simulations]]
 * [[Authentication]]
 
 **SRW Inline Docs**
