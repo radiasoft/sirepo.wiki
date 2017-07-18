@@ -1,6 +1,7 @@
-A user can use the GitHub credentials to authenticate a Sirepo server if the authentication feature is enabled and configured on that server. The user will benefit from accessing all the simulation from any browser - the simulation will never be lost if the browser's cache is cleaned, or the user will use another browser.
+A user can use the GitHub credentials to authenticate a Sirepo server if the authentication feature is enabled and configured on that server. The user will benefit from accessing all his/her simulations from any browser - the simulation will never be lost if the browser's cache is cleaned, or if the user uses another browser.
 
-Steps to authenticate:
+### Steps to authenticate:
+----
 - Go to a server, e.g., https://beta.sirepo.com.
 - Select SRW by clicking <kbd>SRW</kbd> button.
 - On the opened SRW main page click <kbd>Expert users only</kbd>.
