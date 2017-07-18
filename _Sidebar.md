@@ -10,8 +10,11 @@
 **SRW Examples**
 * [[Young's Double Slit Experiment examples]]
 * [[Diffraction by an aperture example]]
+
+**SRW features**
 * [[Dynamical access of crystal data and optical constants from external servers]]
 * [[Backup SRW Sirepo simulations]]
+* [[Authentication]]
 
 **SRW Inline Docs**
 * [[SRW CRL]]
@@ -36,6 +39,3 @@
 
 **Warp**
 * [[Add contents]]
-
-**Authentication**
-* [[Authentication]]
