@@ -30,11 +30,13 @@ height profiles and magnetic measurements data for the tabulated undulator,
 which cannot be exported as a single Python file. For that purpose, we
 implemented exporting of a zip-archive with Python, JSON and all related data
 files &mdash; <kbd>Export as Zip</kbd> menu item:
-![](images/exchange/drop_down_menu.png) 
+
+![](images/exchange/drop_down_menu.png)
 
 Also, an advanced exporting feature of a self-extracting simulation in HTML
 format was implemented &mdash; <kbd>Self-Extracting Simulation</kbd> menu item 
 to allow a one-click importing to a remote server:
+
 ![](images/exchange/self_extracting_simulation.png)
 
 To provide a robust mechanism for sharing the simulations across multiple
@@ -44,18 +46,18 @@ importing of the standardly formatted "Virtual Beamline" Python scripts as
 well as previously exported JSON files. When the user attempts to import 
 a Python script, optional command-line arguments could be provided 
 (for instance, to select the desired beamline layout to import):
+
 ![](images/exchange/import_simulations.png)
+
 Import of a previously exported simulation in a form of a zip-archive
 can be performed in the same manner.
 
-## Steps to backup your simulations:
+## Steps to backup your simulations
 ### Exporting:
---
 The best way to backup your calculations is to use zip-archive exporting feature.
 - Go to the simulations list page, click on the simulation to save and press <kbd>Export as Zip</kbd>.
 
 ### Importing:
---
 The exported zip-file can be imported to the same Sirepo server, or even to another server, which provides a great way 
 to transfer simulations between the servers.
 - Go to the desired Sirepo server, e.g. https://beta.sirepo.com/light.
@@ -66,6 +68,5 @@ file) and click <kbd>Import File</kbd> button:
 - You will be redirected to the page with the imported simulation.
 
 ### Notes:
---
 - Export to Python may be useful, but there is no 100% guarantee that you will import it back to Sirepo correctly since
 the names of optical elements will be replaced by default values and some parameters may be processed incorrectly.
