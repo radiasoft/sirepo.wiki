@@ -1,4 +1,13 @@
-A user can use the GitHub credentials to authenticate a Sirepo server if the authentication feature is enabled and configured on that server. The user will benefit from accessing all his/her simulations from any browser - the simulation will never be lost if the browser's cache is cleaned, or if the user uses another browser.
+### Motivation:
+----
+By default, Sirepo identifies users by the cookies saved in a browser, and therefore it is possible that you may lose
+all your calculations if the browser's cache/cookies were cleaned, or if you use another browser to access the Sirepo 
+server. When the calculations you are doing are important and should be referenced in the future, it is highly 
+recommended to log in the Sirepo server and to [backup your data](Backup-SRW-Sirepo-simulations).
+
+A user can use the GitHub credentials to authenticate at a Sirepo server if the authentication feature is enabled and 
+configured on that server. The user will benefit from accessing all his/her simulations from any browser &mdash; the 
+simulation will never be lost if the browser's cache is cleaned, or if the user switches to another browser.
 
 ### Steps to authenticate:
 ----
