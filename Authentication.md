@@ -11,5 +11,6 @@ A user can use the GitHub credentials to authenticate a Sirepo server if the aut
 ![GitHub auth page](images/auth/github_auth_page.png)
 - If you use the two-factor authentication (2FA), then you will be asked to enter your code:
 ![Two-factor authentication](images/auth/2FA.png)
-- You are all set - your GitHub icon should appear instead of the anonymous user icon:
+- You are all set &mdash; your GitHub icon should appear instead of the anonymous user icon:
 ![Authenticated](images/auth/authenticated.png)
+All saved simulations should appear.
