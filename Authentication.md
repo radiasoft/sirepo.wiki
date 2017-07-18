@@ -5,6 +5,11 @@ A user can use the GitHub credentials to authenticate a Sirepo server if the aut
 - Go to a server, e.g., https://beta.sirepo.com.
 - Select SRW by clicking <kbd>SRW</kbd> button.
 - On the opened SRW main page click <kbd>Expert users only</kbd>.
-- In the upper-right corner click on the user icon, and click <kbd>Sign in with GitHub</kbd> button.
-- On the next page you will be required to enter GitHub login/password. If you use the 2-factor authentication, then you will be asked to enter your code.
-- You are all set - your GitHub icon should appear instead of the anonymous user icon.
+- In the upper-right corner click on the user icon, and click <kbd>Sign in with GitHub</kbd> button:
+![Sign in with GitHub](images/auth/sign_in_with_github.png)
+- On the next page you will be required to enter GitHub login/password:
+![GitHub auth page](images/auth/github_auth_page.png)
+- If you use the two-factor authentication (2FA), then you will be asked to enter your code:
+![Two-factor authentication](images/auth/2FA.png)
+- You are all set - your GitHub icon should appear instead of the anonymous user icon:
+![Authenticated](images/auth/authenticated.png)
