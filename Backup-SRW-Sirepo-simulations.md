@@ -11,14 +11,18 @@ which can then be specialized to implement more sophisticated simulations &mdash
 for example, capabilities that the GUI does not yet support. The same menu
 provides a way to export a Python script used for execution of the report &mdash;
 <kbd>Export Python File</kbd> menu item:
-![](images/exchange/download_menu.png) 
+
+![](images/exchange/download_menu.png)
+
 This allows the end user to run an SRW simulation
 from the command line. Hence, the expert user is benefitted by the GUI just as much as
 the novice user, and the GUI never inhibits or limits what an X-ray scientist can do with SRW.
 
 As an accompanying tool, we have implemented exporting of the JSON files, which fully describe the
 simulation &mdash; <kbd>Export JSON Data File</kbd> menu item:
+
 ![](images/exchange/cog_wheel_menu.png) 
+
 This assures portability of Sirepo simulations.
 
 In many cases SRW simulations involve additional files, e.g. mirror
