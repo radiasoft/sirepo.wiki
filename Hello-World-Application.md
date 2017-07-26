@@ -93,7 +93,7 @@ When a new simulation is created, the default-data.json file contains the initia
 
 Next we'll need the javascript application which contains a angularjs controller for the source page and the application header.
 
-`package_data/static/js/myapp.js`
+`sirepo/package_data/static/js/myapp.js`
 ```javascript
 'use strict';
 
@@ -158,18 +158,146 @@ SIREPO.app.directive('appHeader', function(appState, panelState) {
 
 The myapp.js refers to the myapp-source.html file for the definition of the "Source" page.
 
-`package_data/static/html/myapp-source.html`
+`sirepo/package_data/static/html/myapp-source.html`
 ```html
 <div class="container-fluid">
   <div class="row">
     <div class="col-md-6">
-        <div data-basic-editor-panel="" data-view-name="dog" data-parent-controller="source"></div>
+        <div data-basic-editor-panel="" data-view-name="dog"></div>
     </div>
     <div class="col-md-6">
       <div data-report-panel="parameter" data-model-name="dogReport"></div>
     </div>
   </div>
 </div>
+```
+The myapp-source.html will arrange the dog editor and report.
+***
+[[images/hello-world-myapp.png]]
+***
+The server components are comprised of the application code generator (template/myapp.py) and the executor (pkcli/myapp.py).
+`sirepo/template/myapp.py`
+```python
+# -*- coding: utf-8 -*-
+u"""Myapp execution template.
+
+:copyright: Copyright (c) 2017 RadiaSoft LLC.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
+
+from __future__ import absolute_import, division, print_function
+from pykern import pkcollections
+from pykern import pkio
+from pykern import pkjinja
+from pykern.pkdebug import pkdc, pkdp
+from sirepo.template import template_common
+
+SIM_TYPE = 'myapp'
+
+def copy_related_files(data, source_path, target_path):
+    pass
+
+
+def fixup_old_data(data):
+    pass
+
+
+def lib_files(data, source_lib):
+    return []
+
+
+def models_related_to_report(data):
+    r = data['report']
+    return [
+        r,
+        'dog',
+    ]
+
+
+def new_simulation(data, new_simulation_data):
+    pass
+
+
+def prepare_aux_files(run_dir, data):
+    pass
+
+
+def prepare_for_client(data):
+    return data
+
+
+def prepare_for_save(data):
+    return data
+
+
+def python_source_for_model(data, model):
+    return ''
+
+
+def resource_files():
+    return []
+
+
+def write_parameters(data, schema, run_dir, is_parallel):
+    pkio.write_text(
+        run_dir.join(template_common.PARAMETERS_PYTHON_FILE),
+        '# python code goes here\n'
+    )
+```
+`sirepo/template/myapp.py`
+```python
+# -*- coding: utf-8 -*-
+"""Wrapper to run myapp from the command line.
+
+:copyright: Copyright (c) 2017 RadiaSoft LLC.  All Rights Reserved.
+:license: http://www.apache.org/licenses/LICENSE-2.0.html
+"""
+from __future__ import absolute_import, division, print_function
+from pykern import pkio
+from pykern.pkdebug import pkdp, pkdc
+from sirepo import simulation_db
+from sirepo.template import template_common
+import sirepo.template.myapp as template
+
+_SCHEMA = simulation_db.get_schema(template.SIM_TYPE)
+
+def run(cfg_dir):
+    data = simulation_db.read_json(template_common.INPUT_BASE_NAME)
+    dog = data.models.dog
+    report = data['models'][data['report']]
+    res = {
+        'title': 'Dog Height/Weight',
+        'x_range': [0, 1],
+        'y_label': 'y label',
+        'x_label': 'x label',
+        'x_points': [0, 1],
+        'points': [
+            [dog.height, dog.height],
+            [dog.weight, dog.weight],
+        ],
+        'y_range': [0, max(dog.height, dog.weight)],
+        'y1_title': _SCHEMA['model']['dog']['height'][0],
+        'y2_title': _SCHEMA['model']['dog']['weight'][0],
+    }
+    simulation_db.write_result(res)
+```
+
+Now the application is ready to be added to the sirepo configuration files:
+`sirepo/feature_config.py`
+```python
+...
+#: All possible codes
+_ALL_CODES = ('srw', 'warppba', 'elegant', 'shadow', 'hellweg', 'warpvnd', 'myapp')
+```
+
+`sirepo/package_data/static/json/schema-common.json`
+```javascript
+    "appInfo": {
+        "myapp": {
+            "longName": "MyApp",
+            "shortName": "MyApp"
+        },
+    ...
 ```
 
 
