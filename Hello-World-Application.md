@@ -176,6 +176,7 @@ The myapp-source.html will arrange the dog editor and report.
 [[images/hello-world-myapp.png]]
 ***
 The server components are comprised of the application code generator (template/myapp.py) and the executor (pkcli/myapp.py).
+
 `sirepo/template/myapp.py`
 ```python
 # -*- coding: utf-8 -*-
@@ -244,6 +245,7 @@ def write_parameters(data, schema, run_dir, is_parallel):
         '# python code goes here\n'
     )
 ```
+
 `sirepo/template/myapp.py`
 ```python
 # -*- coding: utf-8 -*-
@@ -283,6 +285,7 @@ def run(cfg_dir):
 ```
 
 Now the application is ready to be added to the sirepo configuration files:
+
 `sirepo/feature_config.py`
 ```python
 ...
@@ -300,5 +303,10 @@ _ALL_CODES = ('srw', 'warppba', 'elegant', 'shadow', 'hellweg', 'warpvnd', 'myap
     ...
 ```
 
+The app is ready to run. Start the sirepo server from the command line:
+
+`$ sirepo service http`
+
+Then open your web browser [http://localhost:8000/myapp](http://localhost:8000/myapp)
 
 
