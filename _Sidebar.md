@@ -30,7 +30,7 @@
 * [[SRW Propagation Parameters]]
 
 **SRW Developer Docs**
-* [[Creating a new sirepo application]]
+* [[Hello World Application]]
 * [[Dev NewReportExample]]
 * [[ManualAlphaTest]]
 * [[OAuth-Login]]
