@@ -246,7 +246,7 @@ def write_parameters(data, schema, run_dir, is_parallel):
     )
 ```
 
-`sirepo/template/myapp.py`
+`sirepo/pkcli/myapp.py`
 ```python
 # -*- coding: utf-8 -*-
 """Wrapper to run myapp from the command line.
