@@ -91,7 +91,7 @@ When a new simulation is created, the default-data.json file contains the initia
 }
 ```
 
-Next we'll need the javascript application which contains a angularjs controller for the source page and the application header.
+Next we'll need the javascript application which contains an angularjs controller for the source page and the application header.
 
 `sirepo/package_data/static/js/myapp.js`
 ```javascript
