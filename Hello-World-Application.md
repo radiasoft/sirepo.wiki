@@ -21,13 +21,7 @@ First, create the schema for the application. The myapp schema contains a model 
             "height": ["Height [cm]", "Float", null, "Distance from front paws to withers"],
             "weight": ["Weight [lbs]", "Float"]
         },
-        "dogReport": {},
-        "simulation": {
-            "name": ["Name", "String"]
-        },
-        "simulationFolder": {
-            "name": ["Folder Name", "String"]
-        }
+        "dogReport": {}
     },
     "view": {
         "dog": {
