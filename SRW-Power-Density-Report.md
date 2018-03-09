@@ -1,0 +1,1 @@
+This report gives the total power over all energies on a rectangular aperture.
