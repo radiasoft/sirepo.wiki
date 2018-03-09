@@ -1,0 +1,1 @@
+The Flux report gives the distribution of selected [Stokes parameters](https://en.wikipedia.org/wiki/Stokes_parameters) on an aperture.  The flux is computed in SRW with the function CalcStokesUR.  A single electron computation is done via wave propagation.  The result is then convolved with the electron beam distribution.
