@@ -62,4 +62,4 @@ On the server side, the template/srw.py module uses the schema and a jinja templ
     ['wm_fni', 's', '{{multiElectronAnimationFilename}}', 'file name for saving propagated multi-e intensity distribution vs horizontal and vertical position'],
 ```
 
-[View the GitHub commit with this change.](https://github.com/radiasoft/sirepo/commit/2c2a489eb2581df2153b501e4268a2aae453461c#diff-62f6de4d68a9af785ebe1c832c8b1dd1)
+[View the GitHub commit with this change.](https://github.com/radiasoft/sirepo/commit/2c2a489eb2581df2153b501e4268a2aae453461c)
