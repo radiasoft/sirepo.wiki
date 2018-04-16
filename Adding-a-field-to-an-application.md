@@ -1,5 +1,3 @@
-# Adding a field to an application
-
 In this example, we'll add the "Use Numerical Integration Method" field to the Partially Coherent Intensity Report in the SRW application. The field is a boolean (0, 1) and should be shown on the main editor page for the report. Selecting the toggle should set this flag in the generated code:
 
 ```
