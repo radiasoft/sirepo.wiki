@@ -31,6 +31,7 @@
 
 **SRW Developer Docs**
 * [[Hello World Application]]
+* [[Adding a field to an application]]
 * [[Dev NewReportExample]]
 * [[ManualAlphaTest]]
 * [[OAuth-Login]]
