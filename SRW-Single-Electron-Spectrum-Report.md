@@ -1,0 +1,1 @@
+Single electron spectrum report gives the energy spectrum for single electron emission through a small slit at 20 m (default).
