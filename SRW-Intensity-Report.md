@@ -1,0 +1,1 @@
+The intensity report gives photon intensity distribution for a fixed energy value.
