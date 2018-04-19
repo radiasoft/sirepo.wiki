@@ -7,7 +7,7 @@ Sirepo runs on Linux. We use [Vagrant](https://www.vagrantup.com)
 and [VirtualBox](https://www.virtualbox.org). You will need to install
 Vagrant/Virtualbox manually before doing anything below.
 
-We deploy using[Docker](https://hub.docker.com/r/radiasoft/sirepo/).
+We deploy using [Docker](https://hub.docker.com/r/radiasoft/sirepo/).
 
 We rely heavily on a simple curl installer structure in our
 [download repo](https://github.com/radiasoft/download). If you are not
