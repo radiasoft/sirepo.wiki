@@ -6,18 +6,27 @@ In this example, we'll add the "Use Numerical Integration Method" field to the P
 
 Adding the field requires updating the `srw-schema.json` file which contains the field definition of the models (ex. electronBeam, undulator, intensityReport), and the field layout of the views (model editors). The schema is used on both the client (javascript) and on the server (python).
 
-In the `srw-schema.json`, we'll add the "integrationMethod" field below. The parameters are (field-name: [label, field-type, default-value, help-text]).
+In the `srw-schema.json`, we'll add the "MultiElectronIntegrationMethod" enum and the "integrationMethod" field below. The parameters are (field-name: [label, field-type, default-value, help-text]).
 
 ```
-"multiElectronAnimation": {
-    "stokesParameter": ["Representation of Stokes Parameters", "StokesParameter", "0"],
-    "numberOfMacroElectrons": ["Number of Macro-Electrons", "Integer", 100000, "Number of macro-electrons (coherent wavefronts) for calculation of multi-electron wavefront propagation"],
-+   "integrationMethod": ["Use Numerical Integration Method", "Boolean", "0", "If selected, integrate numerically only over e-beam energy spread and use convolution to treat transverse emittance. Otherwise use no approximation (standard 5D integration method)"],
-    "intensityPlotsWidth": ["Maximum Plot Width [pixels]", "IntensityPlotsWidth", "0"],
-    "intensityPlotsScale": ["Plot Scale", "IntensityPlotsScale", "linear"],
-    "photonEnergyBandWidth": ["Photon Energy Band Width [eV]", "Float", 0],
-    "colorMap": ["Color Map", "ColorMap", "grayscale"]
-},
+"enum": {
+    ...
++   "MultiElectronIntegrationMethod": [
++       ["0", "No approximation (use the standard 5D integration method)"],
++       ["1", "Integrate numerically only over e-beam energy spread and use convolution to treat transverse emittance"]
++   ],
+
+"model": {
+    ...
+    "multiElectronAnimation": {
+        "stokesParameter": ["Representation of Stokes Parameters", "StokesParameter", "0"],
+        "numberOfMacroElectrons": ["Number of Macro-Electrons", "Integer", 100000, "Number of macro-electrons (coherent wavefronts) for calculation of multi-electron wavefront propagation"],
++       "integrationMethod": ["Use Numerical Integration Method", "MultiElectronIntegrationMethod", "0"],
+        "intensityPlotsWidth": ["Maximum Plot Width [pixels]", "IntensityPlotsWidth", "0"],
+        "intensityPlotsScale": ["Plot Scale", "IntensityPlotsScale", "linear"],
+        "photonEnergyBandWidth": ["Photon Energy Band Width [eV]", "Float", 0],
+        "colorMap": ["Color Map", "ColorMap", "grayscale"]
+    },
 ```
 
 Also in `srw-schema.json`, we'll add the "integrationMethod" field to the multiElectronAnimation view. The "advanced" section contains the fields which appear when the pencil icon is selected for the report. In this case, there are three tabs, named Main, Scale and Other. We'll add the "integrationMethod" after the "numberOfMacroElectrons" fields on the Main tab.
