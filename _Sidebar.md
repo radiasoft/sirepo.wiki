@@ -30,17 +30,9 @@
 * [[SRW Propagation Parameters]]
 
 **SRW Developer Docs**
+* [[Development]]
 * [[Hello World Application]]
 * [[Adding a field to an application]]
 * [[Dev NewReportExample]]
 * [[ManualAlphaTest]]
 * [[OAuth-Login]]
-
-**SHADOW3**
-* [[Add contents]]
-
-**Elegant**
-* [[Add contents]]
-
-**Warp**
-* [[Add contents]]
