@@ -24,7 +24,6 @@
 * [[SRW Watchpoint]]
 * [[SRW Grating]]
 * [[SRW Spherical Mirror]]
-* [[SRW Elliptical Mirror]]
 * [[SRW Electron Beam]]
 * [[SRW Fully Coherent Gaussian Beam]]
 * [[SRW Propagation Parameters]]
