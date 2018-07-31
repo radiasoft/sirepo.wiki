@@ -167,7 +167,7 @@ The myapp.js refers to the myapp-source.html file for the definition of the "Sou
 ```
 The myapp-source.html will arrange the dog editor and report.
 ***
-[[images/hello-world-myapp.png]]
+[[images/hello-world-myapp2.png]]
 ***
 The server components are comprised of the application code generator (template/myapp.py) and the executor (pkcli/myapp.py).
 
