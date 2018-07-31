@@ -1,7 +1,6 @@
 # Creating a new sirepo application
 
-Let's add a new sirepo app, named "myapp".  Full source for the application can be found in the sirepo branch 
-[hello-world](https://github.com/radiasoft/sirepo/tree/hello-world).
+Let's add a new sirepo app, named "myapp".  Full source for the application can be found in the [master sirepo branch](https://github.com/radiasoft/sirepo/).
 
 First, create the schema for the application. The myapp schema contains a model named "dog" with a few basic attributes.
 
