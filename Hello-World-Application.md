@@ -8,6 +8,14 @@ First, create the schema for the application. The myapp schema contains a model 
 `sirepo/package_data/static/json/myapp-schema.json`
 ```javascript
  {
+    "localRoutes": {
+        "source": {
+            "config": {
+                "controller": "MyAppSourceController as source",
+                "templateUrl": "/static/html/myapp-source.html"
+            }
+        }
+    },
     "enum": {
         "Gender": [
             ["male", "Male"],
@@ -94,20 +102,27 @@ Next we'll need the javascript application which contains an angularjs controlle
 var srlog = SIREPO.srlog;
 var srdbg = SIREPO.srdbg;
 
-SIREPO.app.config(function($routeProvider, localRoutesProvider) {
+SIREPO.app.config(function() {
     if (SIREPO.IS_LOGGED_OUT) {
         return;
     }
-    var localRoutes = localRoutesProvider.$get();
-    $routeProvider
-        .when(localRoutes.source, {
-            controller: 'MyAppSourceController as source',
-            templateUrl: '/static/html/myapp-source.html' + SIREPO.SOURCE_CACHE_KEY,
-        });
+    SIREPO.addRoutes(SIREPO.APP_SCHEMA.localRoutes);
 });
 
 SIREPO.app.controller('MyAppSourceController', function () {
     var self = this;
+});
+
+SIREPO.app.directive('appFooter', function() {
+    return {
+        restrict: 'A',
+        scope: {
+            nav: '=appFooter',
+        },
+        template: [
+            '<div data-common-footer="nav"></div>',
+        ].join(''),
+    };
 });
 
 SIREPO.app.directive('appHeader', function(appState, panelState) {
@@ -191,7 +206,7 @@ def python_source_for_model(data, model):
     return ''
 
 
-def write_parameters(data, schema, run_dir, is_parallel):
+def write_parameters(data, run_dir, is_parallel):
     pkio.write_text(
         run_dir.join(template_common.PARAMETERS_PYTHON_FILE),
         '# python code goes here\n'
@@ -246,8 +261,8 @@ Now the application is ready to be added to the sirepo configuration files:
 `sirepo/feature_config.py`
 ```python
 ...
-#: All possible codes
-_ALL_CODES = ('srw', 'warppba', 'elegant', 'shadow', 'hellweg', 'warpvnd', 'myapp')
+#: Codes on dev and alpha:
+_DEV_CODES = ('myapp', )
 ```
 
 `sirepo/package_data/static/json/schema-common.json`
