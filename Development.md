@@ -122,8 +122,39 @@ Vagrant instance with:
 ```sh
 $ radia_run code pyOPALTools trilinos opal
 ```
-
 ## Full Stack Development
+
+The `sirepo service http` setup is used for basic application development.
+However, if you want to test the full stack workflow, you'll need to start
+all the support processes and configure your servers.
+
+Make sure Docker is setup on your Fedora VM:
+
+```sh
+radia_run redhat-docker
+```
+
+Set up a few environment variables:
+
+```sh
+export PYKERN_PKDEBUG_REDIRECT_LOGGING=1 PYKERN_PKDEBUG_WANT_PID_TIME=1
+# this makes it faster for the server to start the first time.
+docker pull radiasoft/sirepo:dev
+```
+
+Then run each of the following commands in separate windows:
+
+```sh
+SIREPO_RUNNER_JOB_CLASS=docker sirepo service uwsgi
+sirepo service nginx_proxy
+```
+
+[nginx](http://nginx.org) will listen on port 8080 so you can browse
+Sirepo at [http://localhost:8080](http://localhost:8080). The
+middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
+will start on port 8000.
+
+## Full Stack Development [deprecated]
 
 The `sirepo service http` setup is used for basic application development.
 However, if you want to test the full stack workflow, you'll need to start
