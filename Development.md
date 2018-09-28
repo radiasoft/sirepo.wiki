@@ -134,7 +134,11 @@ Make sure Docker is setup on your Fedora VM:
 radia_run redhat-docker
 ```
 
-Set up a few environment variables:
+This will install Docker with a TLS configuration. In dev, 
+[sirepo.runner.docker._init_dev_hosts will get the TLS cert](https://github.com/radiasoft/sirepo/blob/b5f841678193e82e43231235995bcc33786d4b95/sirepo/runner/docker.py#L478)
+via sudo. This only works in a vagrant environment.
+
+Set up a few environment variables to improve logging:
 
 ```sh
 export PYKERN_PKDEBUG_REDIRECT_LOGGING=1 PYKERN_PKDEBUG_WANT_PID_TIME=1
