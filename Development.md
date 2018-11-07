@@ -105,24 +105,25 @@ run the [sirepo-dev installer](https://github.com/radiasoft/download/blob/master
 $ vagrant ssh
 $ curl radia.run | bash -s sirepo-dev
 ```
+This installs all the codes used by sirepo, and it's fully automatic so
+go have lunch, and it will be done.
 
-This installs most codes you might need, and it's fully automatic so
-go have lunch, and it will be done.  At this point, you will have a
-sirepo development environment and can type:
+## Single Server Execution
 
-$ cd ~/src/radiasoft/sirepo
-$ sirepo service http
-
-## Extra Codes
-
-Not all the codes install automatically at this time. We install
-elegant, rslinac, and Shadow, SRW. You can install OPAL inside the
-Vagrant instance with:
+Once installed by one of the methods above, you will have a
+sirepo development environment. To run sirepo locally, run:
 
 ```sh
-$ radia_run code pyOPALTools trilinos opal
+$ cd ~/src/radiasoft/sirepo
+$ sirepo service http
 ```
-## Full Stack Development
+
+Vagrant sets up a private network. You can access the server at
+[http://v.radia.run:8000](http://v.radia.run:8000). However, some
+networks block resolutions to private internet addresses so you
+may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
+
+## Full Stack Development (docker -- not quite working)
 
 The `sirepo service http` setup is used for basic application development.
 However, if you want to test the full stack workflow, you'll need to start
@@ -158,7 +159,7 @@ Sirepo at [http://localhost:8080](http://localhost:8080). The
 middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
 will start on port 8000.
 
-## Full Stack Development [deprecated]
+## Full Stack Development (celery)
 
 The `sirepo service http` setup is used for basic application development.
 However, if you want to test the full stack workflow, you'll need to start
