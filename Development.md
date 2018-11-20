@@ -18,6 +18,8 @@ mentioned below.
 If you use a Mac, read on. Otherwise, skip to [PC Install](#pc-install).
 We use Macs so they are the best supported.
 
+Once installed, [run the server](#single-server-execution).
+
 ## Mac Install
 
 Once Vagrant is installed, run the [vagrant-sirepo-dev installer](https://github.com/radiasoft/download/blob/master/installers/vagrant-sirepo-dev/radiasoft-download.sh) on your Mac:
@@ -32,11 +34,20 @@ vagrant ssh
 The directory doesn't need to be named "v", but that's the hostname of the VM
 so we find it convenient to name it the same.
 
+The `vagrant_dev_no_nfs_src=1` turns off sharing `~/src` between the
+host (Mac) and guest (VM). This depends on how your develop. If you would like
+to use an IDE like PyCharm, you might want to share `~/src` with the VM. This
+way you can edit files locally on your Mac. (If you do this, you may want to have a
+symlink on your mac from `/home/vagrant` to `/Users/<your-user>` so that you can
+directly reference file names in error messages output by sirepo).
+
 The host defaults to `v.radia.run` (ip 10.10.10.10). You can also specify one after `vagrant-sirepo-dev`, e.g.
 
 ```sh
 curl radia.run | bash -s vagrant-sirepo-dev my-host.example.com
 ```
+
+Next step: [Single Server Execution](#single-server-execution).
 
 ## PC Install
 
@@ -108,6 +119,8 @@ $ curl radia.run | bash -s sirepo-dev
 This installs all the codes used by sirepo, and it's fully automatic so
 go have lunch, and it will be done.
 
+Next step: [Single Server Execution](#single-server-execution).
+
 ## Single Server Execution
 
 Once installed by one of the methods above, you will have a
@@ -123,6 +136,18 @@ Vagrant sets up a private network. You can access the server at
 networks block resolutions to private internet addresses so you
 may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
+## Codeless Server Execution
+
+You can run Sirepo without any of the scientific codes it supports
+by running the server this way:
+
+```sh
+$ SIREPO_FEATURE_CONFIG_SIM_TYPES=myapp sirepo service http
+```
+
+This runs the demo app, which is probably at one of these
+links: http://localhost:8000/myapp or http://v.radia.run:8000/myapp
+
 ## Full Stack Development (docker -- not quite working)
 
 The `sirepo service http` setup is used for basic application development.
@@ -135,7 +160,7 @@ Make sure Docker is setup on your Fedora VM:
 radia_run redhat-docker
 ```
 
-This will install Docker with a TLS configuration. In dev, 
+This will install Docker with a TLS configuration. In dev,
 [sirepo.runner.docker._init_dev_hosts will get the TLS cert](https://github.com/radiasoft/sirepo/blob/b5f841678193e82e43231235995bcc33786d4b95/sirepo/runner/docker.py#L478)
 via sudo. This only works in a vagrant environment.
 
