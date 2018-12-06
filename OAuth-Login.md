@@ -1,7 +1,7 @@
 OAuth support is controlled by three config/environment variables:
 
 ```
-export 'SIREPO_FEATURE_CONFIG_API_MODULES=oauth'
+export SIREPO_FEATURE_CONFIG_API_MODULES=oauth
 export 'SIREPO_OAUTH_GITHUB_KEY=<github app client id>'
 export 'SIREPO_OAUTH_GITHUB_SECRET=<github app client secret>'
 ```
