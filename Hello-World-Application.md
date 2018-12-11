@@ -7,6 +7,11 @@ First, create the schema for the application. The myapp schema contains a model 
 `sirepo/package_data/static/json/myapp-schema.json`
 ```javascript
  {
+    "dynamicFiles": {
+        "sirepoLibs": {
+            "js": ["myapp.js"]
+	}
+    },
     "localRoutes": {
         "source": {
             "config": {
@@ -28,7 +33,7 @@ First, create the schema for the application. The myapp schema contains a model 
             "height": ["Height [cm]", "Float", null, "Distance from front paws to withers"],
             "weight": ["Weight [lbs]", "Float"]
         },
-        "dogReport": {}
+        "heightWeightReport": {}
     },
     "view": {
         "dog": {
@@ -45,22 +50,10 @@ First, create the schema for the application. The myapp schema contains a model 
                 "height"
             ]
         },
-        "dogReport": {
-            "title": "Dog Report",
+        "heightWeightReport": {
+            "title": "Physical Characteristics",
             "advanced": []
-        },
-        "simulation": {
-            "title": "Simulation",
-            "advanced": [
-                "name"
-            ]
-        },
-        "simulationFolder": {
-            "title": "New Folder",
-            "advanced": [
-                "name"
-            ]
-        }
+	}
     }
 }
 ```
@@ -100,13 +93,6 @@ Next we'll need the javascript application which contains an angularjs controlle
 
 var srlog = SIREPO.srlog;
 var srdbg = SIREPO.srdbg;
-
-SIREPO.app.config(function() {
-    if (SIREPO.IS_LOGGED_OUT) {
-        return;
-    }
-    SIREPO.addRoutes(SIREPO.APP_SCHEMA.localRoutes);
-});
 
 SIREPO.app.controller('MyAppSourceController', function () {
     var self = this;
@@ -160,7 +146,7 @@ The myapp.js refers to the myapp-source.html file for the definition of the "Sou
         <div data-basic-editor-panel="" data-view-name="dog"></div>
     </div>
     <div class="col-md-6">
-      <div data-report-panel="parameter" data-model-name="dogReport"></div>
+      <div data-report-panel="parameter" data-model-name="heightWeightReport"></div>
     </div>
   </div>
 </div>
@@ -190,7 +176,18 @@ from sirepo.template import template_common
 SIM_TYPE = 'myapp'
 
 def fixup_old_data(data):
-    pass
+    if 'heightWeightReport' not in data.models:
+	data.models.heightWeightReport = data.models.dogReport
+	del data.models['dogReport']
+
+
+def get_data_file(run_dir, model, frame, options=None):
+    f = run_dir.join(OUTPUT_NAME)
+    return f.basename, f.read(), 'text/csv'
+
+
+def lib_files(data, source_lib):
+    return []
 
 
 def models_related_to_report(data):
@@ -202,13 +199,27 @@ def models_related_to_report(data):
 
 
 def python_source_for_model(data, model):
-    return ''
+    return _generate_parameters_file(data)
 
 
 def write_parameters(data, run_dir, is_parallel):
     pkio.write_text(
         run_dir.join(template_common.PARAMETERS_PYTHON_FILE),
-        '# python code goes here\n'
+	_generate_parameters_file(data),
+    )
+
+
+def _generate_parameters_file(data):
+    if 'report' in data:
+	assert data['report'] == 'heightWeightReport', \
+            'unknown report: {}'.format(data['report'])
+    v = copy.deepcopy(data['models'], pkcollections.Dict())
+    v.input_name = INPUT_NAME
+    v.output_name = OUTPUT_NAME
+    return template_common.render_jinja(
+	SIM_TYPE,
+	v,
+        template_common.PARAMETERS_PYTHON_FILE,
     )
 ```
 
@@ -222,67 +233,79 @@ def write_parameters(data, run_dir, is_parallel):
 """
 from __future__ import absolute_import, division, print_function
 from pykern import pkio
-from pykern.pkdebug import pkdp, pkdc
+from pykern import pksubprocess
+from pykern.pkdebug import pkdp, pkdc, pkdlog
 from sirepo import simulation_db
 from sirepo.template import template_common
-import numpy as np
-import random
+import csv
 import sirepo.template.myapp as template
+import sys
+
 
 _SCHEMA = simulation_db.get_schema(template.SIM_TYPE)
 
-_MAX_AGE_BY_WEIGHT = [
-    [0, 16],
-    [20, 13],
-    [50, 11],
-    [90, 10],
-]
 
 def run(cfg_dir):
     with pkio.save_chdir(cfg_dir):
-        exec(pkio.read_text(template_common.PARAMETERS_PYTHON_FILE), locals(), locals())
-    data = simulation_db.read_json(template_common.INPUT_BASE_NAME)
-    if data['report'] == 'dogReport':
-        dog = data.models.dog
-        max_age = _max_age(dog.weight)
-        x = np.linspace(0, max_age, int(max_age) + 1).tolist()
-        plots = [
-            _plot(dog, 'height', x),
-            _plot(dog, 'weight', x),
-        ]
-        res = {
-            'title': 'Dog Height and Weight Over Time',
-            'x_range': [0, max_age],
-            'y_label': '',
-            'x_label': 'Age (years)',
-            'x_points': x,
-            'plots': plots,
-            'y_range': template_common.compute_plot_color_and_range(plots),
-        }
-    else:
-        raise RuntimeError('unknown report: {}'.format(data['report']))
+	try:
+            pksubprocess.check_call_with_signals(
+                [sys.executable, template_common.PARAMETERS_PYTHON_FILE],
+            )
+        except Exception as e:
+	    pkdlog('script failed: dir={} err={}', cfg_dir, e)
+	    simulation_db.write_result({
+                'error': 'program error occured',
+            })
+            return
+        data = simulation_db.read_json(template_common.INPUT_BASE_NAME)
+        if data.report == 'heightWeightReport':
+            res = _report(
+		'Dog Height and Weight Over Time',
+                ('height', 'weight'),
+                data,
+	    )
+	else:
+            raise AssertionError('unknown report: {}'.format(data.report))
     simulation_db.write_result(res)
 
 
-def _max_age(weight):
-    prev = None
-    for bracket in _MAX_AGE_BY_WEIGHT:
-        if weight <= bracket[0]:
-            break;
-        prev = bracket[1]
-    return prev
+def _csv_to_cols():
+    with open(template.OUTPUT_NAME, 'r') as f:
+	rows = csv.reader(f)
+        headers = rows.next()
+        cols = [[] for _ in headers]
+        for row in rows:
+            for i, c in enumerate(row):
+	        cols[i].append(float(c))
+    return dict((k.lower(), cols[i]) for i, k in enumerate(headers))
 
 
-def _plot(dog, field, x):
+def _label(field):
+    return _SCHEMA.model.dog[field][0]
+
+
+def _plot(dog, field, cols):
     return {
-        'name': field,
-        'label': _SCHEMA.model.dog[field][0],
-        'points': _points(dog[field], x),
+	'name': field,
+	'label': _label(field),
+	'points': cols[field],
     }
 
 
-def _points(max_value, x):
-    return map(lambda v: (random.random() * 0.5) * max_value / 20.0 + max_value * 19.0 / 20.0 * (1.0 - 1.0 / (1.0 + v ** 2)), x)
+def _report(title, fields, data):
+    dog = data.models.dog
+    cols = _csv_to_cols()
+    x_points = cols['year']
+    plots = [_plot(dog, f, cols) for f in fields]
+    return {
+        'title': title,
+        'x_range': [x_points[0], x_points[-1]],
+        'y_label': _label(fields[0]) if len(fields) == 1 else '',
+        'x_label': 'Age (years)',
+        'x_points': x_points,
+        'plots': plots,
+        'y_range': template_common.compute_plot_color_and_range(plots),
+    }
 ```
 
 Now the application is ready to be added to the sirepo configuration files:
