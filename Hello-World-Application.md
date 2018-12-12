@@ -6,11 +6,11 @@ First, create the schema for the application. The myapp schema contains a model 
 
 `sirepo/package_data/static/json/myapp-schema.json`
 ```javascript
- {
+{
     "dynamicFiles": {
         "sirepoLibs": {
             "js": ["myapp.js"]
-	}
+        }
     },
     "localRoutes": {
         "source": {
@@ -24,14 +24,21 @@ First, create the schema for the application. The myapp schema contains a model 
         "Gender": [
             ["male", "Male"],
             ["female", "Female"]
+        ],
+        "DogDisposition": [
+            ["aggressive", "Aggressive"],
+            ["friendly", "Friendly"],
+            ["submissive", "Submissive"]
         ]
     },
     "model": {
         "dog": {
             "breed": ["Breed", "String"],
-            "gender": ["Gender", "Gender"],
-            "height": ["Height [cm]", "Float", null, "Distance from front paws to withers"],
-            "weight": ["Weight [lbs]", "Float"]
+            "gender": ["Gender", "Gender", "male"],
+            "height": ["Height [cm]", "Float", 50.0, "Distance from front paws to withers"],
+            "weight": ["Weight [lbs]", "Float", 60.5],
+            "disposition": ["Disposition", "DogDisposition", "friendly"],
+            "favoriteTreat": ["Favorite Treat", "OptionalString", ""]
         },
         "heightWeightReport": {}
     },
@@ -41,7 +48,9 @@ First, create the schema for the application. The myapp schema contains a model 
             "basic": [
                 "breed",
                 "weight",
-                "height"
+                "height",
+                "disposition",
+                "favoriteTreat"
             ],
             "advanced": [
                 "breed",
@@ -53,7 +62,7 @@ First, create the schema for the application. The myapp schema contains a model 
         "heightWeightReport": {
             "title": "Physical Characteristics",
             "advanced": []
-	}
+        }
     }
 }
 ```
