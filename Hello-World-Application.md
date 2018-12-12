@@ -75,22 +75,11 @@ When a new simulation is created, the default-data.json file contains the initia
     "models": {
         "dog": {
             "breed": "Labrador Retriever",
-            "gender": "female",
-            "height": 50,
-            "weight": 60.5
+            "gender": "female"
         },
-        "dogReport": {},
-        "simulation": {
-            "folder": "/",
-            "isExample": false,
-            "name": "example",
-            "outOfSessionSimulationId": "",
-            "simulationId": "gLicZdXs",
-            "simulationSerial": 1487981155340231
-        }
+        "simulation": {}
     },
-    "simulationType": "myapp",
-    "version": "20170720.000000"
+    "simulationType": "myapp"
 }
 ```
 
@@ -103,40 +92,55 @@ Next we'll need the javascript application which contains an angularjs controlle
 var srlog = SIREPO.srlog;
 var srdbg = SIREPO.srdbg;
 
-SIREPO.app.controller('MyAppSourceController', function () {
+SIREPO.app.controller('MyAppSourceController', function (appState, panelState, $scope, $rootScope) {
     var self = this;
+
+    function handleDogDisposition() {
+        panelState.showField('dog', 'favoriteTreat', appState.models.dog.disposition == 'friendly');
+    }
+
+    appState.whenModelsLoaded($rootScope, function() {
+        // after the model data is available, hide/show the
+        // favoriteTreat field depending on the disposition
+	handleDogDisposition();
+	appState.watchModelFields($scope, ['dog.disposition'], function() {
+            // respond to changes in the disposition field value
+            handleDogDisposition();
+	});
+    });
 });
 
 SIREPO.app.directive('appFooter', function() {
     return {
-        restrict: 'A',
-        scope: {
+	restrict: 'A',
+	scope: {
             nav: '=appFooter',
-        },
+	},
         template: [
             '<div data-common-footer="nav"></div>',
-        ].join(''),
+	].join(''),
     };
 });
 
 SIREPO.app.directive('appHeader', function(appState, panelState) {
     return {
-        restrict: 'A',
-        scope: {
+	restrict: 'A',
+	scope: {
             nav: '=appHeader',
-        },
+	},
         template: [
             '<div data-app-header-brand="nav"></div>',
             '<div data-app-header-left="nav"></div>',
             '<div data-app-header-right="nav">',
               '<app-header-right-sim-loaded>',
 		'<div data-sim-sections="">',
-                  '<li class="sim-section" data-ng-class="{active: nav.isActive(\'source\')}"><a href data-ng-click="nav.openSection(\'source\')"><span class="glyphicon glyphicon-flash"></span> Source</a></li>',
-                '</div>',
+                  '<li class="sim-section" data-ng-class="{active: nav.isActive(\'source\')}"><a href data-ng-click="nav.openSec\
+tion(\'source\')"><span class="glyphicon glyphicon-flash"></span> Source</a></li>',
+		'</div>',
               '</app-header-right-sim-loaded>',
               '<app-settings>',
 		//  '<div>App-specific setting item</div>',
-	      '</app-settings>',
+              '</app-settings>',
               '<app-header-right-sim-list>',
               '</app-header-right-sim-list>',
             '</div>',
@@ -171,23 +175,33 @@ The server components are comprised of the application code generator (template/
 # -*- coding: utf-8 -*-
 u"""Myapp execution template.
 
-:copyright: Copyright (c) 2017 RadiaSoft LLC.  All Rights Reserved.
+:copyright: Copyright (c) 2017-2018 RadiaSoft LLC.  All Rights Reserved.
 :license: http://www.apache.org/licenses/LICENSE-2.0.html
 """
-
 from __future__ import absolute_import, division, print_function
 from pykern import pkcollections
 from pykern import pkio
 from pykern import pkjinja
 from pykern.pkdebug import pkdc, pkdp
+from sirepo import simulation_db
 from sirepo.template import template_common
+import copy
+
 
 SIM_TYPE = 'myapp'
 
+INPUT_NAME = 'hundli.yml'
+
+OUTPUT_NAME = 'hundli.csv'
+
+_SCHEMA = simulation_db.get_schema(SIM_TYPE)
+
+
 def fixup_old_data(data):
-    if 'heightWeightReport' not in data.models:
-	data.models.heightWeightReport = data.models.dogReport
-	del data.models['dogReport']
+    for m in _SCHEMA.model:
+	if m not in data.models:
+	    data.models[m] = pkcollections.Dict({})
+	template_common.update_model_defaults(data.models[m], m, _SCHEMA)
 
 
 def get_data_file(run_dir, model, frame, options=None):
@@ -202,7 +216,7 @@ def lib_files(data, source_lib):
 def models_related_to_report(data):
     r = data['report']
     return [
-        r,
+	r,
         'dog',
     ]
 
@@ -213,7 +227,7 @@ def python_source_for_model(data, model):
 
 def write_parameters(data, run_dir, is_parallel):
     pkio.write_text(
-        run_dir.join(template_common.PARAMETERS_PYTHON_FILE),
+	run_dir.join(template_common.PARAMETERS_PYTHON_FILE),
 	_generate_parameters_file(data),
     )
 
@@ -226,8 +240,8 @@ def _generate_parameters_file(data):
     v.input_name = INPUT_NAME
     v.output_name = OUTPUT_NAME
     return template_common.render_jinja(
-	SIM_TYPE,
-	v,
+        SIM_TYPE,
+        v,
         template_common.PARAMETERS_PYTHON_FILE,
     )
 ```
