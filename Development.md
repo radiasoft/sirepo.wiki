@@ -31,17 +31,27 @@ curl radia.run | vagrant_dev_no_nfs_src=1 bash -s vagrant-sirepo-dev
 vagrant ssh
 ```
 
-The directory doesn't need to be named "v", but that's the hostname of the VM
-so we find it convenient to name it the same.
+The directory must be named "v", which will be used as a basis
+for the hostname `v.radia.run`. The rest of this page assumes
+`v.radia.run` is the hostname.
 
 The `vagrant_dev_no_nfs_src=1` turns off sharing `~/src` between the
-host (Mac) and guest (VM). This depends on how your develop. If you would like
-to use an IDE like PyCharm, you might want to share `~/src` with the VM. This
-way you can edit files locally on your Mac. (If you do this, you may want to have a
-symlink on your mac from `/home/vagrant` to `/Users/<your-user>` so that you can
-directly reference file names in error messages output by sirepo).
+host (Mac) and guest (VM). This depends on how you develop. If you
+would like to use an IDE like PyCharm, you might want to share `~/src`
+with the VM. This way you can edit files locally on your Mac. In this case,
+you would use the command:
 
-The host defaults to `v.radia.run` (ip 10.10.10.10). You can also specify one after `vagrant-sirepo-dev`, e.g.
+```sh
+curl radia.run | bash -s vagrant-sirepo-dev
+```
+
+If you do this, you may want to have a symlink on your mac from
+`/home/vagrant` to `/Users/<your-user>` so that you can directly
+reference file names in error messages output by sirepo. Make sure `/home`
+on your Mac is `chmod 755`.
+
+The host defaults to `v.radia.run` (ip 10.10.10.10). You can also
+specify a different host as an argument to `vagrant-sirepo-dev`, e.g.
 
 ```sh
 curl radia.run | bash -s vagrant-sirepo-dev my-host.example.com
@@ -152,8 +162,45 @@ by running the server this way:
 $ SIREPO_FEATURE_CONFIG_SIM_TYPES=myapp sirepo service http
 ```
 
-This runs the demo app, which is probably at one of these
-links: http://localhost:8000/myapp or http://v.radia.run:8000/myapp
+This runs the demo app, which is available at the following link:
+[http://v.radia.run:8000/myapp](http://v.radia.run:8000/myapp).
+
+## Full Stack Development (celery)
+
+The `sirepo service http` setup is used for basic application development.
+However, if you want to test the full stack workflow, you'll need to start
+all the support processes and configure them.
+
+Set up a few environment variables:
+
+```sh
+export PYKERN_PKDEBUG_REDIRECT_LOGGING=1 PYKERN_PKDEBUG_WANT_PID_TIME=1
+```
+
+Then run each of the following commands in separate windows:
+
+```sh
+sirepo service rabbitmq
+SIREPO_CELERY_TASKS_CELERYD_CONCURRENCY=2 SIREPO_MPI_CORES=4 sirepo service celery
+SIREPO_SERVER_JOB_QUEUE=Celery sirepo service uwsgi
+sirepo service nginx_proxy
+sirepo service flower
+```
+
+[nginx](http://nginx.org) will listen on port 8080 so you can browse
+Sirepo at [http://v.radia.run:8080](http://v.radia.run:8080). The
+middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
+will start on port 8000.
+
+The last process starts [Flower](http://flower.readthedocs.io),
+which allows you to monitor [Celery](http://www.celeryproject.org).
+You can visit [http://v.radia.run:5555](http://v.radia.run:5555)
+to see the workers, tasks, processes, queues, etc.
+
+You can also visit
+[RabbitMQ's Management Plugin](https://www.rabbitmq.com/management.html)
+on this URL:
+[http://v.radia.run:15672](http://v.radia.run:15672).
 
 ## Full Stack Development (docker -- not quite working)
 
@@ -187,43 +234,6 @@ sirepo service nginx_proxy
 ```
 
 [nginx](http://nginx.org) will listen on port 8080 so you can browse
-Sirepo at [http://localhost:8080](http://localhost:8080). The
+Sirepo at [http://v.radia.run:8080](http://v.radia.run:8080). The
 middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
 will start on port 8000.
-
-## Full Stack Development (celery)
-
-The `sirepo service http` setup is used for basic application development.
-However, if you want to test the full stack workflow, you'll need to start
-all the support processes and configure your servers.
-
-Set up a few environment variables:
-
-```sh
-export PYKERN_PKDEBUG_REDIRECT_LOGGING=1 PYKERN_PKDEBUG_WANT_PID_TIME=1
-```
-
-Then run each of the following commands in separate windows:
-
-```sh
-sirepo service rabbitmq
-SIREPO_CELERY_TASKS_CELERYD_CONCURRENCY=2 SIREPO_MPI_CORES=4 sirepo service celery
-SIREPO_SERVER_JOB_QUEUE=Celery sirepo service uwsgi
-sirepo service nginx_proxy
-sirepo service flower
-```
-
-[nginx](http://nginx.org) will listen on port 8080 so you can browse
-Sirepo at [http://localhost:8080](http://localhost:8080). The
-middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
-will start on port 8000.
-
-The last process starts [Flower](http://flower.readthedocs.io),
-which allows you to monitor [Celery](http://www.celeryproject.org).
-You can visit [http://localhost:5555](http://localhost:5555)
-to see the workers, tasks, processes, queues, etc.
-
-You can also visit
-[RabbitMQ's Management Plugin](https://www.rabbitmq.com/management.html)
-on this URL:
-[http://localhost:15672](http://localhost:15672).
