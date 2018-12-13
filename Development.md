@@ -132,9 +132,12 @@ run the [sirepo-dev installer](https://github.com/radiasoft/download/blob/master
 ```sh
 $ vagrant ssh
 $ curl radia.run | bash -s sirepo-dev
+$ exit
 ```
+
 This installs all the codes used by sirepo, and it's fully automatic so
-go have lunch, and it will be done.
+go have lunch, and it will be done. Make sure you `exit`, because you
+will need to refresh your login environment.
 
 Next step: [Single Server Execution](#single-server-execution).
 
