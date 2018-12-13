@@ -52,7 +52,14 @@ Next step: [Single Server Execution](#single-server-execution).
 ## PC Install
 
 You can develop on Windows or Linux with Vagrant. You just have to run the
-install manually. Create a directory, and use this Vagrantfile:
+install manually.
+
+Linux Note: Always use the repos configured by [vagrantup.com](https://www.vagrantup.com)
+and [virtualbox.org](https://www.virtualbox.org), and not the default that
+comes with your distro. We know for sure that Ubuntu's VirtualBox doesn't work
+properly.
+
+Once you have installed VirtualBox and Vagrant, create a directory, and use this Vagrantfile:
 
 ```ruby
 # -*-ruby-*-
