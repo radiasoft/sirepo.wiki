@@ -1,5 +1,5 @@
-***User Support for all Sirepo Apps***
-* [Sirepo Support]
+***User Support***
+* [[Sirepo Support]]
 
 ***Synchrotron Radiation Workshop (SRW)***
 
