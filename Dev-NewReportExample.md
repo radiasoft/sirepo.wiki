@@ -4,7 +4,6 @@ Creating a new Sirepo report requires updating the application schema, html temp
 
 * Create the model and view definitions in the application schema file.
 * Add the reportPanel directive to the html template used by the angularjs route.
-* Increment the global schema version.
 * Update the application template python module to add the new model data to existing simulation files.
 * Update the application package_data jinja template to use the new model values.
 * Update the application pkcli python module to handle the output produced.
