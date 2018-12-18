@@ -6,7 +6,6 @@ Creating a new Sirepo report requires updating the application schema, html temp
 * Add the reportPanel directive to the html template used by the angularjs route.
 * Update the application template python module to add the new model data to existing simulation files.
 * Update the application package_data jinja template to use the new model values.
-* Update the application pkcli python module to handle the output produced.
 
 As an example, we'll add a new report to the SRW application named farFieldPowerDensityReport which has the same fields as the powerDensityReport. This model will always use the "far field" setting when generating the power density report.
 
