@@ -60,10 +60,6 @@ Add the following to the html template used by the angularjs route. In this case
   </div>
 ```
 
-The schema version number needs to be changed so the web browser will request a new template, rather than using the existing cached template. Increment the version number in package_data/static/json/schema-common.json. Usually setting the current date is enough. If you make multiple changes in a day, add a prefix. ex. 20160717-3. Any time you change an html template, you'll need to increment the version.
-```
-    "version": "20160717",
-```
 
 Update the sirepo/template module for the application to add the new model to existing simulation data files. In this case we'll copy the appropriate settings from the existing powerDensityReport which already exists in the application data files.
 ```
