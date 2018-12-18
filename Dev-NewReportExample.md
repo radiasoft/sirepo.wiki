@@ -70,9 +70,14 @@ def fixup_old_data(data):
         del data['models']['farFieldPowerDensityReport']['method']
 ```
 
+On a dev VM, to trigger a schema fixup, change the modified date on the schema-common.json file, in the bash terminal:
+```
+$ touch sirepo/package_data/static/json/schema-common.json
+```
+
 This example doen't require any changes to the application's jinja template. Instead, the model values will get copied into the existing powerDensityReport model prior to generating the python code.
 ```
-def generate_parameters_file(data, schema, run_dir=None, run_async=False):
+def _generate_parameters_file(data, schema, run_dir=None, run_async=False):
     ...
     if 'report' in data:
         if data['report'] == 'farFieldPowerDensityReport':
