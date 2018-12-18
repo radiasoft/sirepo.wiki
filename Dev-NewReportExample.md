@@ -68,7 +68,7 @@ def fixup_old_data(data):
         del data['models']['farFieldPowerDensityReport']['method']
 ```
 
-On a dev VM, to trigger a schema fixup, change the modified date on the schema-common.json file, in the bash terminal:
+On a dev VM, to trigger a schema fixup, change the modified date on the schema-common.json file, in the bash terminal. Then restart the webserver, and on the next request the fixups will be applied to all the application datafiles.
 ```
 $ touch sirepo/package_data/static/json/schema-common.json
 ```
