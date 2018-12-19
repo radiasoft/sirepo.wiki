@@ -83,10 +83,9 @@ _DATA_FILE_FOR_MODEL = pkcollections.Dict({
 
 def _generate_parameters_file(data, schema, run_dir=None, run_async=False):
     ...
-    if 'report' in data:
-        if data['report'] == 'farFieldPowerDensityReport':
-            data['models']['powerDensityReport'] = data['models'][data['report']].copy()
-            data['models']['powerDensityReport']['method'] = 2
+    if data['report'] == 'farFieldPowerDensityReport':
+        data['models']['powerDensityReport'] = data['models'][data['report']].copy()
+        data['models']['powerDensityReport']['method'] = 2
 ...
 
 def _generate_srw_main(data, plot_reports):
