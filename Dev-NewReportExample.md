@@ -9,7 +9,7 @@ Creating a new Sirepo report requires updating the application schema, html temp
 
 As an example, we'll add a new report to the SRW application named farFieldPowerDensityReport which has the same fields as the powerDensityReport. This model will always use the "far field" setting when generating the power density report.
 
-Create a new model and view in the application schema, srw-schema.json:
+Create a new model and view in the application schema, `srw-schema.json`:
 ```diff
 --- a/sirepo/package_data/static/json/srw-schema.json
 +++ b/sirepo/package_data/static/json/srw-schema.json
@@ -59,7 +59,7 @@ Create a new model and view in the application schema, srw-schema.json:
              "basic": [],
 ```
 
-Add the following to the html template used by the angularjs route. In this case srw-source.html:
+Add the following to the html template used by the angularjs route. In this case `srw-source.html`:
 ```diff
 --- a/sirepo/package_data/static/html/srw-source.html
 +++ b/sirepo/package_data/static/html/srw-source.html
@@ -77,7 +77,7 @@ Add the following to the html template used by the angularjs route. In this case
 
 Update the sirepo/template module for the application to add the new model to existing simulation data files. In this case we'll copy the appropriate settings from the existing powerDensityReport which already exists in the application data files.
 
-This example doen't require any changes to the application's jinja template. Instead, the model values will get copied into the existing powerDensityReport model prior to generating the python code. Edit the template/srw.py file and make these changes:
+This example doen't require any changes to the application's jinja template. Instead, the model values will get copied into the existing powerDensityReport model prior to generating the python code. Edit the `template/srw.py` file and make these changes:
 ```diff
 
 --- a/sirepo/template/srw.py
@@ -122,11 +122,11 @@ This example doen't require any changes to the application's jinja template. Ins
              content.append("v.pw_pl = 'xy'")
 ```
 
-On a dev VM, to trigger a schema fixup, change the modified date on the schema-common.json file, in the bash terminal. Then restart the webserver, and on the next request the fixups will be applied to all the application datafiles.
+On a dev VM, to trigger a schema fixup, change the modified date on the `schema-common.json` file, in the bash terminal. Then restart the webserver, and on the next request the fixups will be applied to all the application datafiles.
 ```
 $ touch sirepo/package_data/static/json/schema-common.json
 ```
 
-If the model has new fields which aren't already available in the generated python script, add the new values to the sirepo/package_data/parameters.py.jinja jinja template. The model values are flattened into jinja variables, for example the model value `powerDensityReport.verticalRange` would be referenced as `{{ powerDensityReport_verticalRange }}` in the jinja template.
+If the model has new fields which aren't already available in the generated python script, add the new values to the `sirepo/package_data/parameters.py.jinja` jinja template. The model values are flattened into jinja variables, for example the model value `powerDensityReport.verticalRange` would be referenced as `{{ powerDensityReport_verticalRange }}` in the jinja template.
 
 [[images/far-field-report.png]]
