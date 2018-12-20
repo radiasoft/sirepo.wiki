@@ -20,6 +20,18 @@ We use Macs so they are the best supported.
 
 Once installed, [run the server](#single-server-execution).
 
+## Server-side Technologies 
+
+* [python](https://www.python.org/) programming language
+* [Flask](http://flask.pocoo.org/) lightweight web server framework
+* [OpenMPI](https://www.open-mpi.org/) parallel computing
+
+## Client-side Technologies
+
+* [AngularJS](https://angularjs.org/) web framework
+* [Bootstrap](https://getbootstrap.com/docs/3.3/) web framework
+* [D3](https://d3js.org/) visualization components
+
 ## Mac Install
 
 Once Vagrant is installed, run the [vagrant-sirepo-dev installer](https://github.com/radiasoft/download/blob/master/installers/vagrant-sirepo-dev/radiasoft-download.sh) on your Mac:
