@@ -20,7 +20,7 @@ We use Macs so they are the best supported.
 
 Once installed, [run the server](#single-server-execution).
 
-## Server-side Technologies 
+## Server-side Technologies
 
 * [python](https://www.python.org/) programming language
 * [Flask](http://flask.pocoo.org/) lightweight web server framework
@@ -253,19 +253,16 @@ Sirepo at [http://v.radia.run:8080](http://v.radia.run:8080). The
 middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
 will start on port 8000.
 
-## Updating Packages
+## Updating VM
 
-On the VM, as root:
-```sh
-# dnf update -y
-```
+As user vagrant:
 
-And as user vagrant:
 ```sh
 radia_run sirepo-dev
 ```
 
 If radia_run fails, run with debug:
+
 ```sh
-radia_run debug beamsim-codes
+radia_run debug sirepo-dev
 ```
