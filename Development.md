@@ -262,7 +262,7 @@ On the VM, as root:
 
 And as user vagrant:
 ```sh
-radia_run beamsim-codes
+radia_run sirepo-dev
 ```
 
 If radia_run fails, run with debug:
