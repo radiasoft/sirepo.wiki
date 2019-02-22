@@ -252,3 +252,20 @@ sirepo service nginx_proxy
 Sirepo at [http://v.radia.run:8080](http://v.radia.run:8080). The
 middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
 will start on port 8000.
+
+## Updating Packages
+
+On the VM, as root:
+```sh
+# dnf update -y
+```
+
+And as user vagrant:
+```sh
+radia_run beamsim-codes
+```
+
+If radia_run fails, run with debug:
+```sh
+radia_run debug beamsim-codes
+```
