@@ -1,0 +1,3 @@
+The circular cylinder mirror in Sirepo provides an interface to the SRWLOptMirSph object in the Python interface to SRW in [srwlib.py](https://github.com/ochubar/SRW/blob/master/env/work/srw_python/srwlib.py).
+
+The orientation of the mirror may be set by entering the **Grazing angle**, and then autocomputing the normal vector, either for horizontal or vertical orientation, or the normal vector may be entered directly, by selecting "None" in the **Auto-compute Vectors** menu.
