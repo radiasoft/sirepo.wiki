@@ -168,6 +168,31 @@ Vagrant sets up a private network. You can access the server at
 networks block resolutions to private internet addresses so you
 may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
+## Two Server Execution (runner_daemon)
+
+The `sirepo service http` setup is used for basic application development,
+but we are migrating to requiring a `runner_daemon` for all workflows.
+
+You need a py3 virtual environment:
+
+```sh
+$ bivio_pyenv_3
+$ cd ~/src/radiasoft/sirepo
+$ pip install -e .
+```
+
+Start the runner_daemon in py3 environment:
+
+```sh
+$ PYENV_VERSION=py3 SIREPO_FEATURE_CONFIG_RUNNER_DAEMON=1 pyenv exec sirepo runner start
+```
+
+Start sirepo with runner_daemon enabled (assumes py2 is active):
+
+```sh
+$ SIREPO_FEATURE_CONFIG_RUNNER_DAEMON=1 sirepo service http
+```
+
 ## Codeless Server Execution
 
 You can run Sirepo without any of the scientific codes it supports
@@ -216,42 +241,6 @@ You can also visit
 [RabbitMQ's Management Plugin](https://www.rabbitmq.com/management.html)
 on this URL:
 [http://v.radia.run:15672](http://v.radia.run:15672).
-
-## Full Stack Development (docker -- not quite working)
-
-The `sirepo service http` setup is used for basic application development.
-However, if you want to test the full stack workflow, you'll need to start
-all the support processes and configure your servers.
-
-Make sure Docker is setup on your Fedora VM:
-
-```sh
-radia_run redhat-docker
-```
-
-This will install Docker with a TLS configuration. In dev,
-[sirepo.runner.docker._init_dev_hosts will get the TLS cert](https://github.com/radiasoft/sirepo/blob/b5f841678193e82e43231235995bcc33786d4b95/sirepo/runner/docker.py#L478)
-via sudo. This only works in a vagrant environment.
-
-Set up a few environment variables to improve logging:
-
-```sh
-export PYKERN_PKDEBUG_REDIRECT_LOGGING=1 PYKERN_PKDEBUG_WANT_PID_TIME=1
-# this makes it faster for the server to start the first time.
-docker pull radiasoft/sirepo:dev
-```
-
-Then run each of the following commands in separate windows:
-
-```sh
-SIREPO_RUNNER_JOB_CLASS=docker sirepo service uwsgi
-sirepo service nginx_proxy
-```
-
-[nginx](http://nginx.org) will listen on port 8080 so you can browse
-Sirepo at [http://v.radia.run:8080](http://v.radia.run:8080). The
-middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
-will start on port 8000.
 
 ## Updating VM
 
