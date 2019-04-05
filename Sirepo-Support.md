@@ -3,13 +3,13 @@ send any clarifying questions within one business day of submission.
 
 Lead Contacts for Codes (primary, secondary):
 
-* SRW: Boaz Nash
-* Shadow: Boaz Nash
-* Warp VNC: Nathan Cook
-* Flash: Nathan Cook
-* elegant: Chris Hall
-* Synergia: Chris Hall, Nathan Cook
-* Warp PBA: Stephen Webb
+* SRW: @bnash
+* Shadow: @bnash
+* Warp VNC: @ncook882
+* Flash: @ncook882
+* elegant: @cchall
+* Synergia: @cchall, @ncook882
+* Warp PBA: @sdwebb
 
 *User privacy is important so ask before including details from
  private emails. Never include a user's email address in an Issue.*
@@ -18,7 +18,7 @@ Lead contact responsibilites:
 
 1. Create an Issue if not already created and `@mention` the user (with permission)
 1. If more info required, ask user to add URL to the simulation and other details, e.g. screenshots.
-1. Add a label: `Customer`.
+1. Add a label: `customer`.
 1. Add a priority label: 1 or 2.
 1. Assign Issue to a Sirepo maintainer.
 
