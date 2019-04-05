@@ -3,7 +3,7 @@ send any clarifying questions within one business day of submission.
 
 Lead Contacts for Codes (primary, secondary):
 
-* SRW: @bnash
+* SRW: [@bnash](https://github.com/bnash)
 * Shadow: @bnash
 * Warp VNC: @ncook882
 * Flash: @ncook882
