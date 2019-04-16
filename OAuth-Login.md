@@ -14,4 +14,4 @@ https://github.com/settings/developers
 
 and select "Register a new application". For the "Authorization callback URL", use your server:port (or no :port, if default) with the path "github/oauth-authorized". For example, if you are running a dev server on localhost:8000, use the URL:
 
-http://localhost:8000/github/oauth-authorized
+http://localhost:8000/oauth-authorized/github
