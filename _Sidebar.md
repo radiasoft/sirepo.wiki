@@ -2,6 +2,7 @@
 * [[Sirepo Support]]
 
 ***Synchrotron Radiation Workshop (SRW)***
+[[Synchrotron Radiation Workshop (SRW)]]
 
 **SRW on YouTube**
 * [Getting Started](https://www.youtube.com/watch?v=1hhivULQwOM)
