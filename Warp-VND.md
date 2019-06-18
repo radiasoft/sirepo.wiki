@@ -1,6 +1,6 @@
 * Warp VND is a Sirepo-based app for high-fidelity modeling of thermionic converters, which are a type of vacuum nanoelectronic device (VND).
 
-*[Focussing Grid Demo on YouTube](https://www.youtube.com/watch?time_continue=2&v=9tihDyl0600)
+* [Focussing Grid Demo on YouTube](https://www.youtube.com/watch?time_continue=2&v=9tihDyl0600)
 
 * Thermionic converters generate electricity directly from heat, via thermionic emission of electrons.
 
