@@ -1,0 +1,1 @@
+Zgoubi calculates trajectories of charged particles in beam lines, rings, cyclotrons, etc., comprising magnetic and electric fields. It includes spin, synchrotron radiation, in-flight decay, and several Monte Carlo procedures.
