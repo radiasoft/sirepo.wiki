@@ -1,4 +1,4 @@
-* Warp PBA is a Sirepo-based prototype for simulating beam-driven and laser-driven plasma wakes, with close-to-cylindrical symmetry.
+### Warp PBA is a Sirepo-based prototype for simulating beam-driven and laser-driven plasma wakes, with close-to-cylindrical symmetry.
 
 * Warp PBA supports a small subset of Warp’s capabilities.
 
