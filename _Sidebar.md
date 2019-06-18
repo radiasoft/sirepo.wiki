@@ -16,5 +16,5 @@
 
 * [[Zgoubi]]
 
-*** U.S. Department of Energy Support***
-Sirepo development has been supported by the U.S. Department of Energy Office of Science, under multiple awards.
+***U.S. Department of Energy Support***
+* Sirepo development has been supported by the U.S. Department of Energy Office of Science, under multiple awards.
