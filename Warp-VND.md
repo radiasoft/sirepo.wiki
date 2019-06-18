@@ -11,3 +11,6 @@
 * The Warp source code is available on Bitbucket.
 
 * Warp is developed and supported at Lawrence Berkeley National Laboratory and Lawrence Livermore National Laboratory. Warp is part of the Berkeley Lab Accelerator Simulation Toolkit.
+
+##### U.S. Department of Energy Support
+* Sirepo development has been supported by the U.S. Department of Energy Office of Science, under multiple awards. The 'Warp VND' interface is supported by Advanced Scientific Computing Research under Award No. DE-SC0017162.
