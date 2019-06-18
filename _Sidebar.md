@@ -2,15 +2,16 @@
 * [[Sirepo Support]]
 
 ***Supported Codes***
-[[Synchrotron Radiation Workshop (SRW)]]
+* [[Synchrotron Radiation Workshop (SRW)]]
 
-[[elegant]]
+* [[elegant]]
 
 ***Codes under Development (beta)***
-[[Synergia]]
 
-[[Warp PBA]]
+* [[Synergia]]
 
-[[Warp VNC]]
+* [[Warp PBA]]
 
-[[Zgoubi]]
+* [[Warp VNC]]
+
+* [[Zgoubi]]
