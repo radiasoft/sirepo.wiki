@@ -211,6 +211,21 @@ The `sirepo service http` setup is used for basic application development.
 However, if you want to test the full stack workflow, you'll need to start
 all the support processes and configure them.
 
+If Docker is not installed, you will need to install Docker in your VM as follows:
+
+```sh
+vagrant ssh
+radia_run redhat-docker
+logout
+vagrant reload
+vagrant ssh
+radia_run redhat-docker
+logout
+vagrant ssh
+```
+
+At this point, Docker will be setup.
+
 Set up a few environment variables:
 
 ```sh
