@@ -1,1 +1,1 @@
-[JSPEC User Manual](https://github.com/zhanghe9704/electroncooling/blob/master/JSPEC%20User%20manual.md): 
+[JSPEC User Manual](https://github.com/zhanghe9704/electroncooling/blob/master/JSPEC%20User%20manual.md)
