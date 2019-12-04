@@ -168,10 +168,16 @@ Vagrant sets up a private network. You can access the server at
 networks block resolutions to private internet addresses so you
 may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
-## Two Server Execution (runner_daemon)
+## Two Server Execution (job_supervisor)
 
 The `sirepo service http` setup is used for basic application development,
-but we are migrating to requiring a `runner_daemon` for all workflows.
+but we are migrating to requiring a `job_supervisor` environment for all workflows.
+The job_supervisor environment consists of 3 components:
+1. The server which receives messages from the GUI
+2. The job supervisor which brokers messages between the server and agents
+3. Agents which execute jobs in different environments
+The job_supervisor environment can support executing codes in a local process,
+in Docker, and at NERSC (assuming the user has credentials for accessing NERSC).
 
 You need a py3 virtual environment:
 
@@ -181,17 +187,43 @@ $ cd ~/src/radiasoft/sirepo
 $ pip install -e .
 ```
 
-Start the runner_daemon in py3 environment:
-
+Start the `server` in py2 environment:
 ```sh
-$ PYENV_VERSION=py3 SIREPO_FEATURE_CONFIG_RUNNER_DAEMON=1 pyenv exec sirepo runner start
+$ PYENV_VERSION=py2 bash etc/run-server.sh
 ```
 
-Start sirepo with runner_daemon enabled (assumes py2 is active):
+Start the `job_supervisor` in py3 environment:
 
 ```sh
-$ SIREPO_FEATURE_CONFIG_RUNNER_DAEMON=1 sirepo service http
+# you can add the argument `nersc` to the command to have
+# the agent and jobs run on nersc
+$ PYENV_VERSION=py3 bash etc/run-supervisor.sh
 ```
+
+You can modify the environment variables in the run*.sh scripts
+to configure which execution environment (ex docker) is used.
+
+## Setting up a local Slurm dev environment
+To ease testing for running jobs on NERSC we've created a vm that
+emmulates the NERSC environment (has Slurm installed). In order to
+get this setup you'll need to add another vm (v8).
+```sh
+$ mkdir ~/v8 # do this on your host computer
+$ cd ~/v8
+$ radia_run vagrant-sirepo-dev
+$ vssh
+> radia_run slurm-dev # do this in the new v8 vm
+```
+This should setup the vm with slurm installed. To verify
+slurm is working
+```sh
+$ sudo su -
+# systemctl status slurmd # -> should be active
+# systemctl status slurmctld # -> should be active
+```
+
+The code assumes that you'll be running the server and supervisor
+on the `v` vm. 
 
 ## Codeless Server Execution
 
