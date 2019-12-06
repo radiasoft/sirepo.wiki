@@ -153,7 +153,7 @@ will need to refresh your login environment.
 
 Next step: [Single Server Execution](#single-server-execution).
 
-## Single Server Execution
+## Simple Server (Local Job) Execution
 
 Once installed by one of the methods above, you will have a
 sirepo development environment. To run sirepo locally, run:
@@ -168,18 +168,21 @@ Vagrant sets up a private network. You can access the server at
 networks block resolutions to private internet addresses so you
 may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
-## Two Server Execution (job_supervisor)
+## Remote Job Execution
 
-The `sirepo service http` setup is used for basic application development,
-but we are migrating to requiring a `job_supervisor` environment for all workflows.
-The job_supervisor environment consists of four components:
-1. Py2 Flask server (`sirepo service http`) which receives messages from the GUI
-2. Py3 Tornado supervisor (`sirepo job_supervisor`) which brokers messages between the server and agents
-3. Py3 Tornado agents (`sirepo job_agent`), started by supervisor which execute jobs in different environments
+The `sirepo service http` setup is used for basic application development using the [local job driver](https://github.com/radiasoft/sirepo/blob/482f70ee7ac069f1182b8a006339e44e1b0be86b/sirepo/job_driver/local.py),
+but we are migrating to requiring a `job` environment [$SIREPO_FEATURE_CONFIG_JOB](https://github.com/radiasoft/sirepo/blob/482f70ee7ac069f1182b8a006339e44e1b0be86b/sirepo/feature_config.py) for all workflows. 
+
+The job environment consists of four process components:
+
+1. Py2 Flask server [`sirepo service http`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/service.py) which receives messages from the GUI
+2. Py3 Tornado supervisor [`sirepo job_supervisor`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/job_supervisor.py) which brokers messages between the server and agents
+3. Py3 Tornado agents (`sirepo job_agent`), started by [job drivers](https://github.com/radiasoft/sirepo/tree/master/sirepo/job_driver) which execute jobs in different environments
 4. Py2 CLI job commands (`sirepo job_cmd`), started by agents, which run the `template` code
 The job supervisor environment can support executing codes in a local process,
 in Docker, and at NERSC (assuming the user has credentials for accessing NERSC).
 
+There are three classes of 
 You need a py3 virtual environment. You should have this with a fresh install of `radia_run vagrant-sirepo-dev`. The VM must have the private IP of `v.radia.run`, i.e. install it in `~/v`. This VM will be the NFS server for `v8.radia.run`, the remote agent.
 
 Start the `server` in py2 environment:
