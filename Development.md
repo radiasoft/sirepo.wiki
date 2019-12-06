@@ -172,20 +172,15 @@ may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
 The `sirepo service http` setup is used for basic application development,
 but we are migrating to requiring a `job_supervisor` environment for all workflows.
-The job_supervisor environment consists of 3 components:
-1. The server which receives messages from the GUI
-2. The job supervisor which brokers messages between the server and agents
-3. Agents which execute jobs in different environments
-The job_supervisor environment can support executing codes in a local process,
+The job_supervisor environment consists of four components:
+1. Py2 Flask server (`sirepo service http`) which receives messages from the GUI
+2. Py3 Tornado supervisor (`sirepo job_supervisor`) which brokers messages between the server and agents
+3. Py3 Tornado agents (`sirepo job_agent`), started by supervisor which execute jobs in different environments
+4. Py2 CLI job commands (`sirepo job_cmd`), started by agents, which run the `template` code
+The job supervisor environment can support executing codes in a local process,
 in Docker, and at NERSC (assuming the user has credentials for accessing NERSC).
 
-You need a py3 virtual environment:
-
-```sh
-$ bivio_pyenv_3
-$ cd ~/src/radiasoft/sirepo
-$ pip install -e .
-```
+You need a py3 virtual environment. You should have this with a fresh install of `radia_run vagrant-sirepo-dev`. The VM must have the private IP of `v.radia.run`, i.e. install it in `~/v`. This VM will be the NFS server for `v8.radia.run`, the remote agent.
 
 Start the `server` in py2 environment:
 ```sh
