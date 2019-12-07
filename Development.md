@@ -153,7 +153,7 @@ will need to refresh your login environment.
 
 Next step: [Single Server Execution](#single-server-execution).
 
-## Simple Server (Local Job) Execution
+## Simple Server (Runner) Execution
 
 Once installed by one of the methods above, you will have a
 sirepo development environment. To run sirepo locally, run:
@@ -168,7 +168,7 @@ Vagrant sets up a private network. You can access the server at
 networks block resolutions to private internet addresses so you
 may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
-## Remote Job Execution
+## Developing with the Job Execution System
 
 The `sirepo service http` setup is used for basic application
 development using the
@@ -177,67 +177,111 @@ but we are migrating to requiring a `job` environment
 [$SIREPO_FEATURE_CONFIG_JOB](https://github.com/radiasoft/sirepo/blob/482f70ee7ac069f1182b8a006339e44e1b0be86b/sirepo/feature_config.py)
 for all workflows.
 
-The job environment consists of four process components:
+Job execution is handled by four process components:
 
-1. Py2 Flask server
+1. Flask server (py2)
    [`sirepo service http`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/service.py)
    which receives messages from the GUI
 
-2. Py3 Tornado supervisor
+2. Tornado supervisor (py3)
    [`sirepo job_supervisor`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/job_supervisor.py)
    which brokers messages between the server and agents
-3. Py3 Tornado agents (`sirepo job_agent`), started by
+
+3. Tornado agents (py3) [`sirepo job_agent`](https://github.com/radiasoft/sirepo/blob/master/sirepo/pkcli/job_agent.py),
+   started by
    [job drivers](https://github.com/radiasoft/sirepo/tree/master/sirepo/job_driver)
-   which execute jobs in different environments
+   which execute allow the supervisor to execute jobs in different environments.
+
 4. Py2 CLI job commands (`sirepo job_cmd`), started by agents, which
-   run the `template` functions.
+   run the `template` functions in the execution environment.
 
 The job supervisor environment can support executing codes in a local
-process, in Docker, on a Slurm cluster, and at NERSC (assuming the
-user has credentials for accessing NERSC).
+process, on Docker-enabled nodes, on Slurm clusters, and at NERSC
+(assuming the user has credentials for accessing NERSC).
+
+We can configure three of these environments for development automatically.
+
+## Local Jobs
+
+The Flask server and Tornado job supervisor run in a VM called `v.radia.run` ([configured above](#mac-install)).
+This VM also runs the Local job execution environment. To enable local execution, start
+the Flask server with `SIREPO_FEATURE_CONFIG_JOB=1`.
+
+```sh
+bash etc/run-server.sh local
+```
 
 You need a py3 virtual environment. You should have this with a fresh
-install of `radia_run vagrant-sirepo-dev`. The VM must have the
-private IP of `v.radia.run`, i.e. install it in `~/v`. This VM will be
-the NFS server for `v8.radia.run`, the remote agent.
+install of `radia_run vagrant-sirepo-dev`. If not, you can use `bivio_pyenv_3`
+to create the environment.
 
-Start the `server` in py2 environment:
-```sh
-$ PYENV_VERSION=py2 bash etc/run-server.sh
-```
-
-Start the `job_supervisor` in py3 environment:
+Start the job supervisor:
 
 ```sh
-# you can add the argument `nersc` to the command to have
-# the agent and jobs run on nersc
-$ PYENV_VERSION=py3 bash etc/run-supervisor.sh
+bash etc/run-supervisor.sh local
 ```
 
-You can modify the environment variables in the run*.sh scripts
-to configure which execution environment (ex docker) is used.
+## Docker Jobs
 
-## Setting up a local Slurm dev environment
-To ease testing for running jobs on NERSC we've created a vm that
-emmulates the NERSC environment (has Slurm installed). In order to
-get this setup you'll need to add another vm (v8).
+To enable Docker execution, you will need to install docker on your `v` VM:
+
 ```sh
-$ mkdir ~/v8 # do this on your host computer
-$ cd ~/v8
-$ radia_run vagrant-sirepo-dev
-$ vssh
-> radia_run slurm-dev # do this in the new v8 vm
-```
-This should setup the vm with slurm installed. To verify
-slurm is working
-```sh
-$ sudo su -
-# systemctl status slurmd # -> should be active
-# systemctl status slurmctld # -> should be active
+radia_run redhat-docker
 ```
 
-The code assumes that you'll be running the server and supervisor
-on the `v` vm.
+This will require a reboot and a logout/login. Once you have Docker setup, you
+will start the job supervisor:
+
+```sh
+bash etc/run-supervisor.sh docker
+```
+
+The server can be started with:
+
+```sh
+bash etc/run-server.sh docker
+```
+
+## Slurm Jobs
+
+You can run Slurm jobs locally, too, but you need to install Slurm:
+
+```sh
+radia_run slurm-dev
+```
+
+Start the supervisor:
+
+```sh
+bash etc/run-supervisor.sh sbatch
+```
+
+The server can be started with:
+
+```sh
+bash etc/run-server.sh sbatch
+```
+
+If you want to run sbatch on another node, you can specify that
+configure it with (on a Mac or Linux), e.g.
+
+```sh
+mkdir ~/v8
+cd ~/v8
+radia_run vagrant-sirepo-dev
+vssh
+radia_run slurm-dev
+```
+
+Then start the supervisor on `v` with:
+
+```sh
+bash etc/run-supervisor.sh sbatch v8.radia.run
+```
+
+## NERSC Jobs
+
+Configuration required...
 
 ## Codeless Server Execution
 
