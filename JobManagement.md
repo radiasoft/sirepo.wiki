@@ -44,6 +44,38 @@ imply OP_ANALYSIS. More confusing is that OP_RUN results in
 job_cmd.compute and sometimes also a job_cmd.sbatch_status, but
 for state transitions in the Supervisor, a pending OP_RUN is sufficient.
 
+### API: downloadDataFile
+
+### API: jobSupervisorPing
+
+Special API: HTTP request to return state of supervisor synchronously,
+independent of a particular job.
+
+### API: runCancel
+
+* OP_CANCEL
+* OP_RUN
+* job_cmd.get_data_file
+* job_cmd.get_simulation_frame
+* job_cmd.sequential_result
+
+### API: runSimulation
+
+|Pending Op|Action
+|-|-|
+|OP_CANCEL|[queue](#action-queue)|
+|OP_RUN|status_or_force|
+* job_cmd.get_data_file
+* job_cmd.get_simulation_frame
+* job_cmd.sequential_result
+
+### API: runStatus
+
+### API: sbatchLogin
+
+### API: simulationFrame
+
+
 ### Action: queue
 
 put the translated op in the queue for the job,
@@ -52,34 +84,3 @@ e.g. runCancel enqueues OP_CANCEL.
 * status_or_force - If force, issue a cancel then run.  If the hash
 matches the running job, reply status. Otherwise, if the hash doesn't
 match, it's an error.
-
-### api_downloadDataFile
-
-### api_jobSupervisorPing
-
-Special API: HTTP request to return state of supervisor synchronously,
-independent of a particular job.
-
-### api_runCancel
-
-* OP_CANCEL
-* OP_RUN
-* job_cmd.get_data_file
-* job_cmd.get_simulation_frame
-* job_cmd.sequential_result
-
-### api_runSimulation
-
-|Pending Op|Action
-|-|-|
-|OP_CANCEL|queue|
-|OP_RUN|status_or_force|
-* job_cmd.get_data_file
-* job_cmd.get_simulation_frame
-* job_cmd.sequential_result
-
-### api_runStatus
-
-### api_sbatchLogin
-
-### api_simulationFrame
