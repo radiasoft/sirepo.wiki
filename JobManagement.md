@@ -32,7 +32,7 @@ are always synchronous.
 ## API/Op State Transitions
 
 [Issue #2164](https://github.com/radiasoft/sirepo/issues/2164) caused
-us to step back and evaluate the state trnansitions. The following maps
+us to step back and evaluate the state transitions. The following maps
 state transitions due to API events when a job has a particular Op pending.
 
 OP_ANALYSIS is a single entry point, which results in a subprocess
