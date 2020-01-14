@@ -19,7 +19,8 @@ job_agent.  An Op has at least one response, and sometimes multiple
 responses (repeated status updates). This means that Ops are a "state"
 to be managed.
 
-Some API calls result in multiple Ops, but map one-to-one to an Op.
+Some API calls result in multiple Ops, but most map one-to-one to a
+single Op.
 
 Due to legacy of how the GUI works, APIs are sent that have modal
 responses, specifically runSimulation, which results either in a status
@@ -50,11 +51,12 @@ The tables below have links to actions which are define further down.
 
 |Pending Op|Action|
 |-|-|
-|OP_CANCEL||
-|OP_RUN||
-|job_cmd.get_data_file||
-|job_cmd.get_simulation_frame||
-|job_cmd.sequential_result||
+|None|[send_or_not_found](#action-send_or_not_found)|
+|OP_CANCEL|[queue](#action-queue)|
+|OP_RUN|[send_or_not_found](#action-send_or_not_found)|
+|job_cmd.get_data_file|[queue](#action-queue)|
+|job_cmd.get_simulation_frame|[queue](#action-queue)|
+|job_cmd.sequential_result|[queue](#action-queue)|
 
 ### API: jobSupervisorPing
 
@@ -65,6 +67,7 @@ independent of a particular job.
 
 |Pending Op|Action|
 |-|-|
+|None|[reply_canceled](#action-reply_canceled)|
 |OP_CANCEL|[reply_canceled](#action-reply_canceled)|
 |OP_RUN|[cancel](#action-cancel)|
 |job_cmd.get_data_file|[reply_normally](#action-reply_normally)|
@@ -75,9 +78,9 @@ independent of a particular job.
 
 |Pending Op|Action|
 |-|-|
-|None||
+|None|[run_or_result](#action-run_or_result)|
 |OP_CANCEL|[queue](#action-queue)|
-|OP_RUN|[status_or_force](#action-status_or_force)|
+|OP_RUN|[status_or_collision](#action-status_or_collision)|
 |job_cmd.get_data_file|[queue_or_reply](#action-queue_or_reply)|
 |job_cmd.get_simulation_frame|[queue_or_reply](#action-queue_or_reply)|
 |job_cmd.sequential_result|[queue_or_reply](#action-queue_or_reply)|
@@ -86,28 +89,29 @@ independent of a particular job.
 
 |Pending Op|Action|
 |-|-|
-|None|[status_or_result](#status_or_result)|
+|None|[status_or_result](#action-status_or_result)|
 |OP_CANCEL|[status](#action-status)|
 |OP_RUN|[status](#action-status)|
-|job_cmd.get_data_file||
-|job_cmd.get_simulation_frame||
-|job_cmd.sequential_result||
+|job_cmd.get_data_file|[status](#action-status)|
+|job_cmd.get_simulation_frame|[status](#action-status)|
+|job_cmd.sequential_result|[status](#action-status)|
 
 ### API: sbatchLogin
 
-*Not currently being handled in this state transition diagram.*
-
 All other APIs should be queued until the sbatchLogin completes.
+
+If sbatchLogin comes in, and there are pending ops, error.
 
 ### API: simulationFrame
 
 |Pending Op|Action|
 |-|-|
-|OP_CANCEL||
-|OP_RUN||
-|job_cmd.get_data_file||
-|job_cmd.get_simulation_frame||
-|job_cmd.sequential_result||
+|None|[send_or_not_found](#action-send_or_not_found)|
+|OP_CANCEL|[queue](#action-queue)|
+|OP_RUN|[send_or_not_found](#action-send_or_not_found)|
+|job_cmd.get_data_file|[queue](#action-queue)|
+|job_cmd.get_simulation_frame|[queue](#action-queue)|
+|job_cmd.sequential_result|[queue](#action-queue)|
 
 ### Action: cancel
 
@@ -148,22 +152,36 @@ immediately with the status of the ComputeJob.
 
 Otherwise, reply `missing`.
 
-### Action: status_or_force
+### Action: status_or_collision
 
-If force, send a cancel, wait
-for cancel to complete, then send run (ahead of any other
-ops_pending_send).
-*rjn: rethinking this. The force should meand that GUI issues a cancel
-first, then a run. We need to avoid this type of state management
-in the supervisor, because the GUI should know the state of the simulation
-at all times. If the state disagrees, it's because another GUI is doing
-something simultaneously, and that should result in an error.*
+If not force and the computeJobHash/Serial matches, reply with status.
 
-If the hash matches the running job, reply status.
+If force, reply collision. A job is already running from another GUI.
 
-Otherwise, if the hash doesn't match, it's an error (the
-GUI should have canceled before trying to start, or there is a
-collision with another simulation).
+Otherwise, if the hash doesn't match, reply collision. A job is
+already running from another GUI.
+
+### Action: run_or_result
+
+If force or computeJobHash/Serial does not match, send an OP_RUN and
+reply with status.
+
+Otherwise, [status_or_result](#action-status_or_result).
+
+### Action: send
+
+Send the translated op and wait for the reply.
+
+### Action: send_or_not_found
+
+If is parallel, the computeJobHash/Serial matches,
+and the status is running, pending, canceled, or completed,
+[send](#action-send).
+
+If is sequential, and the status is completed, [send](#action-send).
+
+Otherwise, reply not found, because the job is still running or does
+not match.
 
 ### Action: status_or_result
 
