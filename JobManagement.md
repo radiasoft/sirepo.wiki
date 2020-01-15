@@ -117,14 +117,15 @@ error. The agent is alive.
 
 ### Action: cancel
 
-If the computeJobHash and computeJobSerial are valid, set the state to
+If the computeJobHash and computeJobSerial are valid or already exited, set the state to
 canceled. Send a OP_CANCEL to the agent. Wait for the reply.
 
-If an OP_RUN is in the queue or pending, discard any result and reply canceled.
+If an OP_RUN is in the queue or pending, [discard_and_cancel](#action-discard_and_cancel).
+
 
 ### Action: discard_and_cancel
 
-Wait for a reply, discard it, and [reply_canceled](#action-reply_canceled).
+[reply_canceled](#action-reply_canceled), discard normal reply when it comes in.
 
 If the op is queued, then discard the op, and [reply_canceled](#action-reply_canceled).
 
@@ -145,10 +146,12 @@ Reply canceled (even if the hash/serial is invalid).
 
 ### Action: reply_normally
 
-Wait for the Op to complete and return the reply as received
+If parallel, wait for the Op to complete and return the reply as received
 (no need to check hash).
 
 A cancel will not discard a queued API bound to this action.
+
+If sequential, [discard_and_cancel](#action-discard_and_cancel).
 
 ### Action: status
 
@@ -159,12 +162,12 @@ Otherwise, reply `missing`.
 
 ### Action: status_or_collision
 
-If not force and the computeJobHash/Serial matches, reply with status.
+If running or pending and force or the computeJobHash/Serial does not match,
+reply collision. The job is already running from another GUI.
 
-If force, reply collision. A job is already running from another GUI.
+If force or mismatch or not in completed state, run the simulation.
 
-Otherwise, if the hash doesn't match, reply collision. A job is
-already running from another GUI.
+Otherwise, [status_or_result](#action-status_or_result).
 
 ### Action: run_or_result
 
