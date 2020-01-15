@@ -33,7 +33,8 @@ are always synchronous.
 
 [Issue #2164](https://github.com/radiasoft/sirepo/issues/2164) caused
 us to step back and evaluate the state transitions. The following maps
-state transitions due to API events when a job has a particular Op pending.
+state transitions due to API events when a job has a particular Op
+pending or queued.
 
 OP_ANALYSIS is a single entry point, which results in a subprocess
 call to
@@ -49,7 +50,7 @@ The tables below have links to actions which are define further down.
 
 ### API: downloadDataFile
 
-|Pending Op|Action|
+|Op|Action|
 |-|-|
 |None|[send_or_not_found](#action-send_or_not_found)|
 |OP_CANCEL|[queue](#action-queue)|
@@ -65,7 +66,7 @@ independent of a particular job.
 
 ### API: runCancel
 
-|Pending Op|Action|
+|Op|Action|
 |-|-|
 |None|[reply_canceled](#action-reply_canceled)|
 |OP_CANCEL|[reply_canceled](#action-reply_canceled)|
@@ -76,7 +77,7 @@ independent of a particular job.
 
 ### API: runSimulation
 
-|Pending Op|Action|
+|Op|Action|
 |-|-|
 |None|[run_or_result](#action-run_or_result)|
 |OP_CANCEL|[queue](#action-queue)|
@@ -87,7 +88,7 @@ independent of a particular job.
 
 ### API: runStatus
 
-|Pending Op|Action|
+|Op|Action|
 |-|-|
 |None|[status_or_result](#action-status_or_result)|
 |OP_CANCEL|[status](#action-status)|
@@ -100,11 +101,12 @@ independent of a particular job.
 
 All other APIs should be queued until the sbatchLogin completes.
 
-If sbatchLogin comes in, and there are pending ops, error.
+If sbatchLogin comes in, and there are ops pending or queued,
+error. The agent is alive.
 
 ### API: simulationFrame
 
-|Pending Op|Action|
+|Op|Action|
 |-|-|
 |None|[send_or_not_found](#action-send_or_not_found)|
 |OP_CANCEL|[queue](#action-queue)|
@@ -118,9 +120,13 @@ If sbatchLogin comes in, and there are pending ops, error.
 If the computeJobHash and computeJobSerial are valid, set the state to
 canceled. Send a OP_CANCEL to the agent. Wait for the reply.
 
+If an OP_RUN is in the queue or pending, discard any result and reply canceled.
+
 ### Action: discard_and_cancel
 
-Wait for a reply, discard it, and reply canceled.
+Wait for a reply, discard it, and [reply_canceled](#action-reply_canceled).
+
+If the op is queued, then discard the op, and [reply_canceled](#action-reply_canceled).
 
 ### Action: queue
 
@@ -129,12 +135,9 @@ e.g. runCancel enqueues OP_CANCEL.
 
 ### Action: queue_or_reply
 
-If the request has a valid hash and computeJobSerial, queue the Op.
+If the request has a valid hash and computeJobSerial or force, queue the Op.
 
-Otherwise, reply not found or hash collision.
-
-Put the translated op in the driver's queue (ops_pending_send).
-e.g. runCancel enqueues OP_CANCEL.
+Otherwise, reply collision.
 
 ### Action: reply_canceled
 
@@ -142,8 +145,10 @@ Reply canceled (even if the hash/serial is invalid).
 
 ### Action: reply_normally
 
-Wait for the pending Op to complete and return the reply as received
+Wait for the Op to complete and return the reply as received
 (no need to check hash).
+
+A cancel will not discard a queued API bound to this action.
 
 ### Action: status
 
@@ -175,10 +180,12 @@ Send the translated op and wait for the reply.
 ### Action: send_or_not_found
 
 If is parallel, the computeJobHash/Serial matches,
-and the status is running, pending, canceled, or completed,
-[send](#action-send).
+and the status is running, pending, canceled, or completed:
+* If no other OP_ANALYSIS in the queue, [send](#action-send).
+* Otherwise, [queue](#action-queue).
 
-If is sequential, and the status is completed, [send](#action-send).
+If is sequential, and the status is completed, [send](#action-send) unless
+there is an OP_ANALYSIS ahead of this API, then [queue](#action-queue).
 
 Otherwise, reply not found, because the job is still running or does
 not match.
