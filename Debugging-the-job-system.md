@@ -54,7 +54,6 @@ The supervisor log messages are crucial in debugging the system. In development 
 
 For the purpose of this guide we will also include any messages written by the drivers (ex [this](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L243)) as a "supervisor" message since they are written to the same stdout stream as the supervisor.
 
-
 ## Agents
 Each agent writes their logs to different locations
 
@@ -74,6 +73,79 @@ Once on the host you can retrieve logs for a container using journald and the co
 Sbatch is the trickiest of agents to debug. Because agents run as the user who requested the agent we don't have access to their logs. If you are debugging running as yourself on NERSC you can ssh into Cori and view your own log files. The sbatch agent's working directory is `/global/cscratch1/sd/<sbatch_user>/sirepo-<env>`. For example, `/global/cscratch1/sd/rms/sirepo-dev`. A log file (`job_agent.log`) will be created in that directory and agent logs written to it.
 
 When an Sbatch agent is started it checks to see if there is an existing `job_agent.log`. If there is one it copies it over to the supervisor db and outputs it in a file named [`<datetime>-remote.log`](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/sbatch.py#L158). In addition if there is any output created when starting the agent (there shouldn't be but might be on error). Then it stores the the output in a file named [`<datetime>-start.log`](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/sbatch.py#L158). Both of these files are place in `<srdb-root>/user/<user-id>/agent-sbatch/<sbatch-hostname>/<datetime-remote||start>.log`.
+
+## Tracking the flow of a request
+Below is a walkthrough of a run simulation request and how to track its progress across the system. For this demo I'll use a local agent. For Docker and sbatch the only difference is you'll need to locate the `job_agent.log` for those specific agent types as described above.
+1. An incoming request to the flak server
+```text
+Feb 24 21:39:10 15897     3 ../sirepo/job_api.py:183:_request api=api_runSimulation runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport computeJid=LoIEQ6fa-Mtk0hZyj-heightWeightReport
+```
+2. An incoming request to the job supervisor (runDir and computeJid matches flask request).
+```
+Feb 24 21:39:11 14458     0 sirepo/pkcli/job_supervisor.py:173:_incoming class=<class 'sirepo.job_supervisor.ServerReq'> content={'analysisModel': 'heightWeightReport', 'api': 'api_runSimulation', 'computeJid': 'LoIEQ6fa-Mtk0hZyj-heightWeightReport', 'computeJobHash': 'ae629e4c20b23a65c1ca5bcea480334a', 'computeJobSerial': 0, 'computeModel': 'heightWeightReport', 'data': {<SNIP>}, 'isParallel': False, 'jobRunMode': 'sequential', 'reqId': 'ZMCMHyAFVrgMResV45Tm98PfUXTpas0w', 'runDir': '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport', 'serverSecret':<REDACTED>, 'simulationId': 'Mtk0hZyj', 'simulationType': 'myapp', 'simulation_lib_dir': '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/lib', 'uid': 'LoIEQ6fa', 'userDir': '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa'}
+```
+3. This creation of a ServerReq (computeJid matches incoming request).
+```text
+Feb 24 21:39:11 14458     0 sirepo/job_supervisor.py:206:receive ServerReq(api_runSimulation, LoIEQ6fa-Mtk0hZyj-heightWeightReport)
+```
+4. This creation of an op (runDir matches).
+```text
+Feb 24 21:39:11 14458     0 sirepo/job_supervisor.py:619:__init__ self=_Op(run, bYkV3a) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
+```
+5. The start of an agent (uid matches).
+```text
+Feb 24 21:39:11 14458     0 sirepo/job_driver/__init__.py:73:__init__ self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[])
+6. An incoming message from the agent letting us know that it is started (agentId matches).
+```text
+Feb 24 21:39:12 14458     0 sirepo/pkcli/job_supervisor.py:173:_incoming class=<class 'sirepo.job_driver.AgentMsg'> content={'agentId': 'FMLcAswdbKmy8khkOyVrdiDEaiHUjuJo', 'opName': 'alive'}
+```
+7. The sending of the run op that was created above (opId matches).
+```text
+Feb 24 21:39:12 14458     0 sirepo/job_driver/__init__.py:243:send self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[_Op(run, bYkV3a)]) op=_Op(run, bYkV3a) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
+```
+8. The agent received the op (again opId matches).
+```text
+Feb 24 21:39:12 14644     0 ../../../../../sirepo/pkcli/job_agent.py:208:_op op=run opId=bYkV3a runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
+```
+9. The agent replying to the run op (agentId and opId match).
+```text
+Feb 24 21:39:12 14458     0 sirepo/job_driver/__init__.py:338:_receive self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[_Op(run, bYkV3a)]) opName=run opId=bYkV3a
+```
+10. The start of the job_cmd in the runDir (runDir matches)
+```text
+Feb 24 21:39:12 14644     0 ../../../../../sirepo/pkcli/job_agent.py:760:start cmd=('/bin/bash', '-l') stdin=b"source $HOME/.bashrc
+set -e
+mkdir -p '.'
+cd '.'
+pyenv shell py2
+export SIREPO_MPI_CORES='1'
+export SIREPO_SIM_DATA_LIB_FILE_URI=''
+export PYKERN_PKCONFIG_CHANNEL='dev'
+export PYKERN_PKDEBUG_CONTROL='.*'
+export PYKERN_PKDEBUG_OUTPUT=''
+export PYKERN_PKDEBUG_REDIRECT_LOGGING=''
+export PYKERN_PKDEBUG_WANT_PID_TIME='1'
+export SIREPO_FEATURE_CONFIG_JOB='1'
+export PYTHONPATH=''
+export PYTHONSTARTUP=''
+export PYTHONUNBUFFERED='1'
+export SIREPO_AUTH_LOGGED_IN_USER='LoIEQ6fa'
+export SIREPO_JOB_VERIFY_TLS='False'
+export SIREPO_JOB_MAX_MESSAGE_SIZE='100000000'
+export SIREPO_JOB_PING_INTERVAL_SECS='120'
+export SIREPO_JOB_PING_TIMEOUT_SECS='240'
+export SIREPO_SRDB_ROOT='/home/vagrant/src/radiasoft/sirepo/run'
+exec 'sirepo' 'job_cmd' '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport/in-BM6b8nfbOmrsK8PQxMaJlmH9e9nEsI6G.json'
+"
+```
+11. The agent reading in from the job_cmd that the run is complete (jid, op_id, and run_dir match)
+```text
+Feb 24 21:39:15 14644     0 ../../../../../sirepo/pkcli/job_agent.py:816:_read_stream cmd=_Cmd(jid=LoIEQ6fa-Mtk0hZyj-heightWeightReport op_id=bYkV3a job_cmd=compute run_dir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport) stdout=b'{"state":"completed"}
+```
+12. The message received by the supervisor that the run is complete (agentId and opId match)
+```text
+Feb 24 21:39:15 14458     0 sirepo/job_driver/__init__.py:338:_receive self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[_Op(run, bYkV3a)]) opName=run opId=bYkV3a
+```
 
 
 
