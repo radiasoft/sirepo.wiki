@@ -52,7 +52,7 @@ These files are most useful when you want to know what information the superviso
 ### Supervisor log messages.
 The supervisor log messages are crucial in debugging the system. In development they are written to stdout and on production they are written to journald (TODO rn how to find them?). 
 
-For the purpose of this guide we will also include any messages written by the drivers (ex [this](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L243)) as "supervisor" message since they are written to the same stdout stream as the supervisor.
+For the purpose of this guide we will also include any messages written by the drivers (ex [this](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L243)) as a "supervisor" message since they are written to the same stdout stream as the supervisor.
 
 
 ## Agents
