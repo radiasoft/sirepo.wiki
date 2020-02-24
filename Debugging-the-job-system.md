@@ -75,8 +75,5 @@ Sbatch is the trickiest of agents to debug. Because agents run as the user who r
 
 When an Sbatch agent is started it checks to see if there is an existing `job_agent.log`. If there is one it copies it over to the supervisor db and outputs it in a file named [`<datetime>-remote.log`](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/sbatch.py#L158). In addition if there is any output created when starting the agent (there shouldn't be but might be on error). Then it stores the the output in a file named [`<datetime>-start.log`](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/sbatch.py#L158). Both of these files are place in `<srdb-root>/user/<user-id>/agent-sbatch/<sbatch-hostname>/<datetime-remote||start>.log`.
 
-## An example debugging journey
-
-
 
 
