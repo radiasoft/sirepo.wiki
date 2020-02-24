@@ -2,7 +2,7 @@
 Debugging the job system involves looking at logs for the Flask server, job supervisor, and agent(s). Agents in the local, Docker, and Sbatch execution modes all write their logs messages to different locations but interpretation of the logs is generally the same. Below you'll find instructions for debugging the job system independent of the type of agents running and below that you'll find specific instructions for the different types of agents.
 
 ## General debugging of the job system
-Regardless of the type of agent in use, the Flask server and the job supervisor are debugged in the same manner. In addition, the keys you'll use to track the flow of messages across the system are the same. These id's identify a compute job (computeJid), a user (uid), a location where a simulation is run (runDir), an operation (opIds), and an agent (agentId).
+Regardless of the type of agent in use, the Flask server and the job supervisor are debugged in the same manner. The keys you'll use to track the flow of messages across the system are the same. These id's identify a compute job (computeJid), a user (uid), a location where a simulation is run (runDir), an operation (opIds), and an agent (agentId).
 
 Across the system we try to use the pkdebug_str() (ex [for a ServerReq](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L119)) method to format the string representation of objects. This method is similar to \_\_str\_\_ except [it passes through](https://github.com/radiasoft/pykern/blob/7f53a2d8647699dcf6384f1627d5c6a57e999ddc/pykern/pkdebug.py#L624) our truncation and redaction logging system.
 
