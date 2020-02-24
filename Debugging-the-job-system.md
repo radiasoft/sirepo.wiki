@@ -41,7 +41,7 @@ These tell you what api was requested (ex `api_simulationFrame`) and the runDir 
 The job supervisor is the broker of all messages in the system. It is likely the most important place to read logs when debugging the job system.
 
 ### Supervisor db files
-For each simulation the supervisor uses the computeJid (compute job id) as the "primary key" to [keep track of the simulation](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L181) (see the computeJid section below for more details on this key; TODO link to doc).
+For each simulation the supervisor uses the computeJid (compute job id) as the "primary key" to [keep track of the simulation](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L181).
 
 The supervisor keeps a record of every computeJid and [metadata](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L262) about the it (ex start time, status). It [persists this data](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L292) to the database in json files. The filename for each file is the computeJid. The files also contain a list of historic runs of the computeJid with a few of the most important [metadata fields](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L39).
 
