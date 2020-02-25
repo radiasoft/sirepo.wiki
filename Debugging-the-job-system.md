@@ -11,7 +11,7 @@ Across the system we try to use the pkdebug_str() (ex [for a ServerReq](https://
 Every user has a globally unique 8 character id (ex `vn9m3eZW`).
 
 #### computeJid (compute job id)
-Each simulation corresponds to a globally unique computeJid . The supervisor [keeps a record](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L181) of every computeJid and uses them as the first level of separation for requests. [Compute jid's are composed of](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/sim_data/__init__.py#L395) a user id, simulation id, and compute model each separated by a dash (ex `vn9m3eZW-i9btqxdR-fluxReport.json`).
+Each simulation corresponds to a globally unique computeJid . The supervisor [keeps a record](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L181) of every computeJid and uses them as the first level of separation for requests. [Compute jid's are composed of](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/sim_data/__init__.py#L395) a user id, simulation id, and compute model each separated by a dash (ex `vn9m3eZW-i9btqxdR-fluxReport`).
 
 #### agentId
 Agent Ids uniquely identify an instance of an agent. They are [assigned to each agent](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L51) for the life of the system. Even if an agent is killed (or crashes) and is restarted it will still have the same agentId. Every incoming message will have an agent Id letting the supervisor know which agent the message is from.
