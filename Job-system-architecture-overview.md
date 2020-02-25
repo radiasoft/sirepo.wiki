@@ -29,8 +29,22 @@ Things to take note of in job_supervisor.py:
 - Once an incoming request is deemed valid (ex through checks like [this](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L339)). It is worked through a series of steps trying to gain resources until it is ultimately [sent to an agent](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L242). Resources are things like an [active websocket connection](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L221) with an agent, [compute resource](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L111) to run a simulation, etc. The loop is necessary because whenever we wait on a resource being available we [raise Awaited](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L112) and start the loop over and make sure that the state assumptions we made above are still valid (ex. does the websocket still exist?). This is the nature of non-preemptable concurrent programming, any state above an await cannot be guaranteed to be the same below an await so it must be checked again. For more info on this read [this document](https://github.com/radiasoft/pykern/wiki/AsynchPython).
 
 #### Job drivers
-Job drivers are the last component of the supervisor. I use the word "last" becuase once a request has mad it through all the way through the supervisor a driver will send it on to an agent. Drivers handle the life-cycle and communication with agents. There are different types of drivers which communicate with their respective type of agents.
+Job drivers are the last component of the supervisor. I use the word "last" because once a request has made it all the way through the supervisor a driver will send it on to an agent. Drivers handle the life-cycle of agents as well as communicating with agents. There are different types of drivers which communicate with their respective type of agents.
 
 Each driver implementation is a subclass of the [DriverBase class](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L43).
 
 #### [job_driver.local.py](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/local.py)
+The local driver type starts agents that run as a [unix process](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/local.py#L125) on the same machine as the supervisor. This class of drivers are usually used for local development.
+
+#### [job_driver.docker.py](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/docker.py)
+The docker driver type starts agents that run [inside of a docker container](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/docker.py#L160). This class of drivers can be used for local development and they are what we run in production.
+
+#### [job_driver.sbatch.py](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/sbatch.py)
+The sbatch driver type starts agents that know how to execute jobs using [Slurm](https://slurm.schedmd.com/documentation.html). It does this by [shh'ing into a machine](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/sbatch.py#L147) that is running Slurm and executing Slurm commands to start the job. You can run sbatch while developing (assuming you have slurm installed) and we run it in production to talk with [NERSC](https://docs.nersc.gov/systems/cori/).
+
+### [Agents](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/pkcli/job_agent.py)
+Agents are the "workers" of the job system. They take commands from the sueprvisor, run them, and report back the results.
+
+Local and Docker agents are the same except for where they are running (ex inside of a docker container).
+
+Sbatch agents are slightly different because they must execute commands talking to Slurm (ex [prepare simulation](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/pkcli/job_agent.py#L596). 
