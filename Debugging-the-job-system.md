@@ -41,10 +41,16 @@ for the life of the job supervisor. Even if an agent is killed (or crashes) and
 is restarted it will still have the same agentId. Every incoming message will
 have an agentId letting the supervisor know which agent the message is from.
 
-Agents Ids are 32 character uuids (ex `VrwfCGHEGFf9mHdIEwYKsTmVy1XSBqI3`) but in
-log messages we truncate the id to be [only the first six
+AgentId's are a **secret**. They uniquely identify an agent and are used to route
+incoming messages. If they were to be exposed anyone with the id could
+impersonate that agent.
+
+Agents Ids are [32 character randomly generated
+strings](https://github.com/radiasoft/sirepo/blob/a8b9730077974b45e0ea985a76eb424a7c541ea5/sirepo/util.py#L197)
+(ex `VrwfCGHEGFf9mHdIEwYKsTmVy1XSBqI3`) but in log messages we truncate the id
+to be [only the first four
 characters](https://github.com/radiasoft/sirepo/blob/a8b9730077974b45e0ea985a76eb424a7c541ea5/sirepo/job_driver/__init__.py#L199)
-(ex `VrwfCGHEGFf9mHdIEwYKsTmVy1XSBqI3` becomes `VrwfCG`) which is enough for
+(ex `VrwfCGHEGFf9mHdIEwYKsTmVy1XSBqI3` becomes `Vrwf`) which is enough for
 identification in logs.
 
 #### opId (operation id)
@@ -60,10 +66,11 @@ OpId's are similar to agentId's in that they are 32 character uuids that are
 truncated to 6 characters in the logs.
 
 #### runDir (run directory)
-Run dir's are filesystem locations in the db where a simulation is run. You can
-use the runDir to go to the location in the db and see the files that have been
-used in the simulation (ex in.json, parameters.py). A runDir has a few
-components that can be useful to pull information out of.
+Run dir's are filesystem locations in the db where a simulation is run. In the
+docker and local case the runDirs are on the host the simulation is run on. In
+the sbatch case they are on the sbatch host. You can eaxamine the runDir to see
+the files that have been used in the simulation (ex in.json, parameters.py). A
+runDir has a few components that can be useful to pull information out of.
 
 For example imagine this runDir
 `/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW/srw/i9btqxdR/multiElectronAnimation`. You
@@ -119,17 +126,14 @@ supervisor has about a computeJid (ex the status of the simulation).
 
 ### Supervisor log messages.
 The supervisor log messages are crucial in debugging the system. In development
-they are written to stdout and on production they are written to journald (TODO
-rn how to find them?).
+they are written to stdout and on production they are written to journald.
 
-For the purpose of this guide we will also include any messages written by the
-drivers (ex
-[this](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_driver/__init__.py#L243))
-as a "supervisor" message since they are written to the same stdout stream as
-the supervisor.
+In the journald case you can read the logs using `journalctl -u
+sirepo_job_supervisor`. This is configured using
+[rsconf](https://github.com/radiasoft/rsconf/blob/2a3a0d895d72a9b4579747e7eccad4fc09d51019/rsconf/component/sirepo_job_supervisor.py#L30%C2%A0which)
 
 ## Agents
-Each agent writes their logs to different locations
+Each agent writes their logs to different locations.
 
 ### Local
 Local agents write their logs to the same stdout stream as the supervisor. This
@@ -137,24 +141,34 @@ makes local development easier so you can see sequential logs between the
 supervisor and agent interleaved correctly.
 
 ### Docker
-Docker agents write their logs to journald in development and production. In order to find the logs you need two pieces of information. First, you need the container name. This is in the form `srj-<s || p>-<user-id>` (s stands for sequential and p for parallel) ( you can search the logs for `cname` to find container names). Second you need the host that the docker agent is running on. In development this is always your local machine so the host isn't important but in production we run the agents on multiple machines. We don't aggregate logs to a single place so you need to ssh into the specific host to get the logs. To find the host in the supervisor logs search for the uid and the keyword "running" and "run" (ex `vn9m3eZW.*running.* run `). This will yield a log line like:
-
-```text
+Docker agents write their logs to journald in development and production. In
+order to find the logs you need two pieces of information. First, you need the
+container name. This is in the form `srj-<s || p>-<user-id>` (s stands for
+sequential and p for parallel). Second, you need the host that the docker agent
+is running on. In development this is always your local machine so the host
+isn't important but in production we run the agents on multiple machines. You
+need to ssh into the specific host to get the logs. To find the host in the
+supervisor logs search for the uid and the keyword "running" and "run" (ex
+`vn9m3eZW.*running.* run `). This will yield a log line like:</br>
+``` text
 Feb 24 20:07:49  9207     0 sirepo/job_driver/docker.py:183:_cmd self=DockerDriver(agentId=3gr1Uu kind=sequential uid=vn9m3eZW ops=[_Op(run, 3r3MYv)]) running: docker --host=tcp://localhost.localdomain:2376 --tlsverify --tlscacert=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/cacert.pem --tlscert=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/cert.pem --tlskey=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/key.pem run --attach=stdin --cpus=1 --init --interactive --memory=1g --name=srj-s-vn9m3eZW --network=host --rm --ulimit=core=0 --ulimit=nofile=1024 --user=1000 --volume=/home/vagrant/src:/home/vagrant/src:ro --volume=/home/vagrant/.pyenv:/home/vagrant/.pyenv:ro --volume=/home/vagrant/.local:/home/vagrant/.local:ro --volume=/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW:/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW radiasoft/sirepo:dev /bin/bash -l
 ```
 
-This shows the `docker run` command that was used to start the agent. The `--host` flag will show you the host that the container is being run on (ex `--host=tcp://localhost.localdomain:2376`). You'll need to ssh into that host to access the logs.
+This shows the `docker run` command that was used to start the agent. The
+`--host` flag will show you the host that the container is being run on (ex
+`--host=tcp://localhost.localdomain:2376`). You'll need to ssh into that host to
+access the logs.
 
-Once on the host you can retrieve logs for a container using journald and the container name. For example, `journalctl CONTAINER_NAME=srj-s-vn9m3eZW`.
+Once on the host you can retrieve logs for a container using journald and the
+container name. For example, `journalctl CONTAINER_NAME=srj-s-vn9m3eZW`.
 
 ### Sbatch (NERSC)
 Sbatch is the trickiest of agents to debug. Because agents run as the user who
-requested the agent we don't have access to their logs. If you are debugging
-running as yourself on NERSC you can ssh into Cori and view your own log
-files. The sbatch agent's working directory is
-`/global/cscratch1/sd/<sbatch_user>/sirepo-<env>`. For example,
-`/global/cscratch1/sd/rms/sirepo-dev`. A log file (`job_agent.log`) will be
-created in that directory and agent logs written to it.
+requested the agent we don't have access to their logs. If you are debugging a
+job you ran as yourself on NERSC you can ssh into Cori and view your own log
+files. The sbatch agent's working directory is `$SCRATCH/sirepo-<env>`. For
+example, `$SCRATCH/sirepo-dev`. A log file
+(`$SCRATCH/sirepo-<env>/job_agent.log`) will be created and logs written to it.
 
 When an Sbatch agent is started it checks to see if there is an existing
 `job_agent.log`. If there is one it copies it over to the supervisor db and
@@ -172,7 +186,7 @@ across the system. For this demo I'll use a local agent. For Docker and sbatch
 the only difference is you'll need to locate the `job_agent.log` for those
 specific agent types as described above.
 
-1. An incoming request to the flak server<br/>
+1. An incoming request to the Flask server<br/>
 ```text
 Feb 24 21:39:10 15897     3 ../sirepo/job_api.py:183:_request api=api_runSimulation runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport computeJid=LoIEQ6fa-Mtk0hZyj-heightWeightReport
 ```
@@ -180,18 +194,19 @@ Feb 24 21:39:10 15897     3 ../sirepo/job_api.py:183:_request api=api_runSimulat
 ```text
 Feb 24 21:39:11 14458     0 sirepo/pkcli/job_supervisor.py:173:_incoming class=<class 'sirepo.job_supervisor.ServerReq'> content={'analysisModel': 'heightWeightReport', 'api': 'api_runSimulation', 'computeJid': 'LoIEQ6fa-Mtk0hZyj-heightWeightReport', 'computeJobHash': 'ae629e4c20b23a65c1ca5bcea480334a', 'computeJobSerial': 0, 'computeModel': 'heightWeightReport', 'data': {<SNIP>}, 'isParallel': False, 'jobRunMode': 'sequential', 'reqId': 'ZMCMHyAFVrgMResV45Tm98PfUXTpas0w', 'runDir': '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport', 'serverSecret':<REDACTED>, 'simulationId': 'Mtk0hZyj', 'simulationType': 'myapp', 'simulation_lib_dir': '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/lib', 'uid': 'LoIEQ6fa', 'userDir': '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa'}
 ```
-3. This creation of a ServerReq (computeJid matches incoming request).<br/>
+3. The creation of a ServerReq (computeJid matches incoming request).<br/>
 ```text
 Feb 24 21:39:11 14458     0 sirepo/job_supervisor.py:206:receive ServerReq(api_runSimulation, LoIEQ6fa-Mtk0hZyj-heightWeightReport)
 ```
-4. This creation of an op (runDir matches).<br/>
+4. The creation of an op (runDir matches).<br/>
 ```text
 Feb 24 21:39:11 14458     0 sirepo/job_supervisor.py:619:__init__ self=_Op(run, bYkV3a) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
 ```
 5. The start of an agent (uid matches).<br/>
 ```text
 Feb 24 21:39:11 14458     0 sirepo/job_driver/__init__.py:73:__init__ self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[])
-6. An incoming message from the agent letting us know that it is started (agentId matches).
+```
+6. An incoming message from the agent letting us know that it is started (agentId matches).<br/>
 ```text
 Feb 24 21:39:12 14458     0 sirepo/pkcli/job_supervisor.py:173:_incoming class=<class 'sirepo.job_driver.AgentMsg'> content={'agentId': 'FMLcAswdbKmy8khkOyVrdiDEaiHUjuJo', 'opName': 'alive'}
 ```
