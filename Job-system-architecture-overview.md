@@ -129,6 +129,12 @@ Sbatch agents are slightly different because they must execute
 commands talking to Slurm (ex
 [prepare\_simulation](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/pkcli/job_agent.py#L596).
 
+Agent's communicate with the supervisor [using
+websockets](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/pkcli/job_agent.py#L151).
+
+Once an agent is started they should remain alive with an active
+websocket connection for the life of the system.
+
 #### [Job cmd's](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/pkcli/job_cmd.py)
 Agent's execute job cmds. Job cmds directly interact with the codes
 and can be run in py2 or py3.
