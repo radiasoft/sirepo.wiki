@@ -73,10 +73,10 @@ the files that have been used in the simulation (ex in.json, parameters.py). A
 runDir has a few components that can be useful to pull information out of.
 
 For example imagine this runDir
-`/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW/srw/i9btqxdR/multiElectronAnimation`. You
-will find the user id (`.../user/<user-id>`; vn9m3eZW in the example), the
+`/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/srw/ZaU3VvUy/multiElectronAnimation`. You
+will find the user id (`.../user/<user-id>`; EPRSqtUW in the example), the
 simulation type (`.../<user-id>/<simulation-type>`; srw in the example),
-simulation Id (`.../<simulation-type>/<simulation-id>`; i9btqxdR in the
+simulation Id (`.../<simulation-type>/<simulation-id>`; ZaU3VvUy in the
 example), and compute model (`.../<simulation-id>/<compute-model>`;
 multiElectronAnimation in the example). With these keys you can find other
 pieces of information about the job (ex computeJid).
@@ -92,12 +92,12 @@ request](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530
 In the logs you will see messages like:
 
 ```text
-Feb 24 15:50:33  3412   126 ../sirepo/job_api.py:182:_request api=api_simulationFrame runDir=/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW/srw/i9btqxdR/multiElectronAnimation
+api=api_simulationFrame runDir=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/srw/ZaU3VvUy/multiElectronAnimation
 ```
 
 These tell you what api was requested (ex `api_simulationFrame`) and the runDir
 (ex
-`/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW/srw/i9btqxdR/multiElectronAnimation`)
+`/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/srw/ZaU3VvUy/multiElectronAnimation`)
 in use.
 
 ## The job supervisor
@@ -149,9 +149,9 @@ is running on. In development this is always your local machine so the host
 isn't important but in production we run the agents on multiple machines. You
 need to ssh into the specific host to get the logs. To find the host in the
 supervisor logs search for the uid and the keyword "running" and "run" (ex
-`vn9m3eZW.*running.* run `). This will yield a log line like:</br>
+`EPRS.*running.* run `). This will yield a log line like:</br>
 ``` text
-Feb 24 20:07:49  9207     0 sirepo/job_driver/docker.py:183:_cmd self=DockerDriver(agentId=3gr1Uu kind=sequential uid=vn9m3eZW ops=[_Op(run, 3r3MYv)]) running: docker --host=tcp://localhost.localdomain:2376 --tlsverify --tlscacert=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/cacert.pem --tlscert=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/cert.pem --tlskey=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/key.pem run --attach=stdin --cpus=1 --init --interactive --memory=1g --name=srj-s-vn9m3eZW --network=host --rm --ulimit=core=0 --ulimit=nofile=1024 --user=1000 --volume=/home/vagrant/src:/home/vagrant/src:ro --volume=/home/vagrant/.pyenv:/home/vagrant/.pyenv:ro --volume=/home/vagrant/.local:/home/vagrant/.local:ro --volume=/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW:/home/vagrant/src/radiasoft/sirepo/run/user/vn9m3eZW radiasoft/sirepo:dev /bin/bash -l
+DockerDriver(a=fgTm k=parallel u=EPRS [_Op(run, j2FX)]) running: docker --host=tcp://localhost.localdomain:2376 --tlsverify --tlscacert=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/cacert.pem --tlscert=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/cert.pem --tlskey=/home/vagrant/src/radiasoft/sirepo/run/docker_tls/localhost.localdomain/key.pem run --attach=stdin --cpus=2 --init --interactive --memory=1g --name=srj-p-EPRSqtUW --network=host --rm --ulimit=core=0 --ulimit=nofile=1024 --user=1000 --volume=/home/vagrant/src:/home/vagrant/src:ro --volume=/home/vagrant/.pyenv:/home/vagrant/.pyenv:ro --volume=/home/vagrant/.local:/home/vagrant/.local:ro --volume=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW:/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW radiasoft/sirepo:dev /bin/bash -l
 ```
 
 This shows the `docker run` command that was used to start the agent. The
@@ -160,7 +160,7 @@ This shows the `docker run` command that was used to start the agent. The
 access the logs.
 
 Once on the host you can retrieve logs for a container using journald and the
-container name. For example, `journalctl CONTAINER_NAME=srj-s-vn9m3eZW`.
+container name. For example, `journalctl CONTAINER_NAME=srj-p-EPRSqtUW`.
 
 ### Sbatch (NERSC)
 Sbatch is the trickiest of agents to debug. Because agents run as the user who
@@ -188,7 +188,7 @@ specific agent types as described above.
 
 1. An incoming request to the Flask server<br/>
 ```text
-Feb 24 21:39:10 15897     3 ../sirepo/job_api.py:183:_request api=api_runSimulation runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport computeJid=LoIEQ6fa-Mtk0hZyj-heightWeightReport
+api=api_runSimulation runDir=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/myapp/IVh7w74d/heightWeightReport
 ```
 2. An incoming request to the job supervisor (runDir and computeJid matches flask request).<br/>
 ```text
@@ -196,35 +196,35 @@ Feb 24 21:39:11 14458     0 sirepo/pkcli/job_supervisor.py:173:_incoming class=<
 ```
 3. The creation of a ServerReq (computeJid matches incoming request).<br/>
 ```text
-Feb 24 21:39:11 14458     0 sirepo/job_supervisor.py:206:receive ServerReq(api_runSimulation, LoIEQ6fa-Mtk0hZyj-heightWeightReport)
+ServerReq(api_runSimulation, EPRSqtUW-IVh7w74d-heightWeightReport)
 ```
 4. The creation of an op (runDir matches).<br/>
 ```text
-Feb 24 21:39:11 14458     0 sirepo/job_supervisor.py:619:__init__ self=_Op(run, bYkV3a) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
+_Op(run, pb5u) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/myapp/IVh7w74d/heightWeightReport
 ```
 5. The start of an agent (uid matches).<br/>
 ```text
-Feb 24 21:39:11 14458     0 sirepo/job_driver/__init__.py:73:__init__ self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[])
+LocalDriver(a=WUt4 k=sequential u=EPRS [])
 ```
 6. An incoming message from the agent letting us know that it is started (agentId matches).<br/>
 ```text
-Feb 24 21:39:12 14458     0 sirepo/pkcli/job_supervisor.py:173:_incoming class=<class 'sirepo.job_driver.AgentMsg'> content={'agentId': 'FMLcAswdbKmy8khkOyVrdiDEaiHUjuJo', 'opName': 'alive'}
+LocalDriver(a=WUt4 k=sequential u=EPRS [_Op(run, pb5u)]) opName=alive o=None
 ```
 7. The sending of the run op that was created above (opId matches).<br/>
 ```text
-Feb 24 21:39:12 14458     0 sirepo/job_driver/__init__.py:243:send self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[_Op(run, bYkV3a)]) op=_Op(run, bYkV3a) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
+LocalDriver(a=WUt4 k=sequential u=EPRS [_Op(run, pb5u)]) _Op(run, pb5u) runDir=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/myapp/IVh7w74d/heightWeightReport
 ```
 8. The agent received the op (again opId matches).<br/>
 ```text
-Feb 24 21:39:12 14644     0 ../../../../../sirepo/pkcli/job_agent.py:208:_op op=run opId=bYkV3a runDir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport
+opName=run o=pb5u runDir=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/myapp/IVh7w74d/heightWeightReport
 ```
 9. The agent replying to the run op (agentId and opId match).<br/>
 ```text
-Feb 24 21:39:12 14458     0 sirepo/job_driver/__init__.py:338:_receive self=LocalDriver(agentId=FMLcAs kind=sequential uid=LoIEQ6fa ops=[_Op(run, bYkV3a)]) opName=run opId=bYkV3a
+LocalDriver(a=WUt4 k=sequential u=EPRS [_Op(run, pb5u)]) opName=run o=pb5u
 ```
 10. The start of the job_cmd in the runDir (runDir matches)<br/>
 ```text
-Feb 24 21:39:12 14644     0 ../../../../../sirepo/pkcli/job_agent.py:760:start cmd=('/bin/bash', '-l') stdin=b"source $HOME/.bashrc
+cmd=('/bin/bash', '-l') stdin=b"source $HOME/.bashrc
 set -e
 mkdir -p '.'
 cd '.'
@@ -240,21 +240,21 @@ export SIREPO_FEATURE_CONFIG_JOB='1'
 export PYTHONPATH=''
 export PYTHONSTARTUP=''
 export PYTHONUNBUFFERED='1'
-export SIREPO_AUTH_LOGGED_IN_USER='LoIEQ6fa'
+export SIREPO_AUTH_LOGGED_IN_USER='EPRSqtUW'
 export SIREPO_JOB_VERIFY_TLS='False'
 export SIREPO_JOB_MAX_MESSAGE_SIZE='100000000'
 export SIREPO_JOB_PING_INTERVAL_SECS='120'
 export SIREPO_JOB_PING_TIMEOUT_SECS='240'
 export SIREPO_SRDB_ROOT='/home/vagrant/src/radiasoft/sirepo/run'
-exec 'sirepo' 'job_cmd' '/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport/in-BM6b8nfbOmrsK8PQxMaJlmH9e9nEsI6G.json'
+exec 'sirepo' 'job_cmd' '/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/myapp/IVh7w74d/heightWeightReport/in-rqBKJ5c09rBg3xVqTRV6WXWqaL9gDwHn.json'
 "
 ```
 11. The agent reading in from the job_cmd that the run is complete (jid, op_id, and run_dir match)<br/>
 ```text
-Feb 24 21:39:15 14644     0 ../../../../../sirepo/pkcli/job_agent.py:816:_read_stream cmd=_Cmd(jid=LoIEQ6fa-Mtk0hZyj-heightWeightReport op_id=bYkV3a job_cmd=compute run_dir=/home/vagrant/src/radiasoft/sirepo/run/user/LoIEQ6fa/myapp/Mtk0hZyj/heightWeightReport) stdout=b'{"state":"completed"}
+cmd=_Cmd(jid=EPRSqtUW-IVh7w74d-heightWeightReport o=pb5u job_cmd=compute run_dir=/home/vagrant/src/radiasoft/sirepo/run/user/EPRSqtUW/myapp/IVh7w74d/heightWeightReport) stdout=b'{"state":"completed"
 ```
 12. The message received by the supervisor that the run is complete (agentId and
 opId match)<br/>
-```text Feb 24 21:39:15 14458 0
-sirepo/job_driver/__init__.py:338:_receive self=LocalDriver(agentId=FMLcAs
-kind=sequential uid=LoIEQ6fa ops=[_Op(run, bYkV3a)]) opName=run opId=bYkV3a ```
+```text
+LocalDriver(a=WUt4 k=sequential u=EPRS [_Op(run, pb5u)]) opName=run o=pb5u
+```
