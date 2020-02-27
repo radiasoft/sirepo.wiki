@@ -58,7 +58,7 @@ Things to take note of in job\_supervisor.py:</br>
   instance](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L179). These
   instances are identified by their computeJid.</br>
   - Each ComputeJob instance is recorded in the [supervisor-job database](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L260)
-- Many requests (though not all). Result in [an
+- Many requests (though not all) result in [an
   op](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L462). These
   ops are what flow downstream of this system and ultimately are sent
   along to agents.</br>
