@@ -61,7 +61,7 @@ Things to take note of in job\_supervisor.py:</br>
 - Many requests (though not all) result in [an
   op](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L462). These
   ops are what flow downstream of this system and ultimately are sent
-  along to agents.</br>
+  to agents.</br>
 - Each op [has a driver
   instance](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L484). Drivers
   are what talk to agents (drivers and agents are explained in detail
