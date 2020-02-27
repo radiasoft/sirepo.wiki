@@ -15,13 +15,13 @@ in
 [server.py](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/server.py)). These
 api's are ones that don't interact with the [sirepo database
 (srdb)](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/srdb.py#L23)
-at all (ex. api\_homePage) or those that interact with the srdb but don't
-involve running a simulation (ex. api\_deleteSimulation).
+at all (ex. api\_homePage) or those that interact with the srdb but
+don't involve running a simulation (ex. api\_deleteSimulation).
 
 Other requests are sent on to the job system (the api's in
 [job\_api.py](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_api.py)). These
-api's involve running simulations (ex. api\_runStatus) or requests that
-need to make it to remote agents (ex. api\_sbatchLogin).
+api's involve running simulations (ex. api\_runStatus) or requests
+that need to make it to remote agents (ex. api\_sbatchLogin).
 
 The bulk of the work of the Flask server with regards to the job
 system is permissions and translating incoming requests into
@@ -57,6 +57,7 @@ Things to take note of in job\_supervisor.py:</br>
 - Each incoming request is routed to a [ComputeJob
   instance](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L179). These
   instances are identified by their computeJid.</br>
+  - Each ComputeJob instance is recorded in the [supervisor-job database](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L260)
 - Many requests (though not all). Result in [an
   op](https://github.com/radiasoft/sirepo/blob/fed25c9fc67a2306ce63674a93e530453f7e027e/sirepo/job_supervisor.py#L462). These
   ops are what flow downstream of this system and ultimately are sent
