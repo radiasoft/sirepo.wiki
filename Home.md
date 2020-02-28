@@ -1,8 +1,8 @@
 ![Sirepo logo](https://github.com/radiasoft/images/blob/master/sirepo/Sirepo_logo.png)
 
-# Welcome to the Sirepo wiki!
+# Welcome to the Sirepo wiki
 
-Please select the topic of interest from the sidebar to your right.
+Please select the topic of interest from the sidebar on the right.
 
 
 <p align="center">
@@ -14,7 +14,5 @@ Develop, run, and share your HPC simulations.
 
 Sirepo brings Clickable Physics(TM) to your desktop and mobile devices.
 
-[Try our public Sirepo server](http://sirepo.com).
-
-No signup is required and Sirepo is completely free.
+[Try our public Sirepo server](http://sirepo.com). No signup is required and Sirepo is completely free.
 
