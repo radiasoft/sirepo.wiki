@@ -6,8 +6,6 @@
 
 * [[elegant]]
 
-***Codes under Development (beta)***
-
 * [[JSPEC]]
 
 * [[Synergia]]
