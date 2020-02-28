@@ -9,7 +9,7 @@ Please select the topic of interest from the sidebar to your right.
 
 ## Sirepo brings computational science to the cloud.
 
-Develop, run and share your HPC simulations.
+Develop, run, and share your HPC simulations.
 </p>
 
 Sirepo brings Clickable Physics(TM) to your desktop and mobile devices.
