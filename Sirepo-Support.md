@@ -4,14 +4,12 @@ send any clarifying questions within one business day of submission.
 Lead Contacts for Codes (primary, secondary):
 
 * SRW: [@bnash](https://github.com/bnash)
-* Shadow: [@bnash](https://github.com/bnash)
 * Warp VNC: [@ncook882](https://github.com/ncook882)
-* Flash: [@ncook882](https://github.com/ncook882)
 * elegant: [@cchall](https://github.com/cchall)
 * Synergia: [@cchall](https://github.com/cchall), [@ncook882](https://github.com/ncook882)
 * Warp PBA: [@sdwebb](https://github.com/sdwebb)
 
-*User privacy is important so ask before including details from
+*User privacy is important, so ask before including details from
  private emails. Never include a user's email address in an Issue.*
 
 Lead contact responsibilities:
