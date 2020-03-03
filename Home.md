@@ -13,7 +13,7 @@ Here you can find information on Sirepo's functionality, help articles, and user
 
 Sirepo brings brings computational science to the cloud. 
 
-The Sirepo framework supports physics codes like elegant, Warp, SRW, JSPEC, Synergia, Zgoubi, and more. With it, you can configure, run, visualize, and share end-to-end HPC physical simulations on your browser. We call this  Clickable Physics(TM). 
+The Sirepo gateway supports physics codes like elegant, Warp, SRW, JSPEC, Synergia, Zgoubi, and more. With it, you can configure, run, visualize, and share end-to-end HPC physical simulations on your browser. We call this  Clickable Physics(TM). 
 
-[Try the Sirepo framework](http://sirepo.com) for yourself. All you need is an email address to access. Sirepo is completely free.
+[Try the Sirepo gateway](http://sirepo.com) for yourself. All you need is an email address to access. Sirepo is completely free.
 
