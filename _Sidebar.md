@@ -1,6 +1,7 @@
 ***User Support***
 * [[Sirepo Support]]
 * [[Development]]
+* [[Release Notes]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
