@@ -4,7 +4,7 @@
 
 ### Alpha releases
 * [Alpha Release 03/03/20](https://github.com/radiasoft/sirepo/issues/2319).
-* [Alpha & Beta Release 14:30 MT 3/4/20](https://github.com/radiasoft/sirepo/issues/2323).Add https://github.com/radiasoft/sirepo/pull/2322
+* [Alpha & Beta Release 14:30 MT 3/4/20](https://github.com/radiasoft/sirepo/issues/2323). Add https://github.com/radiasoft/sirepo/pull/2322
 
 ### Beta releases
 * [Beta Release 03/02/20](https://github.com/radiasoft/sirepo/issues/2314). Beta release at 9:25 MST.
