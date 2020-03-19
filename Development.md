@@ -160,7 +160,7 @@ sirepo development environment. To run sirepo locally, run:
 
 ```sh
 $ cd ~/src/radiasoft/sirepo
-$ sirepo service http
+$ SIREPO_FEATURE_CONFIG_JOB=0 sirepo service http
 ```
 
 Vagrant sets up a private network. You can access the server at
