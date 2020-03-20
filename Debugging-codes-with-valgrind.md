@@ -1,4 +1,6 @@
-If a python program is seg-faulting, especially after the last line of the program has been executed, it is likely that memory has been corrupted somewhere during execution. valgrind is a useful program to track down invalid memory access. It requires that python be compiled specially. Below are the steps to build a debug version of python and run valgrind.
+If a Python program is seg-faulting, especially after the last line of the program has been executed, it is likely that memory has been corrupted somewhere during execution. 
+
+valgrind is a useful program to track down invalid memory access. It requires that python be compiled specially. Below are the steps to build a debug version of Python and run valgrind.
 
 First install valgrind:
 ```
@@ -7,7 +9,7 @@ First install valgrind:
 Download the python version you use from python.org. https://www.python.org/downloads/source/
 ex. Python-2.7.14.tgz
 
-Extract the source and configure python so it is compatible with valgrind. Use the --prefix arg to configure to set a custom install directory (somewhere in your home directory)
+Extract the source and configure python so it is compatible with valgrind. Use the --prefix arg to configure to set a custom install directory (somewhere in your home directory).
 ```
 $ tar zxf /vagrant/Python-2.7.14.tgz
 $ cd Python-2.7.14
