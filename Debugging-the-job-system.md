@@ -1,10 +1,11 @@
-# Debugging the job system
 Debugging the job system involves looking at logs for the Flask server, job
 supervisor, and agent(s). Agents in the local, Docker, and Sbatch execution
-modes all write their logs messages to different locations but interpretation of
-the logs is generally the same. Below you'll find instructions for debugging the
-job system independent of the type of agents running and below that you'll find
-specific instructions for the different types of agents.
+modes all write their logs messages to different locations, but interpretation of
+the logs is generally the same. 
+
+Below, you'll find:
+1. Instructions for debugging the job system independent of the type of agents running, and 
+1. Specific instructions for the different types of agents.
 
 ## General debugging of the job system
 Regardless of the type of agent in use, the Flask server and the job supervisor
