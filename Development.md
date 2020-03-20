@@ -1,7 +1,6 @@
 # Developing Sirepo
 
-Sirepo is fully open source as are all its codes. We are happy to support
-you, just submit an issue if you have questions.
+Sirepo is fully open source, as are all its codes. We are happy to support you, just submit an issue if you have questions.
 
 Sirepo runs on Linux. We use [Vagrant](https://www.vagrantup.com)
 and [VirtualBox](https://www.virtualbox.org). You will need to install
