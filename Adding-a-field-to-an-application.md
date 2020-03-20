@@ -1,10 +1,12 @@
-In this example, we'll add the "Use Numerical Integration Method" field to the Partially Coherent Intensity Report in the SRW application. The field is a boolean (0, 1) and should be shown on the main editor page for the report. Selecting the toggle should set this flag in the generated code:
+In this example, we'll add the Use Numerical Integration Method field to the Partially Coherent Intensity Report in the SRW application. 
+
+The field is a boolean (0, 1) and should be shown on the main editor page for the report. Selecting the toggle should set this flag in the generated code:
 
 ```
 ['wm_am', 'i', 1, 'multi-electron integration approximation method: 0- no approximation (use the standard 5D integration method), 1- integrate numerically only over e-beam energy spread and use convolution to treat transverse emittance'],
 ```
 
-Adding the field requires updating the `srw-schema.json` file which contains the field definition of the models (ex. electronBeam, undulator, intensityReport), and the field layout of the views (model editors). The schema is used on both the client (javascript) and on the server (python).
+Adding the field requires updating the `srw-schema.json` file which contains the field definition of the models (e.g., electronBeam, undulator, intensityReport) and the field layout of the views (model editors). The schema is used on both the client (javascript) and on the server (python).
 
 In the `srw-schema.json`, we'll add the "MultiElectronIntegrationMethod" enum and the "integrationMethod" field below. The parameters are (field-name: [label, field-type, default-value, help-text]).
 
