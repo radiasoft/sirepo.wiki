@@ -38,7 +38,7 @@ Once Vagrant is installed, run the [vagrant-sirepo-dev installer](https://github
 ```sh
 mkdir v
 cd v
-curl radia.run | vagrant_dev_no_nfs_src=1 bash -s vagrant-sirepo-dev
+curl https://radia.run | vagrant_dev_no_nfs_src=1 bash -s vagrant-sirepo-dev
 vagrant ssh
 ```
 
@@ -53,7 +53,7 @@ with the VM. This way you can edit files locally on your Mac. In this case,
 you would use the command:
 
 ```sh
-curl radia.run | bash -s vagrant-sirepo-dev
+curl https://radia.run | bash -s vagrant-sirepo-dev
 ```
 
 If you do this, you may want to have a symlink on your mac from
@@ -65,7 +65,7 @@ The host defaults to `v.radia.run` (ip 10.10.10.10). You can also
 specify a different host as an argument to `vagrant-sirepo-dev`, e.g.
 
 ```sh
-curl radia.run | bash -s vagrant-sirepo-dev my-host.example.com
+curl https://radia.run | bash -s vagrant-sirepo-dev my-host.example.com
 ```
 
 Next step: [Single Server Execution](#single-server-execution).
@@ -133,7 +133,7 @@ And inside the guest VM run the
 [redhat-base installer](https://github.com/radiasoft/download/blob/master/installers/redhat-base/radiasoft-download.sh):
 
 ```sh
-$ curl radia.run | bash -s redhat-dev
+$ curl https://radia.run | bash -s redhat-dev
 $ exit
 ```
 
@@ -142,7 +142,7 @@ run the [sirepo-dev installer](https://github.com/radiasoft/download/blob/master
 
 ```sh
 $ vagrant ssh
-$ curl radia.run | bash -s sirepo-dev
+$ curl https://radia.run | bash -s sirepo-dev
 $ exit
 ```
 
