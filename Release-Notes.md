@@ -1,6 +1,7 @@
 ## March 2020
 ### Production releases
 * [Prod Release 9:00 MT 3/6/20](https://github.com/radiasoft/sirepo/issues/2330). Various fixes, especially to job supervisor/agent.
+* [Production Release 3/30/20](https://github.com/radiasoft/sirepo/issues/2411).
 
 ### Alpha releases
 * [Alpha Release 03/03/20](https://github.com/radiasoft/sirepo/issues/2319).
@@ -8,9 +9,12 @@
 * [Alpha Release 09:45 MT 03/06/20](https://github.com/radiasoft/sirepo/issues/2331). #2328 #1713 #2321 #2317 #2324 #2315
 * [Alpha Release 11:20 MT 3/9/20 Deprecates runner / Celery / RabbitMQ](https://github.com/radiasoft/sirepo/issues/2341). Fix #2332 move imports to rsconf-* RPMs and limit imports in setup.py to those actually needed by sirepo. Fix #2337 using the wrong method name in webcon. Fix #2331 alpha release should be possible. Also #2328 #1713 #2321 #2317 #2324 #2315. Details on job system for development changes, see [Sirepo Wiki Development page](https://github.com/radiasoft/sirepo/wiki/Development#developing-with-the-job-execution-system).
 * [Alpha Release 16:20 MT 3/9/20](https://github.com/radiasoft/sirepo/issues/2343). Fix https://github.com/radiasoft/download/issues/82
+* [Alpha Release 3/24/20](https://github.com/radiasoft/sirepo/issues/2392). 
+* [Alpha Release 3/25/20](https://github.com/radiasoft/sirepo/issues/2403).
 
 ### Beta releases
 * [Beta Release 03/02/20](https://github.com/radiasoft/sirepo/issues/2314). Beta release at 9:25 MST.
+* [Beta Release 03/27/20](https://github.com/radiasoft/sirepo/issues/2407). 
 
 ## February 2020
 ### Production releases
