@@ -391,4 +391,8 @@ systemctl start sirepo
 systemctl start nginx
 ```
 
+You can access the server as https://sirepo.v4.radia.run from the
+local host.
+
+
 
