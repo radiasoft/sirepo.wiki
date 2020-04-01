@@ -359,3 +359,36 @@ If radia_run fails, run with debug:
 ```sh
 radia_run debug sirepo-dev
 ```
+
+## Full Stack Sample Server Configuration
+
+Here's a sample "full stack" server configuration. It runs with a
+specific IP address (`10.10.10.40`), because it is bound to a specific
+domain name `sirpeo.v4.radia.run`. It requires you have Vagrant and
+VirtualBox installed, and that you are on a Mac or Linux box to
+execute the initial curl installer.
+
+```sh
+mkdir v4
+cd v4
+curl https://radia.run | bash -s vagrant-centos7
+vagrant ssh
+radia_run redhat-docker
+# first time disables SELinux; you'll see a message saying this
+exit
+vagrant reload
+vagrant ssh
+radia_run redhat-docker
+sudo su -
+yum install -y nginx
+cd /
+curl -s -S -L https://github.com/radiasoft/sirepo/wiki/images/v4-root.tgz | tar xzf - 
+systemctl daemon-reload
+systemctl restart docker
+docker pull radiasoft/sirepo:dev
+systemctl start sirepo_job_supervisor
+systemctl start sirepo
+systemctl start nginx
+```
+
+
