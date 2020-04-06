@@ -11,6 +11,7 @@
 * [Alpha Release 16:20 MT 3/9/20](https://github.com/radiasoft/sirepo/issues/2343). Fix https://github.com/radiasoft/download/issues/82
 * [Alpha Release 3/24/20](https://github.com/radiasoft/sirepo/issues/2392). 
 * [Alpha Release 3/25/20](https://github.com/radiasoft/sirepo/issues/2403).
+* [Alpha Release 4/2/20](https://github.com/radiasoft/sirepo/issues/2418). Alpha release at 10:30 MST.
 
 ### Beta releases
 * [Beta Release 03/02/20](https://github.com/radiasoft/sirepo/issues/2314). Beta release at 9:25 MST.
