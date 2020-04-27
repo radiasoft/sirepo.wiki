@@ -2,7 +2,7 @@
 
 ### Alpha releases
 * [Alpha Release 4/2/20](https://github.com/radiasoft/sirepo/issues/2418). Alpha release at 10:30 MST.
-* [Alpha Release 9:00 MT 4/26/20](https://github.com/radiasoft/sirepo/issues/2459). Includes updates for Zgoubi, OPAL, elegant, Warp, Shadow, Synergia codes, plus various fixes. For full details see Issue. 
+* [Alpha Release 9:00 MT 4/26/20](https://github.com/radiasoft/sirepo/issues/2459). Includes updates for Zgoubi, OPAL, elegant, Warp, Shadow, Synergia codes, plus various fixes. For full details, see Issue. 
 
 
 ## March 2020
