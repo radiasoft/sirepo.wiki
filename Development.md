@@ -225,7 +225,7 @@ bash etc/run-supervisor.sh local
 To enable Docker execution, you will need to install docker on your `v` VM:
 
 ```sh
-radia_run redhat-docker
+sudo su - -c 'radia_run redhat-docker'
 ```
 
 This will require a reboot and a logout/login. Once you have Docker setup, you
@@ -294,58 +294,6 @@ $ SIREPO_FEATURE_CONFIG_SIM_TYPES=myapp sirepo service http
 This runs the demo app, which is available at the following link:
 [http://v.radia.run:8000/myapp](http://v.radia.run:8000/myapp).
 
-## Full Stack Development (celery)
-
-The `sirepo service http` setup is used for basic application development.
-However, if you want to test the full stack workflow, you'll need to start
-all the support processes and configure them.
-
-If Docker is not installed, you will need to install Docker in your VM as follows:
-
-```sh
-vagrant ssh
-radia_run redhat-docker
-logout
-vagrant reload
-vagrant ssh
-radia_run redhat-docker
-logout
-vagrant ssh
-```
-
-At this point, Docker will be setup.
-
-Set up a few environment variables:
-
-```sh
-export PYKERN_PKDEBUG_REDIRECT_LOGGING=1 PYKERN_PKDEBUG_WANT_PID_TIME=1
-```
-
-Then run each of the following commands in separate windows:
-
-```sh
-sirepo service rabbitmq
-SIREPO_CELERY_TASKS_CELERYD_CONCURRENCY=2 SIREPO_MPI_CORES=4 sirepo service celery
-SIREPO_SERVER_JOB_QUEUE=Celery sirepo service uwsgi
-sirepo service nginx_proxy
-sirepo service flower
-```
-
-[nginx](http://nginx.org) will listen on port 8080 so you can browse
-Sirepo at [http://v.radia.run:8080](http://v.radia.run:8080). The
-middle tier [uwsgi](http://uwsgi-docs.readthedocs.io) server
-will start on port 8000.
-
-The last process starts [Flower](http://flower.readthedocs.io),
-which allows you to monitor [Celery](http://www.celeryproject.org).
-You can visit [http://v.radia.run:5555](http://v.radia.run:5555)
-to see the workers, tasks, processes, queues, etc.
-
-You can also visit
-[RabbitMQ's Management Plugin](https://www.rabbitmq.com/management.html)
-on this URL:
-[http://v.radia.run:15672](http://v.radia.run:15672).
-
 ## Updating VM
 
 As user vagrant:
@@ -373,16 +321,16 @@ mkdir v4
 cd v4
 curl https://radia.run | bash -s vagrant-centos7
 vagrant ssh
-radia_run redhat-docker
+sudo su - -c 'radia_run redhat-docker'
 # first time disables SELinux; you'll see a message saying this
 exit
 vagrant reload
 vagrant ssh
-radia_run redhat-docker
+sudo su - -c 'radia_run redhat-docker'
 sudo su -
 yum install -y nginx
 cd /
-curl -s -S -L https://github.com/radiasoft/sirepo/wiki/images/v4-root.tgz | tar xzf - 
+curl -s -S -L https://github.com/radiasoft/sirepo/wiki/images/v4-root.tgz | tar xzf -
 systemctl daemon-reload
 systemctl restart docker
 docker pull radiasoft/sirepo:dev
@@ -393,6 +341,3 @@ systemctl start nginx
 
 You can access the server as https://sirepo.v4.radia.run from the
 local host.
-
-
-
