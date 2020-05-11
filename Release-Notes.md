@@ -3,6 +3,8 @@
 ### Alpha releases
 * [Alpha Release 4/2/20](https://github.com/radiasoft/sirepo/issues/2418). Alpha release at 10:30 MST.
 * [Alpha Release 9:00 MT 4/26/20](https://github.com/radiasoft/sirepo/issues/2459). Includes functionality updates for Zgoubi, OPAL, elegant, Warp, Shadow, Synergia codes on Sirepo, plus various fixes. For full details, see Issue. 
+* [Alpha Release 10:00 MT 5/5/20](https://github.com/radiasoft/sirepo/issues/2460). Includes big fixes for Sirepo/OPAL, updates to NERSC capability, better user notifications about pending simulations, and under-the-hood improvements for Flash, HYPRE 2.11.10, and more. For full details, see Issue. 
+* [Alpha Release 15:30 MT 5/8/20](https://github.com/radiasoft/sirepo/issues/2489). Various fixes, including for Sirepo/Zgoubi GUI and Sirepo/elegant GUI. For full details, see Issue. 
 
 
 ## March 2020
