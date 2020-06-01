@@ -6,6 +6,7 @@
 ### Alpha releases
 * [Alpha Release 10:00 MT 5/5/20](https://github.com/radiasoft/sirepo/issues/2460). Includes big fixes for Sirepo/OPAL, updates to NERSC capability, better user notifications about pending simulations, and under-the-hood improvements for Flash, HYPRE 2.11.10, and more. For full details, see Issue. 
 * [Alpha Release 15:30 MT 5/8/20](https://github.com/radiasoft/sirepo/issues/2489). Various fixes, including for Sirepo/Zgoubi GUI and Sirepo/elegant GUI. For full details, see Issue.
+* [Alpha Release 14:45 MT 5/28/20 ](https://github.com/radiasoft/sirepo/issues/2533). Fixes for runSimulation and computerModel errors. New SRW and Shadow icons. Added madx to beamsim-codes. Impoved NERSC login experience.  
 
 ### Beta releases
 * [Beta Release 14:45 MT 5/12/2020](https://github.com/radiasoft/sirepo/issues/2505). Premium user testing and configuration. 
