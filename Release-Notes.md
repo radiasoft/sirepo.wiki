@@ -1,3 +1,10 @@
+## June 2020
+
+### Alpha releases 
+* [Alpha Release 10:30 MT 6/2/20](https://github.com/radiasoft/sirepo/issues/2546). Download fix.
+* [Alpha Release 10:45 MT 6/5/20](https://github.com/radiasoft/sirepo/issues/2547). proprietary_sim_types added to sim_types. Landing page text changes. SRW example UI improvements. Initial backend for MAD-X app. Other various fixes. 
+* [Alpha Release 18:35 MT 6/5/20](https://github.com/radiasoft/sirepo/issues/2560). Various fixes.
+
 ## May 2020
 
 ### Production releases
