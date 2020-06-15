@@ -4,6 +4,9 @@
 * [Alpha Release 10:30 MT 6/2/20](https://github.com/radiasoft/sirepo/issues/2546). Download fix.
 * [Alpha Release 10:45 MT 6/5/20](https://github.com/radiasoft/sirepo/issues/2547). proprietary_sim_types added to sim_types. Landing page text changes. SRW example UI improvements. Initial backend for MAD-X app. Other various fixes. 
 * [Alpha Release 18:35 MT 6/5/20](https://github.com/radiasoft/sirepo/issues/2560). Various fixes.
+* [Alpha Release 17:10 MT 6/8/20](https://github.com/radiasoft/sirepo/issues/2566). Added new SRW sample element source, Random 2D Disk, which allows for the creation of random arrangements of shapes using the new SRW srwl_uti_smp_obj2d library.
+* [Alpha Release 16:20 MT 6/9/20](https://github.com/radiasoft/sirepo/issues/2572). Radia solution stored with model. Corrected field map sdds columns. Other fixes.
+* [Alpha Release 11:00 MT 6/11/20](https://github.com/radiasoft/sirepo/issues/2574). Improvements to Random 2D Object sample.
 
 ## May 2020
 
