@@ -7,7 +7,7 @@
 * [Alpha Release 17:10 MT 6/8/20](https://github.com/radiasoft/sirepo/issues/2566). Added new SRW sample element source, Random 2D Disk, which allows for the creation of random arrangements of shapes using the new SRW srwl_uti_smp_obj2d library.
 * [Alpha Release 16:20 MT 6/9/20](https://github.com/radiasoft/sirepo/issues/2572). Radia solution stored with model. Corrected field map sdds columns. Other fixes.
 * [Alpha Release 11:00 MT 6/11/20](https://github.com/radiasoft/sirepo/issues/2574). Improvements to Random 2D Object sample.
-* [Alpha Release 9:45 MT 6/18/20](https://github.com/radiasoft/sirepo/issues/2585). Updates to webcon MAD-X, technical fixes for flash and roles, fix flash rtflame example, and more. 
+* [Alpha Release 9:45 MT 6/18/20](https://github.com/radiasoft/sirepo/issues/2585). Updates to webcon MAD-X, technical fixes for flash and roles, fix for flash rtflame example, and more. 
 
 ## May 2020
 
