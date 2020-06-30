@@ -2,6 +2,7 @@
 * [[Sirepo Support]]
 * [[Development]]
 * [[Release Notes]]
+* [[How to access a code on Sirepo]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
