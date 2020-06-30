@@ -11,7 +11,6 @@ To access any supported code on the Sirepo gateway, be sure to have an active em
 ![](https://radiasoft.net/wp-content/uploads/2020/03/Screen-Shot-2020-03-03-at-9.44.21-AM.png)
 
 4. Check your inbox for a confirmation email.
-![](https://github.com/radiasoft/images/blob/master/sirepo/Screen%20Shot%202020-06-30%20at%2012.31.57%20PM.png)
 
 5. Click on the confirmation link, and you're ready to start using Sirepo.
 
