@@ -1,4 +1,4 @@
-## Signing Up For a Sirepo Account
+## How to sign up for a Sirepo account
 
 To access any supported code on the Sirepo gateway, be sure to have an active email address. Then follow these steps. 
 
