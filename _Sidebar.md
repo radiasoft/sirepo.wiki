@@ -3,6 +3,7 @@
 * [[Development]]
 * [[Release Notes]]
 * [[Authentication and Account Creation]]
+* [[How to upload a lattice file]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
