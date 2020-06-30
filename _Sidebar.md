@@ -2,7 +2,6 @@
 * [[Sirepo Support]]
 * [[Development]]
 * [[Release Notes]]
-* [[Authentication & Account Creation]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
