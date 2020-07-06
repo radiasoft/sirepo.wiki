@@ -1,3 +1,8 @@
+## July 2020
+
+### Alpha releases
+* [Alpha Release 4pm MT 7/2/20 #2607](https://github.com/radiasoft/sirepo/issues/2607). New SRW features (crystal geometry option for Bragg Refraction or Bragg Transmission, grating height profile input file, more). New plans and pricing pages to Sirepo.com. New irad features. Fix for APS linac importing. Plus various fixes, enhancements, etc. 
+
 ## June 2020
 
 ### Alpha releases 
