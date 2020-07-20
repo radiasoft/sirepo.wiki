@@ -4,6 +4,7 @@
 * [Alpha Release 4pm MT 7/2/20 #2607](https://github.com/radiasoft/sirepo/issues/2607). New SRW features (crystal geometry option for Bragg Refraction or Bragg Transmission, grating height profile input file, more). New plans and pricing pages to Sirepo.com. New irad features. Fix for APS linac importing. Plus various fixes, enhancements, etc.
 * [Alpha Release 9:00 MT 7/8/20](https://github.com/radiasoft/sirepo/issues/2641). Switch to max_sec from max_hours. Validation of model names (no special characters). MAD-X matching. Plans webpage fixes. Other under the hood fixes. 
 * [Alpha Release 16:00 MT 7/10/2020](https://github.com/radiasoft/sirepo/issues/2645). New SRW features. Flash fixes. Created CapLaser3D example.
+* [Alpha Release 7/17/20 #2658](https://github.com/radiasoft/sirepo/issues/2658). Radia UI fixes, fix CapLaser3D default values, update existing CapLaserBELLA simulations, add new ML app, and various under-the-hood updates. 
 
 ## June 2020
 
