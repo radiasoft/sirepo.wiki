@@ -4,6 +4,7 @@
 * [[Release Notes]]
 * [[Authentication and Account Creation]]
 * [[How to upload a lattice file]]
+* [[How to share a Sirepo simulation via URL]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
