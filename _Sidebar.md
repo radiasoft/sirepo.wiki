@@ -1,7 +1,7 @@
 ***User Support***
 * [[Sirepo Support]]
-* [[Development]]
 * [[Release Notes]]
+* [[Development]]
 * [[Authentication and Account Creation]]
 * [[How to upload a lattice file]]
 * [[How to share a Sirepo simulation via URL]]
