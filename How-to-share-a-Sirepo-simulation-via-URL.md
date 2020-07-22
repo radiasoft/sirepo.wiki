@@ -1,6 +1,6 @@
-Once you have created a simulation in Sirepo, you can share it with anyone. Collaboration—with colleagues, students or others—is made easy with URL sharing capabilities. 
+Once you have created a simulation in Sirepo, you can share it with anyone. Collaboration—with colleagues, students, or others—is made easy with URL sharing capabilities. 
 
-Take the Sirepo/OPAL example simulation LCLS Gun. You can share a copy of this simulation via URL by clicking on the link icon next to the simulation name in the top bar. (Pictured below in a red circle.)
+Take the Sirepo/OPAL example simulation called LCLS Gun. You can share a copy of this simulation via URL by clicking on the link icon next to the simulation name in the top bar. (Pictured below in a red circle.)
 
 ![](https://github.com/radiasoft/images/blob/master/sirepo/Screen%20Shot%202020-07-14%20at%2010.26.02%20AM.png)
 
