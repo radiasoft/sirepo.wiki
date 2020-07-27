@@ -5,6 +5,7 @@
 * [Alpha Release 9:00 MT 7/8/20](https://github.com/radiasoft/sirepo/issues/2641). Switch to max_sec from max_hours. Validation of model names (no special characters). MAD-X matching. Plans webpage fixes. Other under the hood fixes. 
 * [Alpha Release 16:00 MT 7/10/2020](https://github.com/radiasoft/sirepo/issues/2645). New SRW features. Flash fixes. Created CapLaser3D example.
 * [Alpha Release 7/17/20 #2658](https://github.com/radiasoft/sirepo/issues/2658). Radia UI fixes, fix CapLaser3D default values, update existing CapLaserBELLA simulations, add new ML app, and various under-the-hood updates. 
+* [Alpha Release 14:30 MT 7/22/20](https://github.com/radiasoft/sirepo/issues/2670). Corrected value in elegant fourDipoleCSR example, updates to Sirepo.com pages and Safari errors, and various fixes. 
 
 ## June 2020
 
