@@ -1,6 +1,6 @@
 ## August 2020
 
-###Alpha releases
+### Alpha releases
 
 ## July 2020
 
