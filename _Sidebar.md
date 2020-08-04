@@ -1,6 +1,9 @@
+***General***
+* [[Code of Conduct]]
+* [[Release Notes]]
+
 ***User Support***
 * [[Sirepo Support]]
-* [[Release Notes]]
 * [[Development]]
 * [[Authentication and Account Creation]]
 * [[How to upload a lattice file]]
