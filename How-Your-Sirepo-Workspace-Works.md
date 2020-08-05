@@ -49,7 +49,7 @@ As you add more simulations, they will show up on both the sidebar and the right
 
 This is the basic layout for all Sirepo workspaces, but some things (like Example folders) will change app to app. Now you will be able to navigate the top level of your Sirepo workspace with ease. 
 
-For a walkthrough of the Simulations tabs, we recommend reading How Simulations work in your Sirepo workspace.
+For a walkthrough of the interface for Simulations, we recommend reading Navigating Your Sirepo Simulations Interface.
 
 
 ### Additional resources:
