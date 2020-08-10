@@ -1,6 +1,14 @@
 ## August 2020
 
 ### Alpha releases
+* [Alpha Release 17:57 MT 8/3/2020](https://github.com/radiasoft/sirepo/issues/2713). Copy updates, minor visual changes, privacy policy to html, and other minor fixes. 
+* [Alpha Release 17:15 MT 8/4/20](https://github.com/radiasoft/sirepo/issues/2732). Added code of conduct file, changed elapsed time to wallclock, updated "reproduce simulation" language, and other minor fixes. 
+
+### Beta releases
+* [Beta Release 8:00 MT 8/5/2020 ](https://github.com/radiasoft/sirepo/issues/2742). Moving alphas #2732, #2713, #2681, #2670, #2658, #2645, #2641, #2607, #2585, #2574, #2572, #2566, #2560, #2547, #2546, #2543, and #2533 to beta. See individual issues for details. 
+
+### Product releases
+* [Prod Release 2020-08-10 16:00:46 UTC](https://github.com/radiasoft/sirepo/issues/2765). Moving beta #2742 to production. Includes many under-the-hood fixes, UX copy updates, UI imagery and icon changes, MAD-X improvements, adding an ML app, new SRW features, improved NERSC login, and more. 
 
 ## July 2020
 
