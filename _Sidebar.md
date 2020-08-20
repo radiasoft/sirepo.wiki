@@ -10,6 +10,7 @@
 * [[Navigating the Sirepo Simulations Interface]]
 * [[How to upload a lattice file]]
 * [[How to share a Sirepo simulation via URL]]
+* [[How Example simulations work]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
