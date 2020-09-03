@@ -3,12 +3,26 @@
 ### Alpha releases
 * [Alpha Release 17:57 MT 8/3/2020](https://github.com/radiasoft/sirepo/issues/2713). Copy updates, minor visual changes, privacy policy to html, and other minor fixes. 
 * [Alpha Release 17:15 MT 8/4/20](https://github.com/radiasoft/sirepo/issues/2732). Added code of conduct file, changed elapsed time to wallclock, updated "reproduce simulation" language, and other minor fixes. 
+* [Alpha Release 2020-08-17 21:06:14 UTC](https://github.com/radiasoft/sirepo/issues/2776). Added new shadow undulator and element misalignments, performance improvements, and under the hood fixes. 
+* [Alpha Release 2020-08-19 21:03:52 UTC](https://github.com/radiasoft/sirepo/issues/2790). Various performance improvements, added marketing URLS to plans page, remove lightly used and unnecessary pkcollections functions, increase docker start timeout and log more in status.py, and more.
+* [Alpha Release 2020-08-19 22:37:10 UTC](https://github.com/radiasoft/sirepo/issues/2814). Http issue. 
+* [Alpha Release 2020-08-19 22:48:13 UTC](https://github.com/radiasoft/sirepo/issues/2815). ChromeHeadless issue.
+* [Alpha Release 2020-08-19 23:09:21 UTC](https://github.com/radiasoft/sirepo/issues/2817). Text typo fix, various fixes.
+* [Alpha Release 2020-08-20 21:29:33 UTC](https://github.com/radiasoft/sirepo/issues/2822). Fixes related to npm install, smtp fixes, strip * from url without optional params, and other fixes.
+* [Alpha Release 2020-08-20 21:57:26 UTC](https://github.com/radiasoft/sirepo/issues/2839). Defining n fix.
+* [Alpha Release 2020-08-25 21:30:29 UTC](https://github.com/radiasoft/sirepo/issues/2848). Adding feature_config._NON/_PROD_FOSS_CODES, Google Chrome fixes. 
+* [Alpha Release 2020-08-25 21:51:46 UTC](https://github.com/radiasoft/sirepo/issues/2855). Karma fix for ChromeHeadless.
+* [Alpha Release 2020-08-25 23:21:16 UTC](https://github.com/radiasoft/sirepo/issues/2856). Under the hood tests and fixes. 
+* [Alpha Release 2020-08-28 22:56:33 UTC](https://github.com/radiasoft/sirepo/issues/2860). beamline3dReport now uses beamline_orient.dat, heatmap for confusion matrix, zgoubi twiss issue, and various fixes. 
 
 ### Beta releases
 * [Beta Release 8:00 MT 8/5/2020 ](https://github.com/radiasoft/sirepo/issues/2742). Moving alphas #2732, #2713, #2681, #2670, #2658, #2645, #2641, #2607, #2585, #2574, #2572, #2566, #2560, #2547, #2546, #2543, and #2533 to beta. See individual issues for details. 
+* [Beta Release 2020-08-21 21:14:24 UTC](https://github.com/radiasoft/sirepo/wiki/Release-Notes/_edit). Moving Alpha Releases from 8/17–8/20 to Beta. 
+* [Beta Release 2020-08-26 15:55:37 UTC ](https://github.com/radiasoft/sirepo/issues/2866). Moving 8/25 Alphas to Beta. 
 
 ### Product releases
 * [Prod Release 2020-08-10 16:00:46 UTC](https://github.com/radiasoft/sirepo/issues/2765). Moving beta #2742 to production. Includes many under-the-hood fixes, UX copy updates, UI imagery and icon changes, MAD-X improvements, adding an ML app, new SRW features, improved NERSC login, and more. 
+* [Prod Release 2020-08-24 15:59:40 UTC](https://github.com/radiasoft/sirepo/issues/2844). Moving 8/21 Beta to Prod. See issue for full details. 
 
 ## July 2020
 
