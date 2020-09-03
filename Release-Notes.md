@@ -1,3 +1,9 @@
+## September 2020
+
+### Alpha releases
+* [Alpha Release 2020-09-02 15:44:30 UTC](https://github.com/radiasoft/sirepo/issues/2878). Fix add-roles fails when proprietary code is added,add mad-x import error for vars and added var name validation, added sirepo.lib.Importer.parse_file.
+* [Alpha Release 2020-09-02 17:16:13 UTC](https://github.com/radiasoft/sirepo/issues/2892). Fixing previous alpha release caused by bad file/directory.
+
 ## August 2020
 
 ### Alpha releases
