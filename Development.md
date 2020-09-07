@@ -159,7 +159,7 @@ sirepo development environment. To run sirepo locally, run:
 
 ```sh
 $ cd ~/src/radiasoft/sirepo
-$ SIREPO_FEATURE_CONFIG_JOB=0 sirepo service http
+$ sirepo service http
 ```
 
 Vagrant sets up a private network. You can access the server at
@@ -167,31 +167,33 @@ Vagrant sets up a private network. You can access the server at
 networks block resolutions to private internet addresses so you
 may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
 
-## Developing with the Job Execution System
+## Developing with SBatch and Docker
 
 The `sirepo service http` setup is used for basic application
 development using the
-[local job driver](https://github.com/radiasoft/sirepo/blob/482f70ee7ac069f1182b8a006339e44e1b0be86b/sirepo/job_driver/local.py),
-but we are migrating to requiring a `job` environment
-[$SIREPO_FEATURE_CONFIG_JOB](https://github.com/radiasoft/sirepo/blob/482f70ee7ac069f1182b8a006339e44e1b0be86b/sirepo/feature_config.py)
-for all workflows.
+[local job driver](https://github.com/radiasoft/sirepo/blob/master/sirepo/job_driver/local.py).
+However, you may want to use the
+[sbatch](https://github.com/radiasoft/sirepo/blob/master/sirepo/job_driver/sbatch.py)
+or
+[docker](https://github.com/radiasoft/sirepo/blob/master/sirepo/job_driver/docker.py)
+drivers for multi-node execution environments.
 
 Job execution is handled by four process components:
 
-1. Flask server (py2)
+1. Flask server
    [`sirepo service http`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/service.py)
    which receives messages from the GUI
 
-2. Tornado supervisor (py3)
+2. Tornado supervisor
    [`sirepo job_supervisor`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/job_supervisor.py)
    which brokers messages between the server and agents
 
-3. Tornado agents (py3) [`sirepo job_agent`](https://github.com/radiasoft/sirepo/blob/master/sirepo/pkcli/job_agent.py),
+3. Tornado agents [`sirepo job_agent`](https://github.com/radiasoft/sirepo/blob/master/sirepo/pkcli/job_agent.py),
    started by
    [job drivers](https://github.com/radiasoft/sirepo/tree/master/sirepo/job_driver)
    which execute allow the supervisor to execute jobs in different environments.
 
-4. Py2 CLI job commands (`sirepo job_cmd`), started by agents, which
+4. Command line job commands (`sirepo job_cmd`), started by agents, which
    run the `template` functions in the execution environment.
 
 The job supervisor environment can support executing codes in a local
@@ -202,27 +204,24 @@ We can configure three of these environments for development automatically.
 
 ## Local Jobs
 
-The Flask server and Tornado job supervisor run in a VM called `v.radia.run` ([configured above](#mac-install)).
-This VM also runs the Local job execution environment. To enable local execution, start
-the Flask server with `SIREPO_FEATURE_CONFIG_JOB=1`.
+The Flask server can be started manually for the local job driver by running:
 
 ```sh
 bash etc/run-server.sh local
 ```
 
-You need a py3 virtual environment. You should have this with a fresh
-install of `radia_run vagrant-sirepo-dev`. If not, you can use `bivio_pyenv_3`
-to create the environment.
-
-Start the job supervisor:
+The Tornado job supervisor separately for the local job driver by running:
 
 ```sh
 bash etc/run-supervisor.sh local
 ```
 
+This is sufficient for a single node execution in development or in private network environment.
+Do not run the local driver in public environments or where security is a concern.
+
 ## Docker Jobs
 
-To enable Docker execution, you will need to install docker on your `v` VM:
+To enable Docker execution, you will need to install docker on your VM:
 
 ```sh
 sudo su - -c 'radia_run redhat-docker'
@@ -231,14 +230,16 @@ sudo su - -c 'radia_run redhat-docker'
 This will require a reboot and a logout/login. Once you have Docker setup, you
 will start the job supervisor:
 
-```sh
-bash etc/run-supervisor.sh docker
-```
-
 The server can be started with:
 
 ```sh
 bash etc/run-server.sh docker
+```
+
+The job supervisor using the docker job driver:
+
+```sh
+bash etc/run-supervisor.sh docker
 ```
 
 ## Slurm Jobs
@@ -249,20 +250,20 @@ You can run Slurm jobs locally, too, but you need to install Slurm:
 radia_run slurm-dev
 ```
 
-Start the supervisor:
-
-```sh
-bash etc/run-supervisor.sh sbatch
-```
-
 The server can be started with:
 
 ```sh
 bash etc/run-server.sh sbatch
 ```
 
+Start the supervisor:
+
+```sh
+bash etc/run-supervisor.sh sbatch
+```
+
 If you want to run sbatch on another node, you can specify that
-configure it with (on a Mac or Linux), e.g.
+configure it with (on a Mac or Linux), e.g. create a VM called `v8.radia.run`:
 
 ```sh
 mkdir ~/v8
@@ -272,7 +273,7 @@ vssh
 radia_run slurm-dev
 ```
 
-Then start the supervisor on `v` with:
+Then start the supervisor on `v.radia.run` with:
 
 ```sh
 bash etc/run-supervisor.sh sbatch v8.radia.run
@@ -280,8 +281,39 @@ bash etc/run-supervisor.sh sbatch v8.radia.run
 
 ## NERSC Jobs
 
-Configuration required...
+In order to run on cori.nersc.gov, you need to a socket open so that
+Cori can reach the server. This can be accomplished through a reverse proxy or `socat` running on a server with a public
+IP address.
 
+You start the server basically the same way.
+
+```sh
+bash etc/run-server.sh nersc
+```
+
+Let's say the public IP address is `1.2.3.4` and the server is running
+on port 8001 on your VM (`v.radia.run`) on that public server.
+
+Start `socat` which forward port 8001:
+
+```sh
+socat -d TCP-LISTEN:8001,fork,reuseaddr TCP:v.radia.run:8001
+```
+
+The supervisor is started with:
+
+```sh
+bash etc/run-supervisor.sh nersc 1.2.3.4 <nersc_user>
+```
+
+The `<nersc_user>` must be a user that has a sirepo
+development environment setup on cori.nersc.gov. You can try
+to use `nagler`, which is a user that is often setup properly.
+However, you should probably setup your own NERSC account.
+
+```sh
+TODO: describe how to setup cori.
+```
 ## Codeless Server Execution
 
 You can run Sirepo without any of the scientific codes it supports
