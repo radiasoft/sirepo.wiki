@@ -4,9 +4,12 @@
 * [Alpha Release 2020-09-02 15:44:30 UTC](https://github.com/radiasoft/sirepo/issues/2878). Fix add-roles fails when proprietary code is added,add mad-x import error for vars and added var name validation, added sirepo.lib.Importer.parse_file.
 * [Alpha Release 2020-09-02 17:16:13 UTC](https://github.com/radiasoft/sirepo/issues/2892). Fixing previous alpha release caused by bad file/directory.
 * [Alpha Release 2020-09-07 22:41:18 UTC](https://github.com/radiasoft/sirepo/issues/2922). WarpPBA fixes. 
+* [Alpha Release 2020-09-13 00:08:41 UTC](https://github.com/radiasoft/sirepo/issues/2924). Background fixes, added ML app to production codes, added text labels to classifiers. 
+* [Alpha Release 2020-09-13 01:10:25 UTC](https://github.com/radiasoft/sirepo/issues/2941). Fixing auth.github failing. 
 
 ### Beta releases
 * [Beta Release 2020-09-03 15:51:38 UTC](https://github.com/radiasoft/sirepo/issues/2898). Moving 9/2 Alpha releases to Beta. 
+* [Beta Release 2020-09-09 15:54:11 UTC](https://github.com/radiasoft/sirepo/issues/2930). Moving 9/7 Alpha release to Beta.
 
 ### Product releases
 * [Prod Release 2020-09-07 16:10:04 UTC](https://github.com/radiasoft/sirepo/issues/2919). Moving 9/3 and 8/26 Betas to production. See Issue for full details. 
