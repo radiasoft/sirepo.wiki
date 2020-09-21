@@ -5,14 +5,19 @@
 * [Alpha Release 2020-09-02 17:16:13 UTC](https://github.com/radiasoft/sirepo/issues/2892). Fixing previous alpha release caused by bad file/directory.
 * [Alpha Release 2020-09-07 22:41:18 UTC](https://github.com/radiasoft/sirepo/issues/2922). WarpPBA fixes. 
 * [Alpha Release 2020-09-13 00:08:41 UTC](https://github.com/radiasoft/sirepo/issues/2924). Background fixes, added ML app to production codes, added text labels to classifiers. 
-* [Alpha Release 2020-09-13 01:10:25 UTC](https://github.com/radiasoft/sirepo/issues/2941). Fixing auth.github failing. 
+* [Alpha Release 2020-09-13 01:10:25 UTC](https://github.com/radiasoft/sirepo/issues/2941). Fixing auth.github failing.
+* [Alpha Release 2020-09-15 16:15:44 UTC](https://github.com/radiasoft/sirepo/issues/2942). Remove "simulation" from ML app, other backend fixes.  
+* [Alpha Release 2020-09-17 17:52:49 UTC](https://github.com/radiasoft/sirepo/issues/2950). Fix planar mirror orientation and other vtk orientation fixes, plus various backend fixes.
 
 ### Beta releases
 * [Beta Release 2020-09-03 15:51:38 UTC](https://github.com/radiasoft/sirepo/issues/2898). Moving 9/2 Alpha releases to Beta. 
 * [Beta Release 2020-09-09 15:54:11 UTC](https://github.com/radiasoft/sirepo/issues/2930). Moving 9/7 Alpha release to Beta.
+* [Beta Release 2020-09-16 15:52:49 UTC](https://github.com/radiasoft/sirepo/issues/2954). Moving #2942 Alpha and #2941 Alpha to beta.
+* [Beta Release 2020-09-18 17:59:36 UTC](https://github.com/radiasoft/sirepo/issues/2964). Moving #2957 Alpha to beta
 
 ### Product releases
 * [Prod Release 2020-09-07 16:10:04 UTC](https://github.com/radiasoft/sirepo/issues/2919). Moving 9/3 and 8/26 Betas to production. See Issue for full details. 
+* [Prod Release 2020-09-14 16:27:08 UTC](https://github.com/radiasoft/sirepo/issues/2944). Moving 9/9 beta to prod. See issue for full details. 
 
 ## August 2020
 
