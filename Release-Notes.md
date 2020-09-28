@@ -14,10 +14,13 @@
 * [Beta Release 2020-09-09 15:54:11 UTC](https://github.com/radiasoft/sirepo/issues/2930). Moving 9/7 Alpha release to Beta.
 * [Beta Release 2020-09-16 15:52:49 UTC](https://github.com/radiasoft/sirepo/issues/2954). Moving #2942 Alpha and #2941 Alpha to beta.
 * [Beta Release 2020-09-18 17:59:36 UTC](https://github.com/radiasoft/sirepo/issues/2964). Moving #2957 Alpha to beta
+* [Beta Release 2020-09-28 16:26:11 UTC](https://github.com/radiasoft/sirepo/issues/2987). Moving #2963 Alpha to beta
 
 ### Product releases
 * [Prod Release 2020-09-07 16:10:04 UTC](https://github.com/radiasoft/sirepo/issues/2919). Moving 9/3 and 8/26 Betas to production. See Issue for full details. 
 * [Prod Release 2020-09-14 16:27:08 UTC](https://github.com/radiasoft/sirepo/issues/2944). Moving 9/9 beta to prod. See issue for full details. 
+* [Prod Release 2020-09-21 16:15:13 UTC](https://github.com/radiasoft/sirepo/issues/2967). Moving #2964 Beta and #2954 Beta to production.
+* [Prod Release 2020-09-28 16:29:56 UTC](https://github.com/radiasoft/sirepo/issues/2988). Moving #2987 Beta to production 
 
 ## August 2020
 
