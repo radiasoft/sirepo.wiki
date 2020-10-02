@@ -1,5 +1,3 @@
-# Using lattice files in Sirepo 
-
 When simulating an existing accelerator in Sirepo, it’s useful to have a lattice file to start from. But what is a lattice file, and where do you get one for your accelerator?
 
 In this article, we’ll explain what lattices are, how to import and export them, and give a few examples. 
