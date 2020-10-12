@@ -1,3 +1,15 @@
+## October 2020
+
+### Alpha releases
+* [Alpha Release 2020-10-06 15:54:27 UTC](https://github.com/radiasoft/sirepo/issues/3001). Fixing design tab error in radia. 
+
+### Beta releases
+* [Beta Release 2020-10-07 16:00:19 UTC](https://github.com/radiasoft/sirepo/issues/3010). Moving Alphas #3001 and #2993 to Beta.
+* [Beta Release 2020-10-08 23:45:13 UTC](https://github.com/radiasoft/sirepo/issues/3013). 
+
+### Product release
+* [Prod Release 2020-10-12 16:00:06 UTC](https://github.com/radiasoft/sirepo/issues/3022). Moving Betas #2998, #3010, and #3013 to Production. 
+
 ## September 2020
 
 ### Alpha releases
