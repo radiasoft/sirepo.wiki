@@ -6,6 +6,7 @@
 ### Beta releases
 * [Beta Release 2020-10-07 16:00:19 UTC](https://github.com/radiasoft/sirepo/issues/3010). Moving Alphas #3001 and #2993 to Beta.
 * [Beta Release 2020-10-08 23:45:13 UTC](https://github.com/radiasoft/sirepo/issues/3013). 
+* [Beta Release 2020-10-14 16:25:50 UTC](https://github.com/radiasoft/sirepo/issues/3027). Moving Alpha 3009 to Beta: Support Jupyterhub under sirepo.com and make const's for sql String columns.
 
 ### Product release
 * [Prod Release 2020-10-12 16:00:06 UTC](https://github.com/radiasoft/sirepo/issues/3022). Moving Betas #2998, #3010, and #3013 to Production. 
