@@ -66,10 +66,12 @@ The last object is a terminating magnet block.  Copy Magnet Block and change:
 - Center: (16.25, 99, -33.5)
 - Size: (32.5, 9, 45)
 
-<img src="https://github.com/radiasoft/images/blob/master/sirepo/Magnet_Block.png" width="50%"/>
+<img src="https://github.com/radiasoft/images/blob/master/sirepo/End_Block.png" width="50%"/>
 
 
 Last apply the symmetries to the objects to form the full magnet.  Drag in a group and name it "Octant".  Add Half Pole, Magnet-Pole Pair, and End Block.  Drag in 3 symmetries:
+
+<img src="https://github.com/radiasoft/images/blob/master/sirepo/Multiple_Symmetries.png" width="50%"/>
 
 - Symmetry: Perpendicular
 - Plane: (1, 0, 0)
