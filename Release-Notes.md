@@ -2,14 +2,19 @@
 
 ### Alpha releases
 * [Alpha Release 2020-10-06 15:54:27 UTC](https://github.com/radiasoft/sirepo/issues/3001). Fixing design tab error in radia. 
+* [Alpha Release 2020-10-20 22:34:21 UTC](https://github.com/radiasoft/sirepo/issues/3041). Fix #3003 Radia dump file import #3011.
+* [Alpha Release 2020-10-22 17:41:35 UTC](https://github.com/radiasoft/sirepo/issues/3058). Fix #3064 - check for dmpImportFile attr first #3065.
+* [Alpha Release 2020-10-23 21:31:35 UTC](https://github.com/radiasoft/sirepo/issues/3071). Creating initial silas app.
 
 ### Beta releases
 * [Beta Release 2020-10-07 16:00:19 UTC](https://github.com/radiasoft/sirepo/issues/3010). Moving Alphas #3001 and #2993 to Beta.
 * [Beta Release 2020-10-08 23:45:13 UTC](https://github.com/radiasoft/sirepo/issues/3013). 
 * [Beta Release 2020-10-14 16:25:50 UTC](https://github.com/radiasoft/sirepo/issues/3027). Moving Alpha 3009 to Beta: Support Jupyterhub under sirepo.com and make const's for sql String columns.
+* [Beta Release 2020-10-21 16:00:11 UTC](https://github.com/radiasoft/sirepo/issues/3062). Moving Alphas #3023 and #3041 to beta.
 
 ### Product release
 * [Prod Release 2020-10-12 16:00:06 UTC](https://github.com/radiasoft/sirepo/issues/3022). Moving Betas #2998, #3010, and #3013 to Production. 
+* [Prod Release 2020-10-19 16:50:04 UTC](https://github.com/radiasoft/sirepo/issues/3036). Moving Beta #3027 to production.
 
 ## September 2020
 
