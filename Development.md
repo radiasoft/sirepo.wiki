@@ -373,3 +373,46 @@ systemctl start nginx
 
 You can access the server as https://sirepo.v4.radia.run from the
 local host.
+
+
+## Running jupyter lab in the VM
+
+This assumes you will be viewing notebooks in a web browser on your host machine.
+You may need to install jupyter lab yourself.  To do so, log in to the VM and enter:
+
+```
+pip install jupyterlab
+```
+
+
+To run, enter
+
+```
+jupyter lab --ip=0.0.0.0
+```
+
+You will see output like
+
+```
+[I 01:02:03.713 LabApp] JupyterLab extension loaded from /home/vagrant/.pyenv/versions/3.7.2/envs/py3/lib/python3.7/site-packages/jupyterlab
+[I 01:02:03.714 LabApp] JupyterLab application directory is /home/vagrant/.pyenv/versions/3.7.2/envs/py3/share/jupyter/lab
+[I 01:02:03.718 LabApp] Serving notebooks from local directory: /home/vagrant
+[I 01:02:03.718 LabApp] Jupyter Notebook 6.1.4 is running at:
+[I 01:02:03.719 LabApp] http://v4.radia.run:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
+[I 01:02:03.719 LabApp]  or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
+[I 01:02:03.720 LabApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[W 01:02:03.725 LabApp] No web browser found: could not locate runnable browser.
+[C 01:02:03.725 LabApp] 
+    
+    To access the notebook, open this file in a browser:
+        file:///home/vagrant/.local/share/jupyter/runtime/nbserver-14317-open.html
+    Or copy and paste one of these URLs:
+        http://v4.radia.run:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
+     or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
+```
+
+Following this example, you would then navigate to http://v4.radia.run:8888/lab?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a in your host browser.  You can also go to http://v4.radia.run:8888/lab and enter the token when prompted.  This may be preferable if you want to bookmark the server page, as the token gets regenerated.  The browser will display the jupyter interface and you can begin running notebooks.
+
+_Note: the jupyter interface will not allow you to open directories above the one in which you started the server.  Run it from ```~``` or a directory containing the notebooks you wish to run_.
+
+To stop the server, type ctrl-C twice (or once, then ```y``` to confirm)
