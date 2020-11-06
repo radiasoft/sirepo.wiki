@@ -33,6 +33,14 @@ Once installed, [run the server](#single-server-execution).
 
 ## Mac Install
 
+NOTE: Due to radiasoft/download#87, you need to do this to get Fedora 29:
+
+```sh
+vagrant box add --name fedora/29-cloud-base https://depot.radiasoft.org/foss/fedora-29-cloud-base.box
+```
+
+Once we upgrade to Fedora 3x, this will no longer be necessary.
+
 Once Vagrant is installed, run the [vagrant-sirepo-dev installer](https://github.com/radiasoft/download/blob/master/installers/vagrant-sirepo-dev/radiasoft-download.sh) on your Mac:
 
 ```sh
