@@ -33,7 +33,7 @@ Once installed, [run the server](#single-server-execution).
 
 ## Mac Install
 
-NOTE: Due to radiasoft/download#87, you need to do this to get Fedora 29:
+NOTE: Due to [radiasoft/download#87](https://github.com/radiasoft/download/issues/87), you need to do this to get Fedora 29:
 
 ```sh
 vagrant box add --name fedora/29-cloud-base https://depot.radiasoft.org/foss/fedora-29-cloud-base.box
