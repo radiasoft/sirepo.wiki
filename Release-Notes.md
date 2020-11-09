@@ -1,3 +1,15 @@
+## November 2020
+
+### Alpha releases
+* 
+
+### Beta releases
+* [Beta Release 2020-11-04 17:22:16 UTC](https://github.com/radiasoft/sirepo/issues/3107). Moving #3092 Alpha to beta.
+
+### Product releases
+* [Prod Release 2020-11-02 16:53:08 UTC](https://github.com/radiasoft/sirepo/issues/3101). Moving #3094 Beta to product.
+* [Prod Release 2020-11-09 17:14:03 UTC](https://github.com/radiasoft/sirepo/issues/3114). Moving #3107 Beta to product.
+
 ## October 2020
 
 ### Alpha releases
