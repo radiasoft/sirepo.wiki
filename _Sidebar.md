@@ -14,6 +14,7 @@
 * [[How to report a bug in Sirepo]]
 * [[Using lattice files in Sirepo]]
 * [[Exchange SRW Sirepo simulations]]
+* [[Resetting an Example Simulation to default]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
