@@ -15,6 +15,7 @@
 * [[Using lattice files in Sirepo]]
 * [[Exchange SRW Sirepo simulations]]
 * [[Resetting an Example Simulation to default]]
+* [[Hello World Application]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
