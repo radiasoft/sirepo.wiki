@@ -4,17 +4,6 @@
 * [[Sirepo Support]]
 * [[Development]]
 
-***Getting started***
-* [[Authentication and Account Creation]]
-* [[How Your Sirepo Workspace Works]]
-* [[Navigating the Sirepo Simulations Interface]]
-* [[How to upload a lattice file]]
-* [[How to share a Sirepo simulation via URL]]
-* [[How Example simulations work]]
-* [[How to report a bug in Sirepo]]
-* [[Using lattice files in Sirepo]]
-* [[Resetting an Example Simulation to default]]
-
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
 * [[elegant]]
@@ -24,6 +13,17 @@
 * [[Warp PBA]]
 * [[Warp VND]]
 * [[Zgoubi]]
+
+***Sirepo interface***
+* [[Authentication and Account Creation]]
+* [[How Your Sirepo Workspace Works]]
+* [[Navigating the Sirepo Simulations Interface]]
+* [[How to upload a lattice file]]
+* [[How to share a Sirepo simulation via URL]]
+* [[How Example simulations work]]
+* [[How to report a bug in Sirepo]]
+* [[Using lattice files in Sirepo]]
+* [[Resetting an Example Simulation to default]]
 
 ***SRW Help Center***
 * [[Backup SRW Sirepo simulations]]
