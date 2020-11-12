@@ -13,6 +13,7 @@
 * [[How Example simulations work]]
 * [[How to report a bug in Sirepo]]
 * [[Using lattice files in Sirepo]]
+* [[Exchange SRW Sirepo simulations]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
