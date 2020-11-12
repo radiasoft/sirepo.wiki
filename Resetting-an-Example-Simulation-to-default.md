@@ -1,4 +1,3 @@
-# Resetting an Example Simulation to default
 
 For each code Sirepo supports, there are one or more Example simulations preloaded in the [Workspace](https://github.com/radiasoft/sirepo/wiki/How-Your-Sirepo-Workspace-Works). These can be used as a blueprint for new simulations or tweaked to suit your needs. 
 
