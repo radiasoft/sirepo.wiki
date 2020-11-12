@@ -1,10 +1,10 @@
 ***General***
 * [[Code of Conduct]]
 * [[Release Notes]]
-
-***User Support***
 * [[Sirepo Support]]
 * [[Development]]
+
+***Getting started***
 * [[Authentication and Account Creation]]
 * [[How Your Sirepo Workspace Works]]
 * [[Navigating the Sirepo Simulations Interface]]
@@ -13,9 +13,7 @@
 * [[How Example simulations work]]
 * [[How to report a bug in Sirepo]]
 * [[Using lattice files in Sirepo]]
-* [[Exchange SRW Sirepo simulations]]
 * [[Resetting an Example Simulation to default]]
-* [[Hello World Application]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
