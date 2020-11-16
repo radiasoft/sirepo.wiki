@@ -1,14 +1,17 @@
 ## November 2020
 
 ### Alpha releases
-* 
+* [Alpha Release 2020-11-11 02:15:52 UTC](https://github.com/radiasoft/sirepo/issues/3115). Fixing ML classification issues. 
+* [Alpha Release 2020-11-13 19:06:28 UTC](https://github.com/radiasoft/sirepo/issues/3119). 
 
 ### Beta releases
 * [Beta Release 2020-11-04 17:22:16 UTC](https://github.com/radiasoft/sirepo/issues/3107). Moving #3092 Alpha to beta.
+* [Beta Release 2020-11-11 16:44:45 UTC](https://github.com/radiasoft/sirepo/issues/3120). Fixing #3115 Alpha and #3104 Alpha for adding bpm plots as well as twiss and beam commands.
 
 ### Product releases
 * [Prod Release 2020-11-02 16:53:08 UTC](https://github.com/radiasoft/sirepo/issues/3101). Moving #3094 Beta to product.
 * [Prod Release 2020-11-09 17:14:03 UTC](https://github.com/radiasoft/sirepo/issues/3114). Moving #3107 Beta to product.
+* [Prod Release 2020-11-11 16:57:36 UTC](https://github.com/radiasoft/sirepo/issues/3122). Moving #3120 Beta to production. 
 
 ## October 2020
 
