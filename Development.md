@@ -76,6 +76,8 @@ specify a different host as an argument to `vagrant-sirepo-dev`, e.g.
 curl https://radia.run | bash -s vagrant-sirepo-dev my-host.example.com
 ```
 
+[create an anchor](#anchors-in-markdown)
+
 Next step: [Single Server Execution](#single-server-execution).
 
 ## PC Install
@@ -417,9 +419,12 @@ You will see output like
     Or copy and paste one of these URLs:
         http://v4.radia.run:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
      or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
-```
+``` 
 
-Following this example, you would then navigate to http://v4.radia.run:8888/lab?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a in your host browser.  You can also go to http://v4.radia.run:8888/lab and enter the token when prompted.  This may be preferable if you want to bookmark the server page, as the token gets regenerated.  The browser will display the jupyter interface and you can begin running notebooks.
+Note that the URLs in the output above assume a browser running _on the VM_.  In particular ```file:///...``` and ```http://127.0.0.1:8888``` reference the guest (VM) and not the host (desktop) on which it is running.
+
+Following this example, navigate to ```http://v4.radia.run:8888/lab?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a``` (or ```http://10.10.10.40:8888...``` if necessary  - see [Single Server Execution](#single-server-execution) for more on networking) on your desktop browser. You can also go to http://v4.radia.run:8888/lab and enter the token when prompted.  This may be preferable if you want to bookmark the server page, as the token gets regenerated.  The browser will display the jupyter interface and you can begin running notebooks.
+
 
 _Note: the jupyter interface will not allow you to open directories above the one in which you started the server.  Run it from ```~``` or a directory containing the notebooks you wish to run_.
 
