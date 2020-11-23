@@ -160,7 +160,7 @@ This installs all the codes used by sirepo, and it's fully automatic so
 go have lunch, and it will be done. Make sure you `exit`, because you
 will need to refresh your login environment.
 
-Next step: [Single Server Execution](#single-server-execution).
+Next step: [Single Server Execution](#simple-server-runner-execution).
 
 ## Simple Server (Runner) Execution
 
@@ -423,7 +423,7 @@ You will see output like
 
 Note that the URLs in the output above assume a browser running _on the VM_.  In particular ```file:///...``` and ```http://127.0.0.1:8888``` reference the guest (VM) and not the host (desktop) on which it is running.
 
-Following this example, navigate to ```http://v4.radia.run:8888/lab?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a``` (or ```http://10.10.10.40:8888...``` if necessary  - see [Single Server Execution](#single-server-execution) for more on networking) on your desktop browser. You can also go to http://v4.radia.run:8888/lab and enter the token when prompted.  This may be preferable if you want to bookmark the server page, as the token gets regenerated.  The browser will display the jupyter interface and you can begin running notebooks.
+Following this example, navigate to ```http://v4.radia.run:8888/lab?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a``` (or ```http://10.10.10.40:8888...``` if necessary  - see [Single Server Execution](#simple-server-runner-execution) for more on networking) on your desktop browser. You can also go to ```http://v4.radia.run:8888/lab``` and enter the token when prompted.  This may be preferable if you want to bookmark the server page, as the token gets regenerated.  The browser will display the jupyter interface and you can begin running notebooks.
 
 
 _Note: the jupyter interface will not allow you to open directories above the one in which you started the server.  Run it from ```~``` or a directory containing the notebooks you wish to run_.
