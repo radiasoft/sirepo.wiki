@@ -3,15 +3,22 @@
 ### Alpha releases
 * [Alpha Release 2020-11-11 02:15:52 UTC](https://github.com/radiasoft/sirepo/issues/3115). Fixing ML classification issues. 
 * [Alpha Release 2020-11-13 19:06:28 UTC](https://github.com/radiasoft/sirepo/issues/3119). 
+* [Alpha Release 2020-11-16 17:13:07 UTC](https://github.com/radiasoft/sirepo/issues/3132).
+* [Alpha Release 2020-11-16 18:57:19 UTC](https://github.com/radiasoft/sirepo/issues/3138). Enabling the polarizability values for user-defined crystal material, disabling CRL's "calculate analytical" method temporarily.
+* [Alpha Release 2020-11-21 18:34:11 UTC](https://github.com/radiasoft/sirepo/issues/3139). Fix xform list button displacement, column name editing, and adding IRAD improvements.
 
 ### Beta releases
 * [Beta Release 2020-11-04 17:22:16 UTC](https://github.com/radiasoft/sirepo/issues/3107). Moving #3092 Alpha to beta.
 * [Beta Release 2020-11-11 16:44:45 UTC](https://github.com/radiasoft/sirepo/issues/3120). Fixing #3115 Alpha and #3104 Alpha for adding bpm plots as well as twiss and beam commands.
+* [Beta Release 2020-11-13 20:20:19 UTC](https://github.com/radiasoft/sirepo/issues/3134). Moving #3119 Alpha to beta.
+* [Beta Release 2020-11-16 21:23:41 UTC](https://github.com/radiasoft/sirepo/issues/3140). Moving #3138 Alpha to beta.
+* [Beta Release 2020-11-23 16:28:16 UTC](https://github.com/radiasoft/sirepo/issues/3166). Moving #3139 Alpha to beta.  
 
 ### Product releases
 * [Prod Release 2020-11-02 16:53:08 UTC](https://github.com/radiasoft/sirepo/issues/3101). Moving #3094 Beta to product.
 * [Prod Release 2020-11-09 17:14:03 UTC](https://github.com/radiasoft/sirepo/issues/3114). Moving #3107 Beta to product.
 * [Prod Release 2020-11-11 16:57:36 UTC](https://github.com/radiasoft/sirepo/issues/3122). Moving #3120 Beta to production. 
+* [Prod Release 2020-11-16 21:35:52 UTC](https://github.com/radiasoft/sirepo/issues/3141). Moving #3140, #3134 Betas to production. 
 
 ## October 2020
 
