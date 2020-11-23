@@ -175,7 +175,8 @@ $ sirepo service http
 Vagrant sets up a private network. You can access the server at
 [http://v.radia.run:8000](http://v.radia.run:8000). However, some
 networks block resolutions to private internet addresses so you
-may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000).
+may have to visit [http://10.10.10.10:8000](http://10.10.10.10:8000)
+(this is the case, for example, on Macs with no active internet connection).
 
 ## Developing with SBatch and Docker
 
