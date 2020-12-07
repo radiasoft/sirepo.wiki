@@ -8,6 +8,7 @@
 * [Alpha Release 2020-11-21 18:34:11 UTC](https://github.com/radiasoft/sirepo/issues/3139). Fix xform list button displacement, column name editing, and adding IRAD improvements.
 * [Alpha Release 2020-11-24 02:17:53 UTC](https://github.com/radiasoft/sirepo/issues/3163). Unused code clean up and duplicate fixes. 
 * [Alpha Release 2020-11-24 16:48:42 UTC](https://github.com/radiasoft/sirepo/issues/3169). WarpVND fix to enable particle reflection from emitter and collector plates.
+* [Alpha Release 2020-11-30 22:54:15 UTC](https://github.com/radiasoft/sirepo/issues/3170). Interface enhancements for elegant and ML. Fix broken tests.
 
 ### Beta releases
 * [Beta Release 2020-11-04 17:22:16 UTC](https://github.com/radiasoft/sirepo/issues/3107). Moving #3092 Alpha to beta.
