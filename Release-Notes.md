@@ -1,3 +1,19 @@
+## December 2020
+
+### Alpha releases
+* [Alpha Release 2020-12-07 21:08:29 UTC](https://github.com/radiasoft/sirepo/issues/3179). Fixing broken tests, enabling madx lattice selection in controls app, other various fixes.
+* [Alpha Release 2020-12-08 23:50:51 UTC](https://github.com/radiasoft/sirepo/issues/3201). Updates to OPAL and adding Jupyter static menu.
+* [Alpha Release 2020-12-09 00:12:47 UTC](https://github.com/radiasoft/sirepo/issues/3206). Under the hood improvements. 
+* [Alpha Release 2020-12-09 23:14:16 UTC](https://github.com/radiasoft/sirepo/issues/3209). Added copy beamline item and ctrl-drag copy, fix radiasoft/rsdockerspawner#23 defaults everybody pool properly.
+* [Alpha Release 2020-12-11 17:35:16 UTC](https://github.com/radiasoft/sirepo/issues/3213). Background fixes for code initialization. 
+
+### Beta releases
+* [Beta Release 2020-12-02 17:00:25 UTC](https://github.com/radiasoft/sirepo/issues/3186). Elegant fixes, improvements for ML (Activait) app, other fixes. 
+* [Beta Release 2020-12-11 16:34:16 UTC](https://github.com/radiasoft/sirepo/issues/3218). Moving Alphas [#3209](https://github.com/radiasoft/sirepo/issues/3209), [#3206](https://github.com/radiasoft/sirepo/issues/3206), [#3201](https://github.com/radiasoft/sirepo/issues/3201), [#3179](https://github.com/radiasoft/sirepo/issues/3179) to Beta.   
+
+### Production releases
+* [Prod Release 2020-12-07 17:54:48 UTC](https://github.com/radiasoft/sirepo/issues/3199). Moving [#3186](https://github.com/radiasoft/sirepo/issues/3186) Beta to production. 
+
 ## November 2020
 
 ### Alpha releases
