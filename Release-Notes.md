@@ -6,13 +6,18 @@
 * [Alpha Release 2020-12-09 00:12:47 UTC](https://github.com/radiasoft/sirepo/issues/3206). Under the hood improvements. 
 * [Alpha Release 2020-12-09 23:14:16 UTC](https://github.com/radiasoft/sirepo/issues/3209). Added copy beamline item and ctrl-drag copy, fix radiasoft/rsdockerspawner#23 defaults everybody pool properly.
 * [Alpha Release 2020-12-11 17:35:16 UTC](https://github.com/radiasoft/sirepo/issues/3213). Background fixes for code initialization. 
+* [Alpha Release 2020-12-16 00:35:41 UTC](https://github.com/radiasoft/sirepo/issues/3234). Under-the-hood fixes. 
+* [Alpha Release 2020-12-17 15:02:44 UTC](https://github.com/radiasoft/sirepo/issues/3239). Jupyter text and username updates, verification fixes, keep twiss command in sync with bunch command on elegant.
+* [Alpha Release 2020-12-17 15:39:32 UTC](https://github.com/radiasoft/sirepo/issues/3245). MAD-X functionality fix. 
 
 ### Beta releases
 * [Beta Release 2020-12-02 17:00:25 UTC](https://github.com/radiasoft/sirepo/issues/3186). Elegant fixes, improvements for ML (Activait) app, other fixes. 
-* [Beta Release 2020-12-11 16:34:16 UTC](https://github.com/radiasoft/sirepo/issues/3218). Moving Alphas [#3209](https://github.com/radiasoft/sirepo/issues/3209), [#3206](https://github.com/radiasoft/sirepo/issues/3206), [#3201](https://github.com/radiasoft/sirepo/issues/3201), [#3179](https://github.com/radiasoft/sirepo/issues/3179) to Beta.   
+* [Beta Release 2020-12-11 16:34:16 UTC](https://github.com/radiasoft/sirepo/issues/3218). Moving Alphas [#3209](https://github.com/radiasoft/sirepo/issues/3209), [#3206](https://github.com/radiasoft/sirepo/issues/3206), [#3201](https://github.com/radiasoft/sirepo/issues/3201), [#3179](https://github.com/radiasoft/sirepo/issues/3179) to Beta.
+* [Beta Release 2020-12-17 00:00:01 UTC](https://github.com/radiasoft/sirepo/issues/3244). Moving [#3234](https://github.com/radiasoft/sirepo/issues/3234) and [#3220](https://github.com/radiasoft/sirepo/issues/3220) alphas to beta.   
 
 ### Production releases
 * [Prod Release 2020-12-07 17:54:48 UTC](https://github.com/radiasoft/sirepo/issues/3199). Moving [#3186](https://github.com/radiasoft/sirepo/issues/3186) Beta to production. 
+* [Prod Release 2020-12-14 17:44:58 UTC](https://github.com/radiasoft/sirepo/issues/3227). Moving [#3221](https://github.com/radiasoft/sirepo/issues/3221) and [#3218](https://github.com/radiasoft/sirepo/issues/3218) betas to production.  
 
 ## November 2020
 
