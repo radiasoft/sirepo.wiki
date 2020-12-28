@@ -9,11 +9,15 @@
 * [Alpha Release 2020-12-16 00:35:41 UTC](https://github.com/radiasoft/sirepo/issues/3234). Under-the-hood fixes. 
 * [Alpha Release 2020-12-17 15:02:44 UTC](https://github.com/radiasoft/sirepo/issues/3239). Jupyter text and username updates, verification fixes, keep twiss command in sync with bunch command on elegant.
 * [Alpha Release 2020-12-17 15:39:32 UTC](https://github.com/radiasoft/sirepo/issues/3245). MAD-X functionality fix. 
+* [Alpha Release 2020-12-21 23:56:39 UTC](https://github.com/radiasoft/sirepo/issues/3247). MAD-X fix, Warp links corrected, fix typos. 
+
 
 ### Beta releases
 * [Beta Release 2020-12-02 17:00:25 UTC](https://github.com/radiasoft/sirepo/issues/3186). Elegant fixes, improvements for ML (Activait) app, other fixes. 
 * [Beta Release 2020-12-11 16:34:16 UTC](https://github.com/radiasoft/sirepo/issues/3218). Moving Alphas [#3209](https://github.com/radiasoft/sirepo/issues/3209), [#3206](https://github.com/radiasoft/sirepo/issues/3206), [#3201](https://github.com/radiasoft/sirepo/issues/3201), [#3179](https://github.com/radiasoft/sirepo/issues/3179) to Beta.
-* [Beta Release 2020-12-17 00:00:01 UTC](https://github.com/radiasoft/sirepo/issues/3244). Moving [#3234](https://github.com/radiasoft/sirepo/issues/3234) and [#3220](https://github.com/radiasoft/sirepo/issues/3220) alphas to beta.   
+* [Beta Release 2020-12-17 00:00:01 UTC](https://github.com/radiasoft/sirepo/issues/3244). Moving [#3234](https://github.com/radiasoft/sirepo/issues/3234) and [#3220](https://github.com/radiasoft/sirepo/issues/3220) alphas to beta.
+* [Beta Release 2020-12-17 23:58:00 UTC](https://github.com/radiasoft/sirepo/issues/3249). Moving [#3245](https://github.com/radiasoft/sirepo/issues/3245) and [#3239](https://github.com/radiasoft/sirepo/issues/3239) alphas to beta. 
+* [Beta Release 2020-12-23 16:51:52 UTC](https://github.com/radiasoft/sirepo/issues/3265). Moving [#3247](https://github.com/radiasoft/sirepo/issues/3247) alpha to beta.
 
 ### Production releases
 * [Prod Release 2020-12-07 17:54:48 UTC](https://github.com/radiasoft/sirepo/issues/3199). Moving [#3186](https://github.com/radiasoft/sirepo/issues/3186) Beta to production. 
