@@ -10,6 +10,7 @@
 * [Alpha Release 2020-12-17 15:02:44 UTC](https://github.com/radiasoft/sirepo/issues/3239). Jupyter text and username updates, verification fixes, keep twiss command in sync with bunch command on elegant.
 * [Alpha Release 2020-12-17 15:39:32 UTC](https://github.com/radiasoft/sirepo/issues/3245). MAD-X functionality fix. 
 * [Alpha Release 2020-12-21 23:56:39 UTC](https://github.com/radiasoft/sirepo/issues/3247). MAD-X fix, Warp links corrected, fix typos. 
+* [Alpha Release 2020-12-31 22:57:04 UTC](https://github.com/radiasoft/sirepo/issues/3262). OPAL updates and various fixes. 
 
 
 ### Beta releases
@@ -22,6 +23,7 @@
 ### Production releases
 * [Prod Release 2020-12-07 17:54:48 UTC](https://github.com/radiasoft/sirepo/issues/3199). Moving [#3186](https://github.com/radiasoft/sirepo/issues/3186) Beta to production. 
 * [Prod Release 2020-12-14 17:44:58 UTC](https://github.com/radiasoft/sirepo/issues/3227). Moving [#3221](https://github.com/radiasoft/sirepo/issues/3221) and [#3218](https://github.com/radiasoft/sirepo/issues/3218) betas to production.  
+* [https://github.com/radiasoft/sirepo/issues/3255](Prod Release 2020-12-21 17:24:09 UTC). Moving [#3249](https://github.com/radiasoft/sirepo/issues/3249) and [#3244](https://github.com/radiasoft/sirepo/issues/3244) betas to production. 
 
 ## November 2020
 
