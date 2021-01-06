@@ -73,10 +73,10 @@ The host defaults to `v.radia.run` (ip 10.10.10.10). You can also
 specify a different host as an argument to `vagrant-sirepo-dev`, e.g.
 
 ```sh
-curl https://radia.run | bash -s vagrant-sirepo-dev my-host.example.com
+curl https://radia.run | bash -s vagrant-sirepo-dev v3.radia.run
 ```
 
-[create an anchor](#anchors-in-markdown)
+The host must be of the form `v[1-9].radia.run`.
 
 Next step: [Single Server Execution](#single-server-execution).
 
@@ -413,14 +413,14 @@ You will see output like
 [I 01:02:03.719 LabApp]  or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
 [I 01:02:03.720 LabApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
 [W 01:02:03.725 LabApp] No web browser found: could not locate runnable browser.
-[C 01:02:03.725 LabApp] 
-    
+[C 01:02:03.725 LabApp]
+
     To access the notebook, open this file in a browser:
         file:///home/vagrant/.local/share/jupyter/runtime/nbserver-14317-open.html
     Or copy and paste one of these URLs:
         http://v4.radia.run:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
      or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
-``` 
+```
 
 Note that the URLs in the output above assume a browser running _on the VM_.  In particular ```file:///...``` and ```http://127.0.0.1:8888``` reference the guest (VM) and not the host (desktop) on which it is running.
 
