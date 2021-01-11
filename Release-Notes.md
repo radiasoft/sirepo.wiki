@@ -1,3 +1,14 @@
+## January 2021
+
+### Alpha releases
+* [Alpha Release 2021-01-05 16:07:03 UTC](https://github.com/radiasoft/sirepo/issues/3271). Jupyter and Python fixes. 
+* [Alpha Release 2021-01-05 18:48:44 UTC](https://github.com/radiasoft/sirepo/issues/3273). Genesis code fixes.
+
+### Beta releases 
+* [Beta Release 2021-01-06 17:11:27 UTC](https://github.com/radiasoft/sirepo/issues/3277). Moving [#3273](https://github.com/radiasoft/sirepo/issues/3273), [#3271](https://github.com/radiasoft/sirepo/issues/3271), [#3262](https://github.com/radiasoft/sirepo/issues/3262) Alphas to beta. 
+
+### Production releases
+
 ## December 2020
 
 ### Alpha releases
