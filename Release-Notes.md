@@ -6,8 +6,11 @@
 
 ### Beta releases 
 * [Beta Release 2021-01-06 17:11:27 UTC](https://github.com/radiasoft/sirepo/issues/3277). Moving [#3273](https://github.com/radiasoft/sirepo/issues/3273), [#3271](https://github.com/radiasoft/sirepo/issues/3271), [#3262](https://github.com/radiasoft/sirepo/issues/3262) Alphas to beta. 
+* [Beta Release 2021-01-13 17:02:32 UTC](https://github.com/radiasoft/sirepo/issues/3285). Moving [#3274](https://github.com/radiasoft/sirepo/issues/3274) alpha to beta. 
 
 ### Production releases
+* [Prod Release 2021-01-11 17:30:22 UTC](https://github.com/radiasoft/sirepo/issues/3279). Moving [#3277](https://github.com/radiasoft/sirepo/issues/3277) beta into production. 
+* [Prod Release 2021-01-18 16:52:26 UTC](https://github.com/radiasoft/sirepo/issues/3289). Moving [#3285](https://github.com/radiasoft/sirepo/issues/3285) beta into production. 
 
 ## December 2020
 
