@@ -4,16 +4,20 @@
 * [Alpha Release 2021-01-05 16:07:03 UTC](https://github.com/radiasoft/sirepo/issues/3271). Jupyter and Python fixes. 
 * [Alpha Release 2021-01-05 18:48:44 UTC](https://github.com/radiasoft/sirepo/issues/3273). Genesis code fixes.
 * [Alpha Release 2021-01-18 23:24:19 UTC](https://github.com/radiasoft/sirepo/issues/3283). SRW to Shadow translation fixes, other various improvements. 
+* [Alpha Release 2021-01-29 00:30:35 UTC](https://github.com/radiasoft/sirepo/issues/3313). Back-end fixes, and fixing center BPM plot on single point. 
 
 ### Beta releases 
 * [Beta Release 2021-01-06 17:11:27 UTC](https://github.com/radiasoft/sirepo/issues/3277). Moving [#3273](https://github.com/radiasoft/sirepo/issues/3273), [#3271](https://github.com/radiasoft/sirepo/issues/3271), [#3262](https://github.com/radiasoft/sirepo/issues/3262) Alphas to beta. 
 * [Beta Release 2021-01-13 17:02:32 UTC](https://github.com/radiasoft/sirepo/issues/3285). Moving [#3274](https://github.com/radiasoft/sirepo/issues/3274) alpha to beta. 
 * [Beta Release 2021-01-20 16:53:48 UTC](https://github.com/radiasoft/sirepo/issues/3295). Moving [#3283](https://github.com/radiasoft/sirepo/issues/3283) alpha to beta. 
+* [Beta Release 2021-01-27 18:32:06 UTC](https://github.com/radiasoft/sirepo/issues/3317). Moving [#3292](https://github.com/radiasoft/sirepo/issues/3292) alpha to beta. 
+* [Beta Release 2021-01-29 01:41:33 UTC](https://github.com/radiasoft/sirepo/issues/3323). Moving [#3313](https://github.com/radiasoft/sirepo/issues/3313) alpha to beta.
 
 ### Production releases
 * [Prod Release 2021-01-11 17:30:22 UTC](https://github.com/radiasoft/sirepo/issues/3279). Moving [#3277](https://github.com/radiasoft/sirepo/issues/3277) beta into production. 
 * [Prod Release 2021-01-18 16:52:26 UTC](https://github.com/radiasoft/sirepo/issues/3289). Moving [#3285](https://github.com/radiasoft/sirepo/issues/3285) beta into production. 
 * [Prod Release 2021-01-21 16:36:52 UTC](https://github.com/radiasoft/sirepo/issues/3301). Moving [#3295](https://github.com/radiasoft/sirepo/issues/3295) beta into production. 
+*[Prod Release 2021-01-29 01:51:01 UTC](https://github.com/radiasoft/sirepo/issues/3324). Moving [#3323](https://github.com/radiasoft/sirepo/issues/3323) and [#3317](https://github.com/radiasoft/sirepo/issues/3317) betas into production. 
 
 ## December 2020
 
