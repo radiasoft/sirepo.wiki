@@ -345,6 +345,8 @@ radia_run debug sirepo-dev
 
 ## Full Stack Sample Server Configuration
 
+First, you need to [setup Docker on CentOS/RHEL](https://github.com/radiasoft/devops/wiki/DockerCentOS).
+
 Here's a sample "full stack" server configuration. It runs with a
 specific IP address (`10.10.10.40`), because it is bound to a specific
 domain name `sirpeo.v4.radia.run`. It requires you have Vagrant and
