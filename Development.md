@@ -1,6 +1,6 @@
 # Developing Sirepo
 
-Sirepo is fully open source, as are all its codes. We are happy to support you, just submit an issue if you have questions.
+Sirepo is fully open source, as are most of its codes. We are happy to support you, just submit an issue if you have questions.
 
 Sirepo runs on Linux. We use [Vagrant](https://www.vagrantup.com)
 and [VirtualBox](https://www.virtualbox.org). You will need to install
@@ -424,3 +424,47 @@ Following this example, navigate to ```http://v4.radia.run:8888/lab?token=7d6064
 _Note: the jupyter interface will not allow you to open directories above the one in which you started the server.  Run it from ```~``` or a directory containing the notebooks you wish to run_.
 
 To stop the server, type ctrl-C twice (or once, then ```y``` to confirm)
+
+## Developing FLASH
+The [FLASH code](http://flash.uchicago.edu/site/flashcode/) is a
+proprietary code. Users must be granted access in order to use it.
+
+In order to work on Sirepo with the FLASH code developers must either
+build the FLASH proprietary tarball from source or have access to an
+already built version (see sections below).
+
+### Developing from source
+This method builds the proprietary FLASH tarball from the FLASH and
+Radiasoft source code. If you wish to work on Sirepo and don't need to
+build from source you only need to follow the instruction in the
+section below (Developing from tarball)
+1. You will need a copy of the FLASH source code
+   (FLASH-4.6.2.tar.gz). You can get one yourself from the
+   [FLASH website](http://flash.uchicago.edu/site/flashcode/download/). You need to be
+   [authorized by the FLASH Center for Computational
+   Science](http://flash.uchicago.edu/site/flashcode/coderequest/) for
+   use of the FLASH code.
+2. `cd ~/src/radiasoft && gcl rsconf && cd rsconf && rsconf build`
+3. `mv <path-to>/FLASH-4.6.2.tar.gz
+   ~/src/radiasoft/rsconf/proprietary`
+4. Follow the [radiasoft/download Development
+   Notes](https://github.com/radiasoft/download/#development-notes) to
+   start a development installer server
+5. `cd ~/src/radiasoft/rsconf && rsconf build`
+6. `radia_run flash-tarball # Make sure to run this in the window
+   where you exported the install_server`
+7. You should now see `flash-dev.tar.gz` in
+   ~/src/radiasoft/rsconf/proprietary
+8. Now follow the steps in the section below for working on Sirepo
+
+### Developing from tarball
+1. Make sure you have `flash-dev.tar.gz` in
+   ~/src/radiasoft/rsconf/proprietary. If you don't, follow the
+   instructions above.
+2. `cd ~/src/radiasoft/sirepo && rm -rf run # Removing the run dir
+   forces the sirepo dev setup to copy the FLASH tarball into the
+   proper location. This can be done manually`
+3. Start the Sirepo server with the FLASH code enabled (ex
+   `SIREPO_FEATURE_CONFIG_PROPRIETARY_SIM_TYPES=flash sirepo service
+   http`)
+4. Visit v.radia.run:8000/flash
