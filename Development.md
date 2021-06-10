@@ -389,6 +389,19 @@ You may need to install jupyter lab yourself.  To do so, log in to the VM and en
 pip install jupyterlab
 ```
 
+You may see a warning similar to the following:
+
+```
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+ipywidgets 7.6.3 requires jupyterlab-widgets>=1.0.0; python_version >= "3.6", which is not installed.
+```
+
+in which case enter:
+
+```
+pip install jupyterlab-widgets
+```
+
 
 To run, enter
 
