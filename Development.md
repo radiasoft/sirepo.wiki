@@ -438,6 +438,50 @@ _Note: the jupyter interface will not allow you to open directories above the on
 
 To stop the server, type ctrl-C twice (or once, then ```y``` to confirm)
 
+### Troubleshooting
+
+During the course of development you may find that jupyterlab fails to build, especially if you change versions frequently to test.  One possible error for example would be
+
+```
+[webpack-cli] Error: Cannot find module '<my-module>/package.json'
+```
+
+even when that file appears to exist.  If that is the case, try
+
+```
+ jupyter labextension list
+```
+
+which will list the installed lab extensions like so:
+
+```
+JupyterLab v<version>
+Known labextensions:
+   app dir: /home/vagrant/.pyenv/versions/<python_version>/envs/py3/share/jupyter/lab
+        <my-module> vx.x.x enabled OK*
+
+   local extensions:
+        <my-module>: <path_to_module>/<my-module>/js
+```
+
+If you also see
+
+```
+Uninstalled core extensions:
+    my-module
+```
+
+then jupyterlab is trying to incorporate a non-existent module into its build. Do
+
+```
+rm /home/vagrant/.pyenv/versions/<python version>/envs/py3/share/jupyter/lab/settings/build_config.json
+jupyter lab build
+```
+
+and the build should complete successfully.
+
+
+
 ## Developing FLASH
 The [FLASH code](http://flash.uchicago.edu/site/flashcode/) is a
 proprietary code. Users must be granted access in order to use it.
