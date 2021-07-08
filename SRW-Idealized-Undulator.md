@@ -1,0 +1,1 @@
+An idealized undulator allows the user to define a periodic magnetic field.
