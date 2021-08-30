@@ -4,6 +4,7 @@
 * [Sharing Simulations - pt 2](https://www.youtube.com/watch?v=DJBCrmB7Kc0)
 * [Crystal Database at ANL](https://www.youtube.com/watch?v=r6JEAUXfJoI)
 * [CRL Database at LBNL](https://www.youtube.com/watch?v=d0Vxj8yYZQA)
+* [Using SRW to Calculate X-ray Brightness from Undulators](https://www.youtube.com/watch?v=Sct1qX4WMaU&list=PLfR_ODfGSzhQ23B6F8mC3xpYTFEiP6h2R&index=7&t=2s)
 
 **SRW Examples**
 * [[Young's Double Slit Experiment examples]]
