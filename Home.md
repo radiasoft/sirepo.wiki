@@ -15,7 +15,7 @@ Sirepo brings brings computational science to the cloud.
 
 The Sirepo gateway supports GUIs for physics codes like elegant, Warp, SRW, JSPEC, OPAL, Radia, Synergia, Zgoubi, and more. With it, you can configure, run, visualize, and share end-to-end HPC physical simulations on your browser. We call this  Clickable Physics™️. 
 
-[Try the Sirepo gateway](http://sirepo.com) for yourself. All you need is an email address to access. Sirepo Basic is completely free. You can access additional features and capabilities by upgrading to Sirepo Premium or Sirepo Enterprise at any time. 
+[Try the Sirepo gateway](http://sirepo.com) for yourself. All you need is an email address to get started. Sirepo Basic is completely free. You can access additional features and capabilities by upgrading to Sirepo Premium or Sirepo Enterprise at any time. 
 
 ## FAQs
 
