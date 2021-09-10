@@ -1,7 +1,7 @@
 ## September 2021
 
 ### Alpha releases
-*[Alpha Release "Controls" in drop-down menu #3813] (https://github.com/radiasoft/sirepo/issues/3273). Add to drop-down menu.
+* [Alpha Release "Controls" in drop-down menu #3813](https://github.com/radiasoft/sirepo/issues/3273). Add to drop-down menu.
 
 ### Beta releases
 * https://github.com/radiasoft/sirepo/issues/3814
