@@ -1,12 +1,13 @@
 ## September 2021
 
 ### Alpha releases
+* https://github.com/radiasoft/sirepo/issues/3273
 
 ### Beta releases
-
+* https://github.com/radiasoft/sirepo/issues/3814
 
 ### Production releases
-
+* https://github.com/radiasoft/sirepo/issues/3816
 
 ## January 2021
 
