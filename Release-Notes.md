@@ -4,7 +4,7 @@
 * [Alpha Release "Controls" in drop-down menu #3813](https://github.com/radiasoft/sirepo/issues/3273). Add to drop-down menu.
 
 ### Beta releases
-* https://github.com/radiasoft/sirepo/issues/3814
+* [Beta Release "Controls" in drop-down menu #3814](https://github.com/radiasoft/sirepo/issues/3814). Moving [#3814](https://github.com/radiasoft/sirepo/issues/3813) Alpha to beta.
 
 ### Production releases
 * https://github.com/radiasoft/sirepo/issues/3816
