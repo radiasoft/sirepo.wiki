@@ -7,7 +7,7 @@
 * [Beta Release "Controls" in drop-down menu #3814](https://github.com/radiasoft/sirepo/issues/3814). Moving [#3813](https://github.com/radiasoft/sirepo/issues/3813) Alpha to beta.
 
 ### Production releases
-* https://github.com/radiasoft/sirepo/issues/3816
+* [https://github.com/radiasoft/sirepo/issues/3816](https://github.com/radiasoft/sirepo/issues/3816). Moving [#3814] Beta into production.
 
 ## January 2021
 
