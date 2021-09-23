@@ -2,7 +2,6 @@
 * [[Code of Conduct]]
 * [[Release Notes]]
 * [[Sirepo Support]]
-* [[Development]]
 
 ***Supported Codes***
 * [[Synchrotron Radiation Workshop (SRW)]]
@@ -16,6 +15,10 @@
 
 ***Sirepo interface***
 * [[Authentication and Account Creation]]
+
+***Development***
+* [[Development]]
+* [[Coding Style]]
 * [[How Your Sirepo Workspace Works]]
 * [[Navigating the Sirepo Simulations Interface]]
 * [[How to upload a lattice file]]
