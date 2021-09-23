@@ -15,10 +15,6 @@
 
 ***Sirepo interface***
 * [[Authentication and Account Creation]]
-
-***Development***
-* [[Development]]
-* [[Coding Style]]
 * [[How Your Sirepo Workspace Works]]
 * [[Navigating the Sirepo Simulations Interface]]
 * [[How to upload a lattice file]]
@@ -50,3 +46,7 @@
 * [[SRW Spherical Mirror]]
 * [[SRW Toroid Mirror]]
 * [[SRW Watchpoint]]
+
+***Development***
+* [[Development]]
+* [[Coding Style]]
