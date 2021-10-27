@@ -26,7 +26,7 @@ The Sirepo gateway supports GUIs for physics codes like elegant, Warp, SRW, JSPE
 * * We'd be happy to talk with you. Please reach out to us at support@sirepo.com. 
 
 * How do I reference the Sirepo in my publications and presentations?
-* * There are two ways to reference Sirepo: use of the online GUI or use of your own instance that is installed on-premise. 
+* * There are two ways to reference Sirepo: use of the online GUI or use of your own instance installed on-premise. 
 * * * GUI: "Sirepo/[code name], a scientific gateway. RadiaSoft LLC, Boulder, CO. Accessed: [date]. URL www.sirepo.com/ [code name]." 
 * * * On-premise: "Sirepo/[code name], a scientific gateway. RadiaSoft LLC, Boulder, CO. As developed on GitHub (https://github.com/radiasoft/sirepo) and installed at [institution/business name] server. Accessed: [date]."
 
