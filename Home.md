@@ -19,19 +19,19 @@ The Sirepo gateway supports GUIs for physics codes like elegant, Warp, SRW, JSPE
 
 ## FAQs
 
-How do I find a list of contributors to Sirepo? 
-* An up-to-date list can be found [here](https://github.com/radiasoft/sirepo/graphs/contributors).
- 
-I'm a developer interested in Sirepo, how do I contact you? 
-* We'd be happy to talk with you. Please reach out to us at support@sirepo.com. 
+* * How do I find a list of contributors to Sirepo? 
+* * * An up-to-date list can be found [here](https://github.com/radiasoft/sirepo/graphs/contributors).
+* *  
+* * I'm a developer interested in Sirepo, how do I contact you? 
+* * * We'd be happy to talk with you. Please reach out to us at support@sirepo.com. 
 
-How do I reference the Sirepo in my publications and presentations?
-* There are two ways to reference Sirepo. 
-* If you wish to reference use of the online GUI: Sirepo/[code name], a scientific gateway. RadiaSoft LLC, Boulder, CO. Accessed: [date]. URL www.sirepo.com/[code name]. 
-* If you have your own instance of Sirepo installed on-premise: Sirepo/[code name], a scientific gateway. RadiaSoft LLC, Boulder, CO. As developed on GitHub (https://github.com/radiasoft/sirepo) and installed at [institution/business name] server. Accessed: [date].
+* * How do I reference the Sirepo in my publications and presentations?
+* * * There are two ways to reference Sirepo. 
+* * * If you wish to reference use of the online GUI: Sirepo/[code name], a scientific gateway. RadiaSoft LLC, Boulder, CO. Accessed: [date]. URL www.sirepo.com/[code name]. 
+* * * If you have your own instance of Sirepo installed on-premise: Sirepo/[code name], a scientific gateway. RadiaSoft LLC, Boulder, CO. As developed on GitHub (https://github.com/radiasoft/sirepo) and installed at [institution/business name] server. Accessed: [date].
 
-Where can I find Sirepo release notes?
-* Sirepo release notes are updated regularly and can be found [here](https://github.com/radiasoft/sirepo/wiki/Release-Notes).
+* * Where can I find Sirepo release notes?
+* * * Sirepo release notes are updated regularly and can be found [here](https://github.com/radiasoft/sirepo/wiki/Release-Notes).
 
 ## User support
 
