@@ -337,7 +337,7 @@ Now the application is ready to be added to the sirepo configuration files:
 ```python
 ...
 #: Codes on dev and alpha:
-_DEV_CODES = ('myapp', )
+_NON_PROD_FOSS_CODES = frozenset(('myapp', ))
 ```
 
 `sirepo/package_data/static/json/schema-common.json`
