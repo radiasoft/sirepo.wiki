@@ -319,8 +319,7 @@ TODO: describe how to setup cori.
 ```
 ## Codeless Server Execution
 
-You can run Sirepo without any of the scientific codes it supports
-by running the server this way:
+You can run Sirepo without any of the scientific codes:
 
 ```sh
 $ SIREPO_FEATURE_CONFIG_SIM_TYPES=myapp sirepo service http
@@ -349,7 +348,7 @@ First, you need to [setup Docker on CentOS/RHEL](https://github.com/radiasoft/de
 
 Here's a sample "full stack" server configuration. It runs with a
 specific IP address (`10.10.10.40`), because it is bound to a specific
-domain name `sirpeo.v4.radia.run`. It requires you have Vagrant and
+domain name `sirepo.v4.radia.run`. It requires you have Vagrant and
 VirtualBox installed, and that you are on a Mac or Linux box to
 execute the initial curl installer.
 
