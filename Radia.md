@@ -1,4 +1,4 @@
-This is the Radia Sirepo wiki
+Welcome to Sirepo/Radia!
 
 [[How to build an undulator in Design Mode]]
 
