@@ -20,7 +20,7 @@ runDirs there. For case (D) the job will run with the user selected mode
 Purely functional/stateless (no interaction with the db) but requires access to
 the code.
 
-# (B) simulation db
+# (B) stateful compute
 Read the sim dir (contains sirepo-data.json) or lib directory but not runDir.
 
 # (C) analysis job
