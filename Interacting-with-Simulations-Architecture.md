@@ -1,5 +1,5 @@
 This document is a work in progress and will be updated as we re-work the
-architecture for interacting with simulations.
+[architecture](https://github.com/radiasoft/sirepo/wiki/Job-system-architecture-overview) for interacting with simulations.
 
 Interacting with simulations can take a few different forms. This document aims
 to help you understand each of the forms and when they should be used.
