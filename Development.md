@@ -310,13 +310,37 @@ bash etc/run-supervisor.sh nersc 1.2.3.4 <nersc_user>
 ```
 
 The `<nersc_user>` must be a user that has a sirepo
-development environment setup on cori.nersc.gov. You can try
-to use `nagler`, which is a user that is often setup properly.
-However, you should probably setup your own NERSC account.
+development environment setup on cori.nersc.gov.
 
+To setup the development environment on NERSC you'll need to do a few things.
+
+SSH into nersc `ssh <username>@cori.nersc.gov`
+Install [pyenv](https://github.com/pyenv/pyenv#basic-github-checkout)
+Setup pyenv for your shell by adding this to your ~/.bashrc.ext:
 ```sh
-TODO: describe how to setup cori.
+if ! [[ $PATH =~ pyenv/bin ]]; then
+    export PATH="$HOME/.pyenv/bin:$PATH"
+    eval "$(pyenv init -)"
+    eval "$(pyenv virtualenv-init -)"
+fi
 ```
+Install [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv#installing-as-a-pyenv-plugin)
+Install a python3 environment `pyenv virtualenv 3.7.3 py3`
+Set that environment to be used `pyenv global py3`
+Install sirepo and pykern:
+```sh
+$ mkdir -p ~/src/radiasoft/
+$ cd $_
+$ git clone https://github.com/radiasoft/pykern.git
+$ cd pykern
+$ pip install -e .
+$ cd ../
+$ git clone https://github.com/radiasoft/sirepo.git
+$ pip install -e .
+$ ssh <username>@cori.nersc.gov
+```
+Pull the shifter image `shifterimg pull docker:radiasoft/sirepo:dev`
+
 ## Codeless Server Execution
 
 You can run Sirepo without any of the scientific codes:
