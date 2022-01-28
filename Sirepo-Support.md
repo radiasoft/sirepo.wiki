@@ -7,7 +7,7 @@ Lead Contacts for Codes (primary, secondary):
 * Warp VNC: [@ncook882](https://github.com/ncook882)
 * elegant: [@cchall](https://github.com/cchall)
 * Synergia: [@cchall](https://github.com/cchall), [@ncook882](https://github.com/ncook882)
-* Warp PBA: [@sdwebb](https://github.com/sdwebb)
+* Warp PBA: [@cchall](https://github.com/cchall)
 
 *User privacy is important, so ask before including details from
  private emails. Never include a user's email address in an Issue.*
