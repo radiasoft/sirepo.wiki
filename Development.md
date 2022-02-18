@@ -173,6 +173,8 @@ $ cd ~/src/radiasoft/sirepo
 $ sirepo service uwsgi
 # In a different terminal window
 $ sirepo service nginx-proxy
+# In another terminal window
+$ bash etc/run-supervisor.sh local
 ```
 Navigate to v.radia.run:8080 (note: 8080 not the normal 8000)
 to access Sirepo.
