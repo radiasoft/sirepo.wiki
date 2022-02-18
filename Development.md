@@ -164,6 +164,19 @@ $ cd ~/src/radiasoft/sirepo
 $ sirepo service http
 ```
 
+## uWSGI and NGINX
+
+In production we use uWSGI and NGINX. To run the server using
+this configuration in development
+```sh
+$ cd ~/src/radiasoft/sirepo
+$ sirepo service uwsgi
+# In a different terminal window
+$ sirepo service nginx-proxy
+```
+Navigate to v.radia.run:8080 (note: 8080 not the normal 8000)
+to access Sirepo.
+
 Vagrant sets up a private network. You can access the server at
 [http://v.radia.run:8000](http://v.radia.run:8000). However, some
 networks block resolutions to private internet addresses so you
