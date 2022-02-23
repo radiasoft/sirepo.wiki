@@ -4,7 +4,7 @@
 * [[Sirepo Support]]
 
 
-***Supported Codes***
+### Supported Codes
 * [[Synchrotron Radiation Workshop (SRW)]]
 * [[elegant]]
 * [[JSPEC]]
@@ -14,7 +14,7 @@
 * [[Warp VND]]
 * [[Zgoubi]]
 
-***Sirepo interface***
+### Sirepo interface
 * [[Authentication and Account Creation]]
 * [[How Your Sirepo Workspace Works]]
 * [[Navigating the Sirepo Simulations Interface]]
@@ -25,7 +25,7 @@
 * [[Using lattice files in Sirepo]]
 * [[Resetting an Example Simulation to default]]
 
-***SRW Help Center***
+### SRW Help Center
 * [[Backup SRW Sirepo simulations]]
 * [[SRW Aperture]]
 * [[SRW Brilliance Report]]
@@ -48,7 +48,7 @@
 * [[SRW Toroid Mirror]]
 * [[SRW Watchpoint]]
 
-***Development***
+### Development
 * [[Development]]
 * [[Coding Style]]
 * [[Dev NewReportExample]]
@@ -58,6 +58,6 @@
 * [[JobManagement]]
 * [[Debugging the job system]]
 
-***Project Management***
+### Project Management
 * [[Issues]]
 * [ReleaseProcedure](https://github.com/radiasoft/devops/wiki/ReleaseProcedure)
