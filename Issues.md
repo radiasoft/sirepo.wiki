@@ -18,7 +18,7 @@ An issue is created. A software team member reviews the issue.
 Make sure the title makes sense and including any clarifying text in a
 comment.
 
-Ensure the title describes the Issue well. Often users will write
+Ensure the title describes the Issue well and is not too long. Often users will write
 something like "A problem with sirepo.com", which is not a good
 description. Do not prefix the title with a sim code or other
 category. Use a Label for that.
