@@ -12,14 +12,25 @@ Programmers pick an Issue, develop in a branch based on the Issue,
 get it working (mostly :), create a PR, the PR is merged, alpha is built,
 and then pushed to beta and prod.
 
-### Labels
+### Review
 
 An issue is created. A software team member reviews the issue.
-At least one label is added.
+Make sure the title makes sense and including any clarifying text in a
+comment.
+
+Ensure the title describes the Issue well. Often users will write
+something like "A problem with sirepo.com", which is not a good
+description. Do not prefix the title with a sim code or other
+category. Use a Label for that.
+
+### Labels
+
+At least one label must be added.
 
 Add [customer](https://github.com/radiasoft/sirepo/labels/customer)
 for paying customers or [user](https://github.com/radiasoft/sirepo/labels/user)
-for anybody not within RadiaSoft.
+for anybody not within RadiaSoft. We don't label the issue if it comes
+from within the team.
 
 Add [cebaf](https://github.com/radiasoft/sirepo/labels/cebaf),
 [controls](https://github.com/radiasoft/sirepo/labels/controls),
