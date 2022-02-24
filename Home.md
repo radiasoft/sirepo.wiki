@@ -1,4 +1,4 @@
-![Sirepo logo](https://github.com/radiasoft/images/blob/master/sirepo/Sirepo_logo.png)
+## ![Sirepo logo](https://github.com/radiasoft/images/blob/master/sirepo/Sirepo_logo.png)
 
 # Welcome to the Sirepo wiki
 ## Sirepo brings computational science to the cloud.
