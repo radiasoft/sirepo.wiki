@@ -1,6 +1,5 @@
 ![Sirepo logo](https://github.com/radiasoft/images/blob/master/sirepo/Sirepo_logo.png)
 
-#### If you don't see the answer to your question here, feel free to contact us at support@sirepo.com.
 
 # Welcome to the Sirepo wiki
 ## Sirepo brings computational science to the cloud.
