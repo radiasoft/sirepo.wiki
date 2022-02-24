@@ -3,6 +3,7 @@
 * [Production Releases](https://github.com/radiasoft/sirepo/issues?q=is%3Aissue+%22prod+release%22+in%3Atitle+is%3Aclosed)
 * [[Sirepo Support]]
 * [[FAQ]]
+* [[Resources by Code]]
 
 
 
