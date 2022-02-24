@@ -6,7 +6,7 @@
 The Sirepo gateway supports physics codes like elegant, Warp, SRW, JSPEC, Synergia, Radia, Zgoubi, and more. This wiki is where you can find information on Sirepo's functionality, help articles, user support, and more. 
 
 <p align="left">
-Select your topic of interest from the sidebar. Contact us at anytime at support@sirepo.com
+Select your topic of interest from the sidebar.
 </p>
 
 <p align="left">
