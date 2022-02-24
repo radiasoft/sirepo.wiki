@@ -10,9 +10,6 @@ The Sirepo gateway supports physics codes like elegant, Warp, SRW, JSPEC, Synerg
 
 </p>
 
-
-[Try the Sirepo gateway](http://sirepo.com) for yourself. All you need is an email address to get started. Sirepo Basic is completely free. You can access additional features and capabilities by upgrading to Sirepo Premium or Sirepo Enterprise at any time. 
-
 ## User support
 
 Find help articles on Sirepo's various codes below. We're adding new resources all the time, so if you don't find what you're looking for under the pages linked below, use the search function. 
