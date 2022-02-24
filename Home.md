@@ -8,3 +8,7 @@ The Sirepo gateway supports physics codes like elegant, Warp, SRW, JSPEC, Synerg
 <p align="left">
 Select your topic of interest from the sidebar. Contact us at anytime at support@sirepo.com
 </p>
+
+<p align="left">
+Contact us at anytime at support@sirepo.com
+</p>
