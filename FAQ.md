@@ -13,3 +13,6 @@
 
 #### _I'm a developer interested in Sirepo. How do I contact you?_
 > We'd be happy to talk with you. Please reach out to us at support@sirepo.com.
+
+#### _Do you have a Slack workspace?_
+> Yes, please email us at support@sirepo.com and we'll send you an invite to join our Slack workspace for quick messaging and support.
