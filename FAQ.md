@@ -1,7 +1,7 @@
-#If you don't see the answer to your question here, ##feel free to contact us at support@sirepo.com. 
+#If you don't see the answer to your question here, feel free to contact us at support@sirepo.com. 
 
 _How do I find a list of contributors to Sirepo?_
-Sirepo is an open-source product and a list of contributors can be found [here](https://github.com/radiasoft/sirepo/graphs/contributors).
+> Sirepo is an open-source product and a list of contributors can be found [here](https://github.com/radiasoft/sirepo/graphs/contributors).
 
 _I'm a developer interested in Sirepo. How do I contact you?_
 We'd be happy to talk with you. Please reach out to us at support@sirepo.com.
