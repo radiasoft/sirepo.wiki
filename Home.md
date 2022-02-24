@@ -12,5 +12,5 @@ Select your topic of interest from the sidebar.
 </p>
 
 <p align="left">
-Contact us at anytime at support@sirepo.com
+##### If you don't see the answer to your question here, feel free to contact us at support@sirepo.com.
 </p>
