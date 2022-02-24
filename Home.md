@@ -4,11 +4,9 @@
 ## Sirepo brings computational science to the cloud.
 
 The Sirepo gateway supports physics codes like elegant, Warp, SRW, JSPEC, Synergia, Radia, Zgoubi, and more. This wiki is where you can find information on Sirepo's functionality, help articles, user support, and more. 
-Select your topic of interest from the sidebar.
 
-
-<p align="center">
-
+<p align="left">
+Select your topic of interest from the sidebar. Contact us at anytime at support@sirepo.com
 </p>
 
 ## User support
