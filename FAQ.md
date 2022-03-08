@@ -15,4 +15,4 @@
 > We'd be happy to talk with you. Please reach out to us at support@sirepo.com.
 
 #### _Do you have a Slack workspace?_
-> Yes, head to [slack.sirepo.com] (http://slack.sirepo.com/) to join our Slack workspace for quick messaging and support.
+> Yes, [here](https://github.com/radiasoft/sirepo/graphs/contributors) to join our Slack workspace for quick messaging and support.
