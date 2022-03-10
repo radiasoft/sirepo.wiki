@@ -1,5 +1,5 @@
 Find help articles on Sirepo's various codes below. We're adding new resources all the time, so if you don't find what you're looking for under the pages linked below, use the search function. 
-You can also access support by joining our [Slack workspace](https://slack.sirepo.com/) and using the #support channel.
+You can also access support by joining our [Slack workspace](https://slack.sirepo.com/) and using the #support channel (the fastest option) or by contacting us at support@sirepo.com.
 
 * [elegant](https://github.com/radiasoft/sirepo/wiki/elegant)
 * [JSPEC](https://github.com/radiasoft/sirepo/wiki/JSPEC)
