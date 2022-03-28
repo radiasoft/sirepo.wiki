@@ -324,6 +324,16 @@ The supervisor is started with:
 bash etc/run-supervisor.sh nersc 1.2.3.4 <nersc_user>
 ```
 
+To be able to reach Sirepo running on the remote server from the browser on your computer you'll want to setup
+ssh local forwarding. In your `~/.ssh/config` add
+```
+Host foo
+    HostName 1.2.3.4
+    LocalForward 8000 v.radia.run:8000
+```
+
+Then go to 127.0.0.1:8000 in your browser and traffic will be forwarded.
+
 The `<nersc_user>` must be a user that has a sirepo
 development environment setup on cori.nersc.gov.
 
