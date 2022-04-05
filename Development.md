@@ -340,18 +340,9 @@ development environment setup on cori.nersc.gov.
 To setup the development environment on NERSC you'll need to do a few things.
 
 SSH into nersc `ssh <username>@cori.nersc.gov`
-Install [pyenv](https://github.com/pyenv/pyenv#basic-github-checkout)
-Setup pyenv for your shell by adding this to your ~/.bashrc.ext:
-```sh
-if ! [[ $PATH =~ pyenv/bin ]]; then
-    export PATH="$HOME/.pyenv/bin:$PATH"
-    eval "$(pyenv init -)"
-    eval "$(pyenv virtualenv-init -)"
-fi
-```
-Install [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv#installing-as-a-pyenv-plugin)
-Install a python3 environment `pyenv virtualenv 3.7.3 py3`
-Set that environment to be used `pyenv global py3`
+
+Install a python environment `curl radia.run | bash -s nersc-pyenv`
+
 Install sirepo and pykern:
 ```sh
 $ mkdir -p ~/src/radiasoft/
