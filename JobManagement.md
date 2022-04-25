@@ -200,3 +200,12 @@ reply status for parallel jobs, else send `job_cmd.sequential_result` and
 reply with value received.
 
 Otherwise, reply `missing`.
+
+## Types of Jobs
+
+### Sequential Jobs
+**Sequential** jobs begin running immediately when a user visits the simulation page. The `computeModel` for a sequential job is a **report**. On the frontend, they are known as **transient**.
+
+
+### Parallel Jobs
+Parallel jobs run when a user presses a "Start new simulation" button. The `computeModel` for a parallel job is an **animation**. On the frontend, they are known as **persistent**.
