@@ -520,6 +520,49 @@ jupyter lab build
 and the build should complete successfully.
 
 
+## Developing Jupyterhub
+
+### Running jupyterhub development server
+* You can do so with the bash script in sirepo/etc
+```
+bash etc/run-jupyterhub.sh
+```
+and navigate to ``` v.radia.run:8080/jupyter```
+* You may be prompted for an email address. Use ```vagrant@x.x``` and then check your terminal for something along these lines ```http://v.radia.run:8000/auth-email-authorize/asdf932rijagoijw3``` 
+* Paste that URL into your browser it should take you to jupyterhub
+
+### Updating Jupyterhub UI
+* Jupyterhub has templates that define the jupyterhub UI which live in ```/home/vagrant/.pyenv/versions/3.7.2/envs/py3/share/jupyterhub/templates```. 
+* To modify the UI in a clean way, you can create child templates that inherit from the ones in ```/home/vagrant/.pyenv/versions/3.7.2/envs/py3/share/jupyterhub/templates```. eg.
+
+```html
+{% extends "templates/page.html" %}
+{% block nav_bar_right_items %}
+<li>
+    item
+</li>
+{{ super() }}
+{% endblock %}
+```
+The above example inherits from the jupyterhub source code templates and adds a list item to the nav_bar_right_items block. The call to super() ensures that all the stuff in the parent template nav_bar_right_items populates the block in that part of the template
+
+* Your child templates should live in ```sirepo/package_data/jupyterhub_templates/```
+* Setting 
+```python
+c.JupyterHub.template_paths = [sirepo.jupyterhub.template_dirs()]
+```
+in jupyterhub_conf.py.jinja points jupyterhub to your child templates. 
+
+### Troubleshooting
+* If the jupyterhub dev server crashes due to some error, then the other server processes might not properly exit. This can result in issues when you try to restart jupyterhub dev server
+* To fix this, you may need to kill these processes manually 
+eg.
+```
+pkill -f uwsgi
+pkill -f nginx
+pkill -f sirepo
+```
+* other process might be left running in which case use ```ps x``` to inspect. You can do ```lsof -i :<port no.>``` see what is running on port <port no.> then ```pkill -f <that process name>``` as well.
 
 ## Developing FLASH
 The [FLASH code](http://flash.uchicago.edu/site/flashcode/) is a
