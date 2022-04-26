@@ -528,12 +528,17 @@ and the build should complete successfully.
 bash etc/run-jupyterhub.sh
 ```
 and navigate to ``` v.radia.run:8080/jupyter```
-* You may be prompted for an email address. Use ```vagrant@x.x``` and then check your terminal for something along these lines ```http://v.radia.run:8000/auth-email-authorize/asdf932rijagoijw3``` 
+* You may be prompted for an email address. Use ```vagrant@x.x``` and then check your terminal for something along these lines ```http://v.radia.run:8000/auth-email-authorize/asdf932rijagoijw3```
 * Paste that URL into your browser it should take you to jupyterhub
 
 ### Updating Jupyterhub UI
-* Jupyterhub has templates that define the jupyterhub UI which live in ```/home/vagrant/.pyenv/versions/3.7.2/envs/py3/share/jupyterhub/templates```. 
-* To modify the UI in a clean way, you can create child templates that inherit from the ones in ```/home/vagrant/.pyenv/versions/3.7.2/envs/py3/share/jupyterhub/templates```. eg.
+
+* Jupyterhub has templates that define the jupyterhub UI which live in
+  `$(pyenv prefix)/share/jupyterhub/templates`.
+* To modify the UI in a clean way, you can create child templates that
+  inherit from the ones in
+ `$(pyenv prefix)/share/jupyterhub/templates`.
+  For example,
 
 ```html
 {% extends "templates/page.html" %}
@@ -544,18 +549,21 @@ and navigate to ``` v.radia.run:8080/jupyter```
 {{ super() }}
 {% endblock %}
 ```
-The above example inherits from the jupyterhub source code templates and adds a list item to the nav_bar_right_items block. The call to super() ensures that all the stuff in the parent template nav_bar_right_items populates the block in that part of the template
 
-* Your child templates should live in ```sirepo/package_data/jupyterhub_templates/```
-* Setting 
-```python
-c.JupyterHub.template_paths = [sirepo.jupyterhub.template_dirs()]
-```
-in jupyterhub_conf.py.jinja points jupyterhub to your child templates. 
+The above example inherits from the jupyterhub source code templates
+and adds a list item to the nav_bar_right_items block. The call to
+super() ensures that all the stuff in the parent template
+nav_bar_right_items populates the block in that part of the template
+
+* Your child templates should live in `sirepo/package_data/jupyterhub_templates/`
+* jupyterhub_conf.py.jinja points jupyterhub to your child templates
+with this line:
+`c.JupyterHub.template_paths = [sirepo.jupyterhub.template_dirs()]`
 
 ### Troubleshooting
+
 * If the jupyterhub dev server crashes due to some error, then the other server processes might not properly exit. This can result in issues when you try to restart jupyterhub dev server
-* To fix this, you may need to kill these processes manually 
+* To fix this, you may need to kill these processes manually
 eg.
 ```
 pkill -f uwsgi
