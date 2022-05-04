@@ -519,6 +519,9 @@ jupyter lab build
 
 and the build should complete successfully.
 
+## Developing Jupyterlab
+* We have a dedicated repo for developing jupyterlab extensions
+* See [rsjupyterlab repo](https://github.com/radiasoft/rsjupyterlab) for more
 
 ## Developing Jupyterhub
 
