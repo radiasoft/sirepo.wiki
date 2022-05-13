@@ -8,10 +8,15 @@
 
 
 ### Supported Codes
-* [[Synchrotron Radiation Workshop (SRW)]]
+
 * [[elegant]]
 * [[JSPEC]]
+* [[JupyterHub]]
+* [[MAD-X]]
+* [[OPAL]]
 * [[Radia]]
+* [[Shadow]]
+* [[Synchrotron Radiation Workshop (SRW)]]
 * [[Synergia]]
 * [[Warp PBA]]
 * [[Warp VND]]
