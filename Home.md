@@ -9,5 +9,5 @@ Select your topic of interest from the sidebar.
 </p>
 
 
-If you don't see the answer to your question here, feel free to contact us at support@sirepo.com or join our [Slack workspace](http://slack.sirepo.com/) and use the #support channel.
+If you don't see the answer to your question here, feel free to join our [Slack workspace](http://slack.sirepo.com/) and use the #support channel.
 
