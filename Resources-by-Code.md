@@ -4,7 +4,7 @@ You can also access support by joining our [Slack workspace](https://sirepo.slac
 
 * [elegant](https://github.com/radiasoft/sirepo/wiki/elegant) 
 * [JSPEC](https://github.com/radiasoft/sirepo/wiki/JSPEC)
-* Jupyter
+* JupyterHub
 * MAD-X
 * OPAL
 * [Radia](https://github.com/radiasoft/sirepo/wiki/Radia)
