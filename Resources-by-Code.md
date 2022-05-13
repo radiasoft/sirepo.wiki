@@ -4,12 +4,11 @@ You can also access support by joining our [Slack workspace](https://sirepo.slac
 
 * [elegant](https://github.com/radiasoft/sirepo/wiki/elegant) 
 * [JSPEC](https://github.com/radiasoft/sirepo/wiki/JSPEC)
-* [Radia](https://github.com/radiasoft/sirepo/wiki/Radia)
-* [SRW](https://github.com/radiasoft/sirepo/wiki/Synchrotron-Radiation-Workshop-%28SRW%29) 
 * Jupyter
 * MAD-X
 * OPAL
-* Radia
+* [Radia](https://github.com/radiasoft/sirepo/wiki/Radia)
+* [SRW](https://github.com/radiasoft/sirepo/wiki/Synchrotron-Radiation-Workshop-%28SRW%29) 
 * Shadow
 * SRW
 * [Synergia](https://github.com/radiasoft/sirepo/wiki/Synergia) 
