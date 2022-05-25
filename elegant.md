@@ -4,7 +4,7 @@ elegant is supported by Argonne National Laboratory, primarily by [Michael Borla
 
 
 
-Sirepo/elegant Examples
+Sirepo/elegant Examples (must be registered user to access examples)
 * [Backtracking](https://www.sirepo.com/elegant#/source/3dKQAzIc)
 * [bunchComp--fourDipoleCSR](https://www.sirepo.com/elegant#/source/3dKQAzIc)
 * [bunchCompLSC--lattice](https://www.sirepo.com/elegant#/source/KQoruhdw)
