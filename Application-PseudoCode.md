@@ -49,19 +49,17 @@ Pseudocode for parts of the SRW application.
             ]]
         ]
     },
+    ...
 }
+
 
 //---- file: srw.js
 import util
 from enum import Flux, SourceType
-// "model" are schema models which are being edited, may be canceled
-//  (appState.models in the current app)
-//  ex. model.simulation is appState.models.simulation
-from model import simulation
 // saved is the saved model state
 //  (appState.applicationState() in the current app)
 //  ex. saved.simulation is appState.applicationState().simulation
-import saved
+from saved import simulation
 
 
 // application specific business logic, similar to srwService
@@ -166,6 +164,9 @@ app.addTabContent(
 );
 
 //--- file srw/undulatorView.js
+// "model" are schema models which are being edited, may be canceled
+//  (appState.models in the current app)
+//  ex. model.simulation is appState.models.simulation
 from model import undulator
 import io
 import ui
