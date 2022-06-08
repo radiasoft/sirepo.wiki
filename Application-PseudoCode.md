@@ -72,7 +72,7 @@ srw = {
         // panel.title and other attrs come from view info in schema
         return self.titleWithPosition(
             panel,
-            panel.model.fluxTitle == Flux.PerUnitSurface
+            panel.model.fluxType == Flux.PerUnitSurface
                 ? panel.fluxPerUnitSurfaceTitle
                 : panel.title
         );
