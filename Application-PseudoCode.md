@@ -89,6 +89,7 @@ srw = {
 app.addTabContent(
     'source',
     Panels([
+        // If() is a class which conditional renders something, like ng-if in angular
         If(srw.isElectronBeam(),
            EditorPanel('electronBeam'),
         ),
