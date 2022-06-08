@@ -2,7 +2,7 @@ Pseudocode for parts of the SRW application.
 
 ```javascript
 
-//----
+//---- file: srw-view.json (or yml or ...)
 // view schema much as before, with additional static info (ex. plotType)
 //  or arbitrary constants, (ex. fluxPerUnitSurfaceTitle)
 // the view schema could be kept separately from the model info which isn't
@@ -51,7 +51,7 @@ Pseudocode for parts of the SRW application.
     },
 }
 
-//----
+//---- file: srw.js
 import util
 from enum import Flux, SourceType
 // "model" are schema models which are being edited, may be canceled
@@ -165,7 +165,7 @@ app.addTabContent(
     ]),
 );
 
-//---
+//--- file srw/undulatorView.js
 from model import undulator
 import io
 import ui
