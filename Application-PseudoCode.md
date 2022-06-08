@@ -152,7 +152,7 @@ app.addTabContent(
             rightButton: ModalEditorButton('propagationParameters'),
         }),
         Tabs([
-            Tab('single', BeamlineAnimation()),
+            Tab('single', BeamlineAnimationPanels()),
             Tab('multi', Panels(
                 ReportPanel('multiElectronAnimation'),
                 If(saved.multiElectronAnimation.calcCoherence, [
