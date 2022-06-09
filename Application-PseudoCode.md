@@ -54,13 +54,12 @@ Pseudocode for parts of the SRW application.
 
 
 //---- file: srw.js
-import util
 from enum import Flux, SourceType
 // saved is the saved model state
 //  (appState.applicationState() in the current app)
 //  ex. saved.simulation is appState.applicationState().simulation
-from saved import simulation
-
+import saved
+import util
 
 // application specific business logic, similar to srwService
 srw = {
@@ -75,71 +74,29 @@ srw = {
                 : panel.title
         );
     },
-    isArbitraryMagField: () => simulation.sourceType == SourceType.ArbitraryMagField;
-    isElectronBeam: () => self.isIdealizedUndulator() || self.isTabulatedUndulator()
-        || self.isMultipole() || self.isArbitraryMagField();
-    isIdealizedUndulator: () => simulation.sourceType == SourceType.IdealizedUndulator;
-    isMultipole: () => simulation.sourceType == SourceType.Multipole;
-    isTabulatedUndulator: () => simulation.sourceType == SourceType.TabulatedUndulator;
     titleWithPosition: (panel, title) =>
-        "(title || panel.title) "
+        "{title || panel.title} "
         + util.formatNumberWithUnits(panel.model, 'distanceFromSource');
 };
 
 app.addTabContent(
     'source',
-    Panels([
-        // If() is a class which conditional renders something, like ng-if in angular
-        If(srw.isElectronBeam,
-           EditorPanel('electronBeam'),
-        ),
-        If(srw.isArbitraryMagField,
-           EditorPanel('arbitraryMagField'),
-        ),
-        If(srw.isIdealizedUndulator,
-           EditorPanel('undulator'),
-        ),
-        If(srw.isTabulatedUndulator,
-           EditorPanel('tabulatedUndulator'),
-        ),
-        If(srw.isMultipole,
-           EditorPanel('multipole'),
-        ),
-        If(srw.isGaussianBeam,
-           EditorPanel('gaussianBeam'),
-        ),
-        If(srw.isElectronBeam,
-           ReportPanel('intensityReport', {
-               title: srw.titleWithPosition,
-           }),
-        ),
-        If(srw.isElectronBeam,
-           ReportPanel('trajectoryReport'),
-        ),
-        If(srw.isIdealizedUndulator,
-           ReportPanel('fluxReport', {
-               title: srw.fluxTitle,
-           }),
-        ),
-        If(srw.isTabulatedUndulator,
-           ReportPanel('fluxAnimation', {
-               title: srw.fluxTitle,
-           }),
-        ),
-        If(srw.isElectronBeam,
-           ReportPanel('powerDensityReport', {
-               title: srw.titleWithPosition,
-           }),
-        ),
-        If(Or(srw.isGaussianBeam, srw.isElectronBeam),
-           ReportPanel('sourceIntensityReport', {
-               title: srw.titleWithPosition,
-           }),
-        ),
-        If(srw.isIdealizedUndulator,
-           ReportPanel('brillianceReport'),
-        ),
-    ]),
+    // panel instances would be EditorPanel or ReportPanel based on the model type
+    panels: [
+       'electronBeam',
+       'arbitraryMagField',
+       'undulator',
+       'tabulatedUndulator',
+       'multipole',
+       'gaussianBeam',
+       'intensityReport',
+       'trajectoryReport',
+       'fluxReport',
+       'fluxAnimation',
+       'powerDensityReport',
+       'sourceIntensityReport',
+       'brillianceReport',
+    ],
 );
 
 app.addTabContent(
@@ -165,11 +122,12 @@ app.addTabContent(
 );
 
 //--- file srw/undulatorView.js
+import io
 // "model" are schema models which are being edited, may be canceled
 //  (appState.models in the current app)
 //  ex. model.simulation is appState.models.simulation
 from model import undulator
-import io
+import saved
 import ui
 import util
 
@@ -222,6 +180,12 @@ undulatorView = {
             _compute('K', 'vertical');
         }
     },
+
+    // could also have special methods for computed titles, ex. panelTitle()
+
+    showPanel: () => saved.simulation.sourceType.isIdealizedUndulator(),
+    // or the same thing:
+    showPanel: saved.simulation.sourceType.isIdealizedUndulator,
 
     whenShown: () => {
         ui.enableField('undulator.effectiveDeflectingParameter', false);
