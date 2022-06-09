@@ -130,9 +130,10 @@ from model import undulator
 import saved
 import ui
 import util
+import view
 
 // view business logic, implementation is tied to schema view name
-undulatorView = {
+view.addView('undulator', {
     // private methods with leading underscore
     _compute: (undulatorDef, direction) => {
         const d = "{direction}DeflectionParameter";
@@ -199,6 +200,6 @@ undulatorView = {
             'undulator.period',
         ), _updateUndulator),
     ],
-};
+});
 
 ```
