@@ -10,6 +10,7 @@
 ### Supported Codes
 
 * [[elegant]]
+* [[Genesis]]
 * [[JSPEC]]
 * [[JupyterHub]]
 * [[MAD-X]]
