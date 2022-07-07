@@ -8,3 +8,7 @@ Sirepo/Genesis 1.3 Examples (must be registered user to access examples)
 * [Tesla](https://www.sirepo.com/genesis#/source/D1W9Yfrr)
 * [TTF](https://www.sirepo.com/genesis#/source/eO5CC0Hd)
 * [VISA](https://www.sirepo.com/genesis#/source/FxEswz2Q)
+
+Further Resources
+[DESY Confluence](https://confluence.desy.de/display/MXW/genesis)
+[UCLA Infor Page](http://pbpl.physics.ucla.edu/Research/Simulations/_genesis/aboutgenesis.html)
