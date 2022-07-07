@@ -11,4 +11,4 @@ Sirepo/Genesis 1.3 Examples (must be registered user to access examples)
 
 Further Resources
 * [DESY Confluence](https://confluence.desy.de/display/MXW/genesis)
-* [UCLA Infor Page](http://pbpl.physics.ucla.edu/Research/Simulations/_genesis/aboutgenesis.html)
+* [UCLA Info Page](http://pbpl.physics.ucla.edu/Research/Simulations/_genesis/aboutgenesis.html)
