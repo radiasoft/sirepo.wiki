@@ -14,7 +14,7 @@ We have wrapped common VTK code in our own [classes](https://github.com/radiasof
 - [[ViewPortObject]]
 
 
-Also see [sirepo-geometry.js](https://github.com/radiasoft/sirepo/blob/master/sirepo/package_data/static/js/sirepo-geometry.js)sirepo-geometry.js
+Also see [sirepo-geometry.js](https://github.com/radiasoft/sirepo/blob/master/sirepo/package_data/static/js/sirepo-geometry.js)
 
 
 
