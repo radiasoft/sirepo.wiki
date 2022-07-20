@@ -68,6 +68,7 @@
 * [[Debugging the job system]]
 * [[VTK]]
     + [[VTKUtils]]
+    + [[VTKScene]]
 
 ### Project Management
 * [[Issues]]
