@@ -4,11 +4,15 @@ VTK is open-source 3D rendering code authored by [KitWare](https://www.kitware.c
 
 VTK is available in several languages.  Development is most active in [C++](https://gitlab.kitware.com/vtk/vtk); it can be useful as a guide to its capabilities. We use the [javascript](https://kitware.github.io/vtk-js/api/) version, which though it lags C++, is still under very active development, often releasing several updates in a day. We wait on major versions ("x" of "x.y.z") (or soon thereafter).
 
-We have wrapped common VTK code in our own classes for ease of reuse across apps; see the documentation below.
+We have wrapped common VTK code in our own [classes](https://github.com/radiasoft/sirepo/blob/master/sirepo/package_data/static/js/sirepo-plotting-vtk.js) for ease of reuse across apps; see the documentation below.
 
 ## API
+- VTKUtils
+- VTKScene
+- ActorBundle
+- CoordMapper
+- ViewPortObject
 
-sirepo-vtk-plotting.js
 
 ### VTKUtils
 Collection of static methods and fields related to vtk
