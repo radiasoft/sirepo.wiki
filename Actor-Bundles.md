@@ -47,11 +47,7 @@ Source:
 
 #### mapper :vtk.Rendering.Core.vtkMapper
 
-
-
 a mapper
-
-
 
 ##### Type:
 
@@ -198,4 +194,68 @@ to the source's output
 Source:  
 -   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
     406](sirepo-plotting-vtk.js.html#line406)
+
+
+
+## BoxBundle
+
+A bundle for a cube source
+
+
+## Constructor
+
+#### new BoxBundle(labSize, labCenter, transform, actorProperties)
+
+##### Parameters:
+
+| Name              | Type                                                      | Description                                                           |
+|-------------------|-----------------------------------------------------------|-----------------------------------------------------------------------|
+| `labSize`         | Array.\<number\>          | array of the x, y, z sides of the box in the lab                      |
+| `labCenter`       | Array.\<number\>          | array of the x, y, z coords of the box's center in the lab            |
+| `transform`       | SIREPO.GEOMETRY.Transform | a Transform to translate between "lab" and "local" coordinate systems |
+| `actorProperties` | Object                    | a map of actor properties (e.g. 'color') to values                    |
+
+Source:  
+-   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
+    417](sirepo-plotting-vtk.js.html#line417)
+
+
+
+### Methods
+
+#### setCenter(labCenter)
+
+
+
+Sets the center of the box
+
+
+
+##### Parameters:
+
+| Name        | Type                                             | Description                                                |
+|-------------|--------------------------------------------------|------------------------------------------------------------|
+| `labCenter` | Array.\<number\> | array of the x, y, z coords of the box's center in the lab |
+
+Source:  
+-   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
+    443](sirepo-plotting-vtk.js.html#line443)
+
+#### setSize(labSize)
+
+
+
+Sets the size of the box
+
+
+
+##### Parameters:
+
+| Name       | Type                                             | Description                             |
+|------------|--------------------------------------------------|-----------------------------------------|
+| `labSize` | Array.\<number\> | array of the x, y, z lengths of the box |
+
+Source:  
+-   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
+    451](sirepo-plotting-vtk.js.html#line451)
 
