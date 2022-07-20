@@ -14,9 +14,6 @@ We have wrapped common VTK code in our own [classes](https://github.com/radiasof
 - ViewPortObject
 
 
-### VTKScene
-(generated jsdoc)
-
 ## ActorBundle
 A convenient object bundling a source, actor, and mapper, which almost
 always appear together anyway
