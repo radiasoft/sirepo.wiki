@@ -120,11 +120,15 @@ Type
 string
 
 
-#### (static) userMatrix() → {Array.\<Array.\<number\>\>}
+#### (static) userMatrix(matrix) → {Array.\<Array.\<number\>\>}
 
-Creates a vtk user matrix from a SquareMatrix. \* @param {SquareMatrix}
-matrix - vtk actor
+Creates a vtk user matrix from a SquareMatrix.
 
+##### Parameters:
+
+| Name     | Type                                         | Description |
+|----------|----------------------------------------------|-------------|
+| `matrix` | SquareMatrix | vtk actor   |
 
 Source:  
 - [sirepo-plotting-vtk.js line 93](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L93)
@@ -133,4 +137,3 @@ Source:
 
 Type  
 Array.\<Array.\<number\>\>
-
