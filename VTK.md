@@ -1,6 +1,6 @@
 _in progress_
 
-VTK is open-source 3D rendering code authored by KitWare (link)
+VTK is open-source 3D rendering code authored by [KitWare](https://www.kitware.com/). We use it to visualize particle trajectories in [WarpVND](https://github.com/radiasoft/sirepo/wiki/Warp-VND), magnets in [Radia](https://github.com/radiasoft/sirepo/wiki/Radia), and beamlines in [SRW](https://github.com/radiasoft/sirepo/wiki/Synchrotron-Radiation-Workshop-%28SRW%29)
 
 dev most active on c++ (link) - can be useful to see what is available
 
