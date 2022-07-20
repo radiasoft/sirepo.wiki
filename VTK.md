@@ -1,12 +1,8 @@
 _in progress_
 
-VTK is open-source 3D rendering code authored by [KitWare](https://www.kitware.com/). We use it to visualize particle trajectories in [WarpVND](https://github.com/radiasoft/sirepo/wiki/Warp-VND), magnets in [Radia](https://github.com/radiasoft/sirepo/wiki/Radia), and beamlines in [SRW](https://github.com/radiasoft/sirepo/wiki/Synchrotron-Radiation-Workshop-%28SRW%29)
+VTK is open-source 3D rendering code authored by [KitWare](https://www.kitware.com/). We use it to visualize particle trajectories in [WarpVND](https://github.com/radiasoft/sirepo/wiki/Warp-VND), magnets in [Radia](https://github.com/radiasoft/sirepo/wiki/Radia), and beamlines in [SRW](https://github.com/radiasoft/sirepo/wiki/Synchrotron-Radiation-Workshop-%28SRW%29) and [OPAL](https://github.com/radiasoft/sirepo/wiki/OPAL).
 
-dev most active on c++ (link) - can be useful to see what is available
-
-we use javascript (link) which is typically behind the c++
-
-we update on major version releases (x of x.y.z) (or soon thereafter) because they release several per day
+VTK is available in several languages.  Development is most active in [C++](https://gitlab.kitware.com/vtk/vtk); it can be useful as a guide to its capabilities. We use the [javascript](https://kitware.github.io/vtk-js/api/) version, which though it lags C++, is still under very active development, often releasing several updates in a day. We wait on major versions ("x" of "x.y.z") (or soon thereafter).
 
 class wrappers for ease of use
 
