@@ -11,10 +11,10 @@ We have wrapped common VTK code in our own [classes](https://github.com/radiasof
 - [[VTKScene]]
 - [[Actor Bundles]]
 - [[CoordMapper]]
-- ViewPortObject
+- [[ViewPortObject]]
 
 
-Also see sirepo-geometry.js
+Also see [sirepo-geometry.js](https://github.com/radiasoft/sirepo/blob/master/sirepo/package_data/static/js/sirepo-geometry.js)sirepo-geometry.js
 
 
 
