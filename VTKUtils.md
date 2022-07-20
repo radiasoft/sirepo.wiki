@@ -1,9 +1,9 @@
-_subject to change - please see the latest code_
+_subject to change - please see the [latest code](https://github.com/radiasoft/sirepo/blob/master/sirepo/package_data/static/js/sirepo-plotting-vtk.js)_
 
-### VTKUtils
+## VTKUtils
 Collection of static methods
 
-## Constructor
+### Constructor
 
 #### new VTKUtils()
 
@@ -12,6 +12,22 @@ Source:
 
 
 ### Methods
+
+
+#### (static) interactionMode() → {Object}
+
+Modes when interacting with the vtk canvas
+
+Source:  
+- [sirepo-plotting-vtk.js line 18](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L18)
+
+##### Returns:
+
+\- interactionModes
+
+Type  
+Object
+
 
 #### (static) buildBoundingBox(bounds, padPct) → {[BoxBundle](BoxBundle.html)}
 Builds a wireframe box with the specified bounds and optional padding
@@ -24,15 +40,15 @@ Builds a wireframe box with the specified bounds and optional padding
 | `padPct` | number           | 0       | additional padding as a percentage of the size                  |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    31](sirepo-plotting-vtk.js.html#line31)
+- [sirepo-plotting-vtk.js line 31](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L31)
 
 ##### Returns:
 
 Type  
 [BoxBundle](BoxBundle.html)
 
-#### (static) buildOrientationMarke(actor, interactor, location) → {vtk.Interaction.Widgets.vtkOrientationMarkerWidget}
+
+#### (static) buildOrientationMarker(actor, interactor, location) → {vtk.Interaction.Widgets.vtkOrientationMarkerWidget}
 
 Makes an orientation widget out of the given vtk actor and interactor,
 placed in the given corner of the viewport
@@ -47,13 +63,13 @@ placed in the given corner of the viewport
 | `location`   | vtk.Interaction.Widgets.vtkOrientationMarkerWidget.Corners | which corner to place the widget |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    54](sirepo-plotting-vtk.js.html#line54)
+- [sirepo-plotting-vtk.js line 54](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L54)
 
 ##### Returns:
 
 Type  
 vtk.Interaction.Widgets.vtkOrientationMarkerWidget
+
 
 #### (static) colorToFloat(hexStringOrArray) → {Array.\<number\>}
 
@@ -68,8 +84,7 @@ vtk's conversion util, for use in colors
 | `hexStringOrArray` | string \| Array.\<number\> | a color string (#rrggbb) or array of floats |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    74](sirepo-plotting-vtk.js.html#line74)
+- [sirepo-plotting-vtk.js line 74](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L74)
 
 ##### Returns:
 
@@ -77,6 +92,7 @@ Source:
 
 Type  
 Array.\<number\>
+
 
 #### (static) colorToHex(hexStringOrArray) → {string}
 
@@ -92,8 +108,7 @@ conversion util, for use in colors
 | `hexStringOrArray` | string \| Array.\<number\> | a color string (#rrggbb) or array of floats |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    84](sirepo-plotting-vtk.js.html#line84)
+- [sirepo-plotting-vtk.js line 84](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L84)
 
 ##### Returns:
 
@@ -104,20 +119,6 @@ Source:
 Type  
 string
 
-#### (static) interactionMode() → {Object}
-
-Modes when interacting with the vtk canvas
-
-Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    18](sirepo-plotting-vtk.js.html#line18)
-
-##### Returns:
-
-\- interactionModes
-
-Type  
-Object
 
 #### (static) userMatrix() → {Array.\<Array.\<number\>\>}
 
@@ -126,8 +127,7 @@ matrix - vtk actor
 
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    93](sirepo-plotting-vtk.js.html#line93)
+- [sirepo-plotting-vtk.js line 93](https://github.com/radiasoft/sirepo/blob/1295c8dfbb758e5a4b41a05f21582c12aebe0085/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L93)
 
 ##### Returns:
 
