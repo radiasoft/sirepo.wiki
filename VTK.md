@@ -7,8 +7,8 @@ VTK is available in several languages.  Development is most active in [C++](http
 We have wrapped common VTK code in our own [classes](https://github.com/radiasoft/sirepo/blob/master/sirepo/package_data/static/js/sirepo-plotting-vtk.js) for ease of reuse across apps; see the documentation below.
 
 ## API
-- [VTKUtils](VTKUtils)
-- VTKScene
+- [[VTKUtils]]
+- [[VTKScene]]
 - ActorBundle
 - CoordMapper
 - ViewPortObject
