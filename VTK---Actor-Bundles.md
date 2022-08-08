@@ -15,23 +15,21 @@ always appear together anyway
 | `actorProperties` | Object                  | a map of actor properties (e.g. 'color') to values                    |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    322](sirepo-plotting-vtk.js.html#line322)
+-   [sirepo-plotting-vtk.js line 428](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L428)
 
 
 ### Members
 
 #### actor :vtk.Rendering.Core.vtkActor
 
-the transform
+the actor
 
 ##### Type:
 
 -   vtk.Rendering.Core.vtkActor
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    339](sirepo-plotting-vtk.js.html#line339)
+-   [sirepo-plotting-vtk.js line 439](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L439)
 
 #### actorProperties :vtk.Rendering.Core.Property
 
@@ -42,8 +40,7 @@ properties of the actor
 -   vtk.Rendering.Core.Property
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    344](sirepo-plotting-vtk.js.html#line344)
+-   [sirepo-plotting-vtk.js line 444](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L444)
 
 #### mapper :vtk.Rendering.Core.vtkMapper
 
@@ -54,33 +51,25 @@ a mapper
 -   vtk.Rendering.Core.vtkMapper
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    333](sirepo-plotting-vtk.js.html#line333)
+-   [sirepo-plotting-vtk.js line 433](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L433)
 
 #### transform :SIREPO.GEOMETRY.Transform
 
-
-
 the transform
-
-
 
 ##### Type:
 
 -   SIREPO.GEOMETRY.Transform
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    330](sirepo-plotting-vtk.js.html#line330)
+-   [sirepo-plotting-vtk.js line 430](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L430)
 
 ### Methods
 
 #### actorBoundingBox(padPct) → {[BoxBundle](BoxBundle.html)}
 
 
-
 Builds a wireframe box around this actor, with optional padding
-
 
 
 ##### Parameters:
@@ -90,8 +79,7 @@ Builds a wireframe box around this actor, with optional padding
 | `padPct` | number | 0       | additional padding as a percentage of the size |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    358](sirepo-plotting-vtk.js.html#line358)
+-   [sirepo-plotting-vtk.js line 458](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L458)
 
 ##### Returns:
 
@@ -100,11 +88,7 @@ Type
 
 #### getActorProperty(name) → {\*}
 
-
-
 Gets the value of the actor property with the given name
-
-
 
 ##### Parameters:
 
@@ -113,8 +97,7 @@ Gets the value of the actor property with the given name
 | `name` | string | the name of the property |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    367](sirepo-plotting-vtk.js.html#line367)
+-   [sirepo-plotting-vtk.js line 467](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L467)
 
 ##### Returns:
 
@@ -123,11 +106,7 @@ Type
 
 #### setActorProperty(name, value)
 
-
-
 Sets the actor property with the given name to the given value
-
-
 
 ##### Parameters:
 
@@ -137,16 +116,11 @@ Sets the actor property with the given name to the given value
 | `value` | \*     | the value to set         |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    376](sirepo-plotting-vtk.js.html#line376)
+-   [sirepo-plotting-vtk.js line 476](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L476)
 
 #### setColor(color)
 
-
-
 Convenience method for setting the color. Uses colorToFloat to convert
-
-
 
 ##### Parameters:
 
@@ -155,16 +129,11 @@ Convenience method for setting the color. Uses colorToFloat to convert
 | `color` | string \| Array.\<number\> |             |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    389](sirepo-plotting-vtk.js.html#line389)
+-   [sirepo-plotting-vtk.js line 489](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L489)
 
 #### setMapper(mapper)
 
-
-
 Sets the mapper for this bundle as well as the actor
-
-
 
 ##### Parameters:
 
@@ -173,17 +142,12 @@ Sets the mapper for this bundle as well as the actor
 | `mapper` | vtk.Rendering.Core.vtkMapper |             |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    397](sirepo-plotting-vtk.js.html#line397)
+-   [sirepo-plotting-vtk.js line 497](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L497)
 
 #### setSource(source)
 
-
-
 Sets the source for this bundle. Also sets the mapper's input connection
 to the source's output
-
-
 
 ##### Parameters:
 
@@ -192,9 +156,7 @@ to the source's output
 | `source` | \* | vtk source  |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    406](sirepo-plotting-vtk.js.html#line406)
-
+-   [sirepo-plotting-vtk.js line 506](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L506)
 
 
 ## BoxBundle
