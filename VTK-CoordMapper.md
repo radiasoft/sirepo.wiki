@@ -100,7 +100,7 @@ Type
 [LineBundle](VTK-Actor-Bundles#planebundle)
 
 
-#### buildSphere(labCenter, radius, actorProperties) → {[SphereBundle](VTK-Actor-Bundles#SphereBundle)}
+#### buildSphere(labCenter, radius, actorProperties) → {[SphereBundle](VTK-Actor-Bundles#spherebundle)}
 
 Builds a sphere
 
@@ -118,4 +118,4 @@ Source:
 ##### Returns:
 
 Type  
-[SphereBundle](VTK-Actor-Bundles#SphereBundle)
+[SphereBundle](VTK-Actor-Bundles#spherebundle)
