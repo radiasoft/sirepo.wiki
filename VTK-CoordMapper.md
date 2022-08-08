@@ -35,7 +35,7 @@ Source:
 -   [sirepo-plotting-vtk.js line 704](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L704)
 
 
-#### buildBox(labSize, labCenter, actorProperties) → {[BoxBundle](VTK---Actor-Bundles#boxbundle)}
+#### buildBox(labSize, labCenter, actorProperties) → {[BoxBundle](VTK-Actor-Bundles#boxbundle)}
 
 Builds a box
 
@@ -48,20 +48,17 @@ Builds a box
 | `actorProperties` | Object           | a map of actor properties (e.g. 'color') to values         |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    615](sirepo-plotting-vtk.js.html#line615)
+-   [sirepo-plotting-vtk.js line 715](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L715)
 
 ##### Returns:
 
 Type  
-[BoxBundle](BoxBundle.html)
+[BoxBundle](VTK-Actor-Bundles#boxbundle)
 
-#### buildLine(labP1, labP2, actorProperties) → {[LineBundle](LineBundle.html)}
-
+#### buildLine(labP1, labP2, actorProperties) → {[LineBundle](VTK-Actor-Bundles#linebundle)}
 
 
 Builds a line
-
 
 
 ##### Parameters:
@@ -73,21 +70,17 @@ Builds a line
 | `actorProperties` | Object           | a map of actor properties (e.g. 'color') to values |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    626](sirepo-plotting-vtk.js.html#line626)
+-   [sirepo-plotting-vtk.js line 726](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L726)
 
 ##### Returns:
 
 Type  
-[LineBundle](LineBundle.html)
-
-#### buildPlane(labOrigin, labP1, labP2, actorProperties) → {[LineBundle](LineBundle.html)}
+[LineBundle](VTK-Actor-Bundles#linebundle)
 
 
+#### buildPlane(labOrigin, labP1, labP2, actorProperties) → {[PlaneBundle](VTK-Actor-Bundles#planebundle)}
 
 Builds a plane
-
-
 
 ##### Parameters:
 
@@ -99,21 +92,17 @@ Builds a plane
 | `actorProperties` | Object           | a map of actor properties (e.g. 'color') to values |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    638](sirepo-plotting-vtk.js.html#line638)
+-   [sirepo-plotting-vtk.js line 738](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L738)
 
 ##### Returns:
 
 Type  
-[LineBundle](LineBundle.html)
-
-#### buildSphere(labCenter, radius, actorProperties) → {[SphereBundle](SphereBundle.html)}
+[LineBundle](VTK-Actor-Bundles#planebundle)
 
 
+#### buildSphere(labCenter, radius, actorProperties) → {[SphereBundle](VTK-Actor-Bundles#SphereBundle)}
 
 Builds a sphere
-
-
 
 ##### Parameters:
 
@@ -124,10 +113,9 @@ Builds a sphere
 | `actorProperties` | Object           | a map of actor properties (e.g. 'color') to values |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    649](sirepo-plotting-vtk.js.html#line649)
+-   [sirepo-plotting-vtk.js line 749](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L749)
 
 ##### Returns:
 
 Type  
-[SphereBundle](SphereBundle.html)
+[SphereBundle](VTK-Actor-Bundles#SphereBundle)
