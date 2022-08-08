@@ -35,7 +35,7 @@ Source:
 -   [sirepo-plotting-vtk.js line 704](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L704)
 
 
-#### buildBox(labSize, labCenter, actorProperties) → {[BoxBundle](BoxBundle.html)}
+#### buildBox(labSize, labCenter, actorProperties) → {[BoxBundle](VTK---Actor-Bundles#boxbundle)}
 
 Builds a box
 
