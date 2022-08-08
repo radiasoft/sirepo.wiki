@@ -211,3 +211,81 @@ Sets the size of the box
 Source:  
 -   [sirepo-plotting-vtk.js line 551](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L551)
 
+
+
+
+## LineBundle
+
+A bundle for a line source defined by two points
+
+## Constructor
+
+#### new LineBundle(labP1, labP2, transform, actorProperties)
+
+##### Parameters:
+
+| Name              | Type                                                      | Description                                                           |
+|-------------------|-----------------------------------------------------------|-----------------------------------------------------------------------|
+| `labP1`           | Array.\<number\>          | 1st point                                                             |
+| `labP2`           | Array.\<number\>          | 2nd point                                                             |
+| `transform`       | SIREPO.GEOMETRY.Transform | a Transform to translate between "lab" and "local" coordinate systems |
+| `actorProperties` | Object                    | a map of actor properties (e.g. 'color') to values                    |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 569](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L569)
+
+
+## PlaneBundle
+
+
+A bundle for a plane source defined by three points
+
+
+## Constructor
+
+#### new PlaneBundle(labOrigin, labP1, labP2, transform, actorProperties)
+
+##### Parameters:
+
+| Name              | Type                                                      | Description                                                           |
+|-------------------|-----------------------------------------------------------|-----------------------------------------------------------------------|
+| `labOrigin`       | Array.\<number\>          | origin                                                                |
+| `labP1`           | Array.\<number\>          | 1st point                                                             |
+| `labP2`           | Array.\<number\>          | 2nd point                                                             |
+| `transform`       | SIREPO.GEOMETRY.Transform | a Transform to translate between "lab" and "local" coordinate systems |
+| `actorProperties` | Object                    | a map of actor properties (e.g. 'color') to values                    |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 598](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L598)
+
+### Methods
+
+#### setPoints(labOrigin, labP1, labP2)
+
+Set the defining points of the plane
+
+##### Parameters:
+
+| Name        | Type                                             | Description |
+|-------------|--------------------------------------------------|-------------|
+| `labOrigin` | Array.\<number\> | origin      |
+| `labP1`     | Array.\<number\> | 1st point   |
+| `labP2`     | Array.\<number\> | 2nd point   |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 616](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L616)
+
+#### setResolution(xRes, yRes)
+
+Set the resolution in each direction
+
+##### Parameters:
+
+| Name   | Type                                   | Default | Description                                                           |
+|--------|----------------------------------------|---------|-----------------------------------------------------------------------|
+| `xRes` | number | 1       | resolution (number of divisions) in the direction of the origin to p1 |
+| `yRes` | number | 1       | resolution (number of divisions) in the direction of the origin to p2 |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 627](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L627)
+
