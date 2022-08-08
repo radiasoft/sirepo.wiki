@@ -84,7 +84,7 @@ Source:
 ##### Returns:
 
 Type  
-[BoxBundle](BoxBundle.html)
+[BoxBundle](#boxbundle)
 
 #### getActorProperty(name) → {\*}
 
