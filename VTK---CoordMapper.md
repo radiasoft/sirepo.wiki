@@ -1,4 +1,4 @@
-_in progress_
+## CoordMapper
 
 Provides a mapping from "lab" coordinates to vtk's coordinates via a
 SIREPO.GEOMETRY.Transform. Also wraps the creation of various Bundles so
@@ -15,20 +15,13 @@ the transform gets applied automatically
 | `transform` | SIREPO.GEOMETRY.Transform | a Transform to translate between "lab" and "local" coordinate systems |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    590](sirepo-plotting-vtk.js.html#line590)
-
-
+-   [sirepo-plotting-vtk.js line 694](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L694)
 
 ### Methods
 
 #### buildActorBundle(source, transform, actorProperties)
 
-
-
 Creates a Bundle from an arbitrary source
-
-
 
 ##### Parameters:
 
@@ -39,16 +32,12 @@ Creates a Bundle from an arbitrary source
 | `actorProperties` | Object                    | a map of actor properties (e.g. 'color') to values                    |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    604](sirepo-plotting-vtk.js.html#line604)
+-   [sirepo-plotting-vtk.js line 704](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L704)
+
 
 #### buildBox(labSize, labCenter, actorProperties) → {[BoxBundle](BoxBundle.html)}
 
-
-
 Builds a box
-
-
 
 ##### Parameters:
 
