@@ -66,7 +66,7 @@ Source:
 
 ### Methods
 
-#### actorBoundingBox(padPct) → {[BoxBundle](BoxBundle.html)}
+#### actorBoundingBox(padPct) → {[BoxBundle](#boxbundle)}
 
 
 Builds a wireframe box around this actor, with optional padding
