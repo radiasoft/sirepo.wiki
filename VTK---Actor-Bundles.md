@@ -289,3 +289,68 @@ Set the resolution in each direction
 Source:  
 -   [sirepo-plotting-vtk.js line 627](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L627)
 
+
+## SphereBundle
+
+A bundle for a sphere source
+
+## Constructor
+
+#### new SphereBundle(labCenter, radius, transform, actorProperties)
+
+##### Parameters:
+
+| Name              | Type                                                      | Default | Description                                                           |
+|-------------------|-----------------------------------------------------------|---------|-----------------------------------------------------------------------|
+| `labCenter`       | Array.\<number\>          |         | center in the lab                                                     |
+| `radius`          | number                    | 1       |                                                                       |
+| `transform`       | SIREPO.GEOMETRY.Transform |         | a Transform to translate between "lab" and "local" coordinate systems |
+| `actorProperties` | Object                    |         | a map of actor properties (e.g. 'color') to values                    |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 643](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L643)
+
+
+### Methods
+
+#### setCenter(labCenter)
+
+Sets the center of the sphere
+
+##### Parameters:
+
+| Name        | Type                                             | Description       |
+|-------------|--------------------------------------------------|-------------------|
+| `labCenter` | Array.\<number\> | center in the lab |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 663](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L663)
+
+#### setRadius(radius)
+
+Sets the radius of the sphere
+
+##### Parameters:
+
+| Name     | Type                                   | Description |
+|----------|----------------------------------------|-------------|
+| `radius` | number |             |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 671](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L671)
+
+
+#### setRes(thetaRes, phiRes)
+
+Sets the resolution in each angular direction
+
+##### Parameters:
+
+| Name       | Type                                   | Default | Description                   |
+|------------|----------------------------------------|---------|-------------------------------|
+| `thetaRes` | number | 16      | number of latitude divisions  |
+| `phiRes`   | number | 16      | number of longitude divisions |
+
+Source:  
+-   [sirepo-plotting-vtk.js line 680](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L680)
+
