@@ -178,20 +178,14 @@ A bundle for a cube source
 | `actorProperties` | Object                    | a map of actor properties (e.g. 'color') to values                    |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    417](sirepo-plotting-vtk.js.html#line417)
-
+-   [sirepo-plotting-vtk.js line 524](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L524)
 
 
 ### Methods
 
 #### setCenter(labCenter)
 
-
-
 Sets the center of the box
-
-
 
 ##### Parameters:
 
@@ -200,15 +194,12 @@ Sets the center of the box
 | `labCenter` | Array.\<number\> | array of the x, y, z coords of the box's center in the lab |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    443](sirepo-plotting-vtk.js.html#line443)
+-   [sirepo-plotting-vtk.js line 543](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L543)
 
 #### setSize(labSize)
 
 
-
 Sets the size of the box
-
 
 
 ##### Parameters:
@@ -218,6 +209,5 @@ Sets the size of the box
 | `labSize` | Array.\<number\> | array of the x, y, z lengths of the box |
 
 Source:  
--   [sirepo-plotting-vtk.js](sirepo-plotting-vtk.js.html), [line
-    451](sirepo-plotting-vtk.js.html#line451)
+-   [sirepo-plotting-vtk.js line 551](https://github.com/radiasoft/sirepo/blob/6832f058e17bbce2f070e45eddc2e5e896b3310f/sirepo/package_data/static/js/sirepo-plotting-vtk.js#L551)
 
