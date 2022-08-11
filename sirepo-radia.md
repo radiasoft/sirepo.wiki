@@ -13,6 +13,8 @@ Simulation types
 
 ## Freehand
 
+see [Radia](Radia)
+
 ## Dipole
 
 ## Undulator
