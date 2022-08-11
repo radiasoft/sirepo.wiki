@@ -13,9 +13,12 @@ Simulation types
 
 ## Freehand
 
-see [Radia](Radia)
+see also [Radia](Radia)
 
 ## Dipole
 
 ## Undulator
 
+## Designer view
+
+## 
