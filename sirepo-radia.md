@@ -40,6 +40,6 @@ Radia subdivides objects and calculates fields in parallel but does not solve re
 
 solver code in `geometryReport.py.jinja`
 
-Many object types - use dispatch methods to build or update them
+Many object types - uses dispatch methods to build or update them
 
 freehand objects are built on the client. parameterized magnets get assembled on the server, based on the parameters
