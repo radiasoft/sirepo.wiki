@@ -42,4 +42,4 @@ solver code in `geometryReport.py.jinja`
 
 Many object types - uses dispatch methods to build or update them
 
-freehand objects are built on the client. parameterized magnets get assembled on the server, based on the parameters
+freehand objects are built on the client. parameterized magnets get assembled on the server, based on the parameters.
