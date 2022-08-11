@@ -1,6 +1,8 @@
 
-Radia C++ code is [here](https://github.com/ochubar/Radia)
 
+Radia C++ code is [here](https://github.com/ochubar/Radia) - we are concerned with the python implementation 
+
+*move high-level descriptions to Radia page when complete*
 Simulation types
 * freehand
 * Dipole
@@ -13,12 +15,28 @@ Simulation types
 
 ## Freehand
 
-see also [Radia](Radia)
-
 ## Dipole
 
 ## Undulator
 
-## Designer view
 
-## 
+
+## GUI
+
+Freehand vs. parameterized
+
+vtk.js does not implement axes - we use d3
+
+## Back end
+
+wraps Radia
+
+all Radia calls in `radia_util.py`, e.g. `radia.Solve()`
+
+Radia subdivides objects and calculates fields in parallel but does not solve relaxation in parallel. Uses MPI
+
+solver code in `geometryReport.py.jinja`
+
+Many object types - use dispatch methods to build or update them
+
+freehand objects are built on the client
