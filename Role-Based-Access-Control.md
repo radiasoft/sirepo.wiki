@@ -118,7 +118,7 @@ export 'SIREPO_AUTH_ROLE_MODERATION_MODERATOR_EMAIL=admin@example.com
 When an unauthorized user visits a moderated simulation type, they
 will be asked to explain why they want access to the code:
 
-[[i/rbac-moderation-request|alt=moderation request]]
+[[i/rbac-moderation-request.jpg|alt=moderation request]]
 
 Once they click submitted, they will get a message `Response submitted`.
 
@@ -144,6 +144,6 @@ To accept or deny:
 
 When the admin clicks on `<link>`, they will be presented with a view something like this:
 
-[[i/rbac-moderation-list|alt=moderation list]]
+[[i/rbac-moderation-list.jpg|alt=moderation list]]
 
 There may be multiple users awaiting moderation, but in this case, there's only one.
