@@ -324,24 +324,25 @@ The supervisor is started with:
 bash etc/run-supervisor.sh nersc 1.2.3.4 <nersc_user>
 ```
 
+To be able to reach Sirepo running on the remote server from the browser on your computer you'll want to setup
+ssh local forwarding. In your `~/.ssh/config` add
+```
+Host foo
+    HostName 1.2.3.4
+    LocalForward 8000 v.radia.run:8000
+```
+
+Then go to 127.0.0.1:8000 in your browser and traffic will be forwarded.
+
 The `<nersc_user>` must be a user that has a sirepo
 development environment setup on cori.nersc.gov.
 
 To setup the development environment on NERSC you'll need to do a few things.
 
 SSH into nersc `ssh <username>@cori.nersc.gov`
-Install [pyenv](https://github.com/pyenv/pyenv#basic-github-checkout)
-Setup pyenv for your shell by adding this to your ~/.bashrc.ext:
-```sh
-if ! [[ $PATH =~ pyenv/bin ]]; then
-    export PATH="$HOME/.pyenv/bin:$PATH"
-    eval "$(pyenv init -)"
-    eval "$(pyenv virtualenv-init -)"
-fi
-```
-Install [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv#installing-as-a-pyenv-plugin)
-Install a python3 environment `pyenv virtualenv 3.7.3 py3`
-Set that environment to be used `pyenv global py3`
+
+Install a python environment `curl radia.run | bash -s nersc-pyenv`
+
 Install sirepo and pykern:
 ```sh
 $ mkdir -p ~/src/radiasoft/
@@ -518,7 +519,61 @@ jupyter lab build
 
 and the build should complete successfully.
 
+## Developing Jupyterlab
+* We have a dedicated repo for developing jupyterlab extensions
+* See [rsjupyterlab repo](https://github.com/radiasoft/rsjupyterlab) for more
 
+## Developing Jupyterhub
+
+### Running jupyterhub development server
+* You can do so with the bash script in sirepo/etc
+```
+bash etc/run-jupyterhub.sh
+```
+and navigate to ``` v.radia.run:8080/jupyter```
+* You may be prompted for an email address. Use ```vagrant@x.x``` and then check your terminal for something along these lines ```http://v.radia.run:8000/auth-email-authorize/asdf932rijagoijw3```
+* Paste that URL into your browser it should take you to jupyterhub
+
+### Updating Jupyterhub UI
+
+* Jupyterhub has templates that define the jupyterhub UI which live in
+  `$(pyenv prefix)/share/jupyterhub/templates`.
+* To modify the UI in a clean way, you can create child templates that
+  inherit from the ones in
+ `$(pyenv prefix)/share/jupyterhub/templates`.
+  For example,
+
+```html
+{% extends "templates/page.html" %}
+{% block nav_bar_right_items %}
+<li>
+    item
+</li>
+{{ super() }}
+{% endblock %}
+```
+
+The above example inherits from the jupyterhub source code templates
+and adds a list item to the nav_bar_right_items block. The call to
+super() ensures that all the stuff in the parent template
+nav_bar_right_items populates the block in that part of the template
+
+* Your child templates should live in `sirepo/package_data/jupyterhub_templates/`
+* jupyterhub_conf.py.jinja points jupyterhub to your child templates
+with this line:
+`c.JupyterHub.template_paths = [sirepo.jupyterhub.template_dirs()]`
+
+### Troubleshooting
+
+* If the jupyterhub dev server crashes due to some error, then the other server processes might not properly exit. This can result in issues when you try to restart jupyterhub dev server
+* To fix this, you may need to kill these processes manually
+eg.
+```
+pkill -f uwsgi
+pkill -f nginx
+pkill -f sirepo
+```
+* other process might be left running in which case use ```ps x``` to inspect. You can do ```lsof -i :<port no.>``` see what is running on port <port no.> then ```pkill -f <that process name>``` as well.
 
 ## Developing FLASH
 The [FLASH code](http://flash.uchicago.edu/site/flashcode/) is a

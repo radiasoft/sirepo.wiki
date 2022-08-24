@@ -2,13 +2,22 @@
 * [[Code of Conduct]]
 * [Production Releases](https://github.com/radiasoft/sirepo/issues?q=is%3Aissue+%22prod+release%22+in%3Atitle+is%3Aclosed)
 * [[Sirepo Support]]
+* [[FAQ]]
+* [[Resources by Code]]
+
 
 
 ### Supported Codes
-* [[Synchrotron Radiation Workshop (SRW)]]
+
 * [[elegant]]
+* [[Genesis]]
 * [[JSPEC]]
+* [[JupyterHub]]
+* [[MAD-X]]
+* [[OPAL]]
 * [[Radia]]
+* [[Shadow]]
+* [[Synchrotron Radiation Workshop (SRW)]]
 * [[Synergia]]
 * [[Warp PBA]]
 * [[Warp VND]]
@@ -57,6 +66,9 @@
 * [[Job system architecture overview]]
 * [[JobManagement]]
 * [[Debugging the job system]]
+* [[VTK]]
+    + [[VTKUtils]]
+    + [[VTKScene]]
 
 ### Project Management
 * [[Issues]]
