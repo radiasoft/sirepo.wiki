@@ -4,7 +4,7 @@ Sirepo supports proprietary simulation types with three types of role-based auth
 
 - Command line authorization
 - Email-triggered moderation
-- OAuth authentication
+- OAuth authorization
 
 ### Command line authorization
 
@@ -16,7 +16,7 @@ on the command line. There are two steps to enable this:
 
 #### Configure Sirepo proprietary simulation types
 
-To set up this mode of authentication, you pass
+To set up this mode of authorization, you pass
 the environment variable
 `$SIREPO_FEATURE_CONFIG_PROPRIETARY_SIM_TYPES` to the sirepo server.
 
@@ -83,11 +83,11 @@ Moderation works as follows:
   via Sirepo
 - In all three cases, the user gets an email with their status.
 
-Moderation requires email authentication to be setup. It also needs
-some configuration. The rest is handled in real-time as requests come
-in.
+Moderation requires email authentication to be setup in Sirepo. It
+also needs some configuration. The rest is handled in real-time as
+requests come in.
 
-### Configure email-triggered moderation
+#### Configure email-triggered moderation
 
 Sirepo must already be set up for email authentication, which includes
 SMTP configuration so that the server can send emails.
@@ -122,7 +122,7 @@ will be asked to explain why they want access to the code:
 
 Once they click submitted, they will get a message `Response submitted`.
 
-### Moderation actions
+#### Moderation actions
 
 When the user submits an access request, an email is sent to the
 configured administrator, e.g. admin@example.com. The email looks something like:
@@ -146,4 +146,60 @@ When the admin clicks on `<link>`, they will be presented with a view something 
 
 [[i/rbac-moderation-list.jpg|alt=moderation list]]
 
-There may be multiple users awaiting moderation, but in this case, there's only one.
+There may be multiple users awaiting moderation, but in this case, there's only one. The three buttons are:
+
+- Deny: No access is allowed
+- Clarify: An email asking for more information is sent
+- Approve: Access is granted
+
+In all three cases, an email is sent to the user explaining their
+status. Only in the Clarify case does the moderation request stay in
+the moderation list. Once denied, a user is not presented with the
+choice to get access.
+
+Note that email-triggered moderation simply automates the process of
+[Command line authorization](#command-line-authorization), that is,
+you can see the roles for a user who has been granted access via
+email-triggered moderation by going to the command line and listing
+the roles for that user.
+
+### OAuth authorization
+
+OAuth authorization is a real-time validation of a user's
+authorization using the
+[OAuth protocol](https://www.rfc-editor.org/rfc/rfc6749).  The purpose
+of this protocol is to support third parties control over access to
+their codes running within Sirepo. For example,
+[The Flash Center for Computational Science](https://flash.rochester.edu)
+controls access to the FLASH code. Sirepo controls access to FLASH via
+Oauth authorization.
+
+### OAuth configuration
+
+Currently, OAuth authorization is hard-coded to only support Sirepo
+FLASH. There is some configuration that is required, however.
+
+Again, if your server was configured with RSConf, you can simply edit the
+file `/srv/sirepo/env` and add the following variables:
+
+```sh
+export 'SIREPO_FEATURE_CONFIG_PROPRIETARY_OAUTH_SIM_TYPES=flash'
+export 'SIREPO_SIM_OAUTH_FLASH_INFO_VALID_USER=some-validation-value'
+export 'SIREPO_SIM_OAUTH_FLASH_KEY=oauth-key-value'
+export 'SIREPO_SIM_OAUTH_FLASH_KEY=oauth-secret-value'
+```
+
+The last three values are obtained with coordination with The Flash Center.
+
+### Oauth actions
+
+All actions are performed by the user. When they visit
+[Sirepo FLASH](https://www.sirepo.com/flash), a user will be presented
+with the following page:
+
+[[i/rbac-oauth-request.jpg|alt=oauth request]]
+
+The user enters their credential, and click Login. At which point,
+they will be redirected to the Sirepo FLASH page and can begin work.
+
+No admin intervention is required.
