@@ -3,7 +3,7 @@
 Sirepo supports proprietary simulation types with three types of role-based authorization modes:
 
 - Command line authorization
-- Email-triggered moderation
+- GUI authorization with email-triggered notification
 - OAuth authorization
 
 ### Command line authorization
@@ -22,7 +22,7 @@ the environment variable
 
 If your server was configured with RSConf, you can simply edit the
 file `/srv/sirepo/env` and change the
-SIREPO_FEATURE_CONFIG_PROPRIETARY_SIM_TYPES to include the simulation
+`SIREPO_FEATURE_CONFIG_PROPRIETARY_SIM_TYPES` to include the simulation
 types that need to be controlled.
 
 For example, to restrict access to `jspec` and `srw`, the line would
@@ -72,22 +72,22 @@ You can see what roles a user has with:
 /srv/sirepo/start bash sirepo roles list user@example.com
 ```
 
-### Email-triggered moderation
+### GUI based authorization
 
 Moderation works as follows:
 
-- A user tries to access moderated code
-- The user gets a forbidden message.
+- A user visits Sirepo and tries to access a moderated code
+- The user is prompted to provide a reason for needing access to the code
 - An admin gets an email asking them to moderate the user
-- The admin clicks on a link, and selects approve, deny, or clarify
-  via Sirepo
-- In all three cases, the user gets an email with their status.
+- On Sirepo the admin can view a list of users awaiting moderation. There they
+can approve, deny, or clarify each user's authorization status.
+- In all three cases, the user gets an email with their status after moderation.
 
 Moderation requires email authentication to be setup in Sirepo. It
 also needs some configuration. The rest is handled in real-time as
 requests come in.
 
-#### Configure email-triggered moderation
+#### Configure GUI based authorization
 
 Sirepo must already be set up for email authentication, which includes
 SMTP configuration so that the server can send emails.
@@ -120,7 +120,7 @@ will be asked to explain why they want access to the code:
 
 [[i/rbac-moderation-request.jpg|alt=moderation request]]
 
-Once they click submitted, they will get a message `Response submitted`.
+Once they click submit, they will get a message `Response submitted`.
 
 #### Moderation actions
 
