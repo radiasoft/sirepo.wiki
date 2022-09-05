@@ -10,8 +10,7 @@ Sirepo/MAD-X Examples (must be registered user to access examples)
 
 MAD-X Further References
 
-*  RadiaSoft Webinar [Explore Particle Accelerator Design with MAD-X in Sirepo](https://www.youtube.com/watch?v=zrKDdDwlg6w&list=PLfR_ODfGSzhQ8UY2xY1DJ1ZXfJ68c0xTD&index=1)
-* RadiaSoft Webinar [Browser-based Lattice Design with MAD-X](https://www.youtube.com/watch?v=K-SppBXed_s&list=PLfR_ODfGSzhQ8UY2xY1DJ1ZXfJ68c0xTD&index=2)
+* [RadiaSoft Webinar Series](https://www.youtube.com/playlist?list=PLfR_ODfGSzhQ8UY2xY1DJ1ZXfJ68c0xTD)
 * [Accelerators for pedestrians](https://cdsweb.cern.ch/record/1017689), S. Baird, 2007.
 
 ##### U.S. Department of Energy Support
