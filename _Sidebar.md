@@ -10,6 +10,7 @@
 ### Supported Codes
 
 * [[elegant]]
+* [[FLASH]]
 * [[Genesis]]
 * [[JSPEC]]
 * [[JupyterHub]]
