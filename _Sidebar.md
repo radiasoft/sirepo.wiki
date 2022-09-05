@@ -56,6 +56,7 @@
 * [[SRW Spherical Mirror]]
 * [[SRW Toroid Mirror]]
 * [[SRW Watchpoint]]
+* [[SRW Additional Documentation]]
 
 ### Development
 * [[Development]]
