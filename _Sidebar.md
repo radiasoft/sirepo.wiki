@@ -8,7 +8,8 @@
 
 
 ### Supported Codes
-
+* [[Activait]]
+* [[Controls]]
 * [[elegant]]
 * [[FLASH]]
 * [[Genesis]]
