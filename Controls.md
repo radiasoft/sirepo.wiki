@@ -1,4 +1,4 @@
-"Controls" is Sirepo's control-room simulation application. Users can customize their simulations based on the MAD-X code and create control-room models. Customizable parameters include kickers, quadrupole currents, and monitors. 
+"Controls" is Sirepo's control-room simulation application. Users can customize their simulations based on the MAD-X code and create control-room models. Customizable simulation elements include kickers, quadrupole currents, and monitors. 
 
 
 
