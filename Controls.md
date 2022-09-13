@@ -1,5 +1,4 @@
-"Controls" is Sirepo's control-room simulation application. Users can customize their simulations based on the MAD-X code and create control-room models. Customizable simulation elements include kickers, quadrupole currents, and monitors. 
-
+"Controls" is Sirepo's control-room simulation application. Users can customize their simulations based on the MAD-X code and create control-room models. Users can adjust kickers, quadrupoles, and other magnets and observe beam behavior at diagnostic locations along the beamline. 
 
 
 
