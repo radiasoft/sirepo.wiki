@@ -1,4 +1,4 @@
-"Activait" is Sirepo's Machine Learning application. Users can upload their own datasets, set their parameters, and run their simulations. All aspects are customizable, from partitioning to training the simulations. Application modes include Regression, Data Analysis, and Classification. Classifier options include Autoencoders, K Nearest Neighbors, Decision Tree, Linear SVC, and Logistic Regression. Activait is suitable for any ML simulations and can be adapted to datasets of any size. 
+"Activait" is Sirepo's Machine Learning application. Users can upload their own datasets, set their parameters, and run their simulations. All aspects are customizable, from partitioning to training the simulations. Application modes include Regression, Data Analysis, and Classification. Classifier options include K Nearest Neighbors, Decision Tree, Linear SVC, and Logistic Regression. Activait is suitable for any ML simulations and can be adapted to datasets of any size. 
 
 
 
