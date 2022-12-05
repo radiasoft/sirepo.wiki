@@ -24,7 +24,9 @@ As of this writing, all calls to templates are originated from these modules:
 
 - [job_cmd](https://github.com/radiasoft/sirepo/blob/master/sirepo/pkcli/job_cmd.py)
   calls APIs:
-  - analysis_job_*
+  - analysis_job_* via
+    [template_common.analysis_job_dispatch](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/template/template_common.py#L271)
+    via [_do_analysis_job](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L155)
   - background_percent_complete via
     [_do_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L67)
     and [_do_sbatch_status](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L266)
@@ -35,8 +37,16 @@ As of this writing, all calls to templates are originated from these modules:
     via [simulation_db.prepare_simulation](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/simulation_db.py#L428)
     via [_do_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L121)
   - remove_last_frame via [_do_cancel](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L115)
-  - stateful_compute_*
-  - stateless_compute_*
+  -
+  - sim_frame_* or sim_frame via
+    [template_common.sim_frame_dispatch](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/template/template_common.py#L652)
+    via [_do_get_simulation_frame](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L246)
+  - stateful_compute_* via
+    [template_common.stateful_compute_dispatch](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/template/template_common.py#L674)
+    via [_do_stateful_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L290)
+  - stateless_compute_* via
+    [template_common.stateless_compute_dispatch](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/template/template_common.py#L685)
+    via [_do_stateless_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L294)
 - [server](https://github.com/radiasoft/sirepo/blob/master/sirepo/server.py)
   calls APIs:
   - fixup_old_data
