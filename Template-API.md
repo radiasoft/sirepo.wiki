@@ -15,48 +15,52 @@ specific set of modules. Most APIs run inside the Job Agent process
 but some APIs run directly in the server. (We are trying to eliminate
 that.)
 
+### API Definitions
+
+
+### API Calls
+
 As of this writing, all calls to templates are originated from these modules:
 
 - [job_cmd](https://github.com/radiasoft/sirepo/blob/master/sirepo/pkcli/job_cmd.py)
   calls APIs:
+  - analysis_job_*
   - background_percent_complete via
     [_do_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L67)
     and [_do_sbatch_status](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L266)
-  - remove_last_frame via [_do_cancel](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L115)
   - get_data_file via [_do_download_data_file](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L159)
-  - prepare_sequential_output_file via [_do_sequential_result](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L281)
   - post_execution_processing via [_on_do_compute_exit](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L305)
-  - prepare_simulation via
-    [_do_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L121)
+  - prepare_sequential_output_file via [_do_sequential_result](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L281)
+  - prepare_simulation
     via [simulation_db.prepare_simulation](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/simulation_db.py#L428)
+    via [_do_compute](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L121)
+  - remove_last_frame via [_do_cancel](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/pkcli/job_cmd.py#L115)
+  - stateful_compute_*
+  - stateless_compute_*
 - [server](https://github.com/radiasoft/sirepo/blob/master/sirepo/server.py)
-- [sim_data](https://github.com/radiasoft/sirepo/blob/master/sirepo/sim_data/__init__.py)
-  - fixup_old_data: ad hoc calls (elegant, srw)
-- [simulation_db](https://github.com/radiasoft/sirepo/blob/master/sirepo/simulation_db.py)
-  - prepare_simulation: write_parameters
-  - save_simulation_json: prepare_for_save (srw)
-- unique case:
-[sirepo.template.srw.import_file](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/template/srw.py#L530)
+  calls APIs:
+  - fixup_old_data
+    via [sim_data](https://github.com/radiasoft/sirepo/blob/master/sirepo/sim_data/__init__.py)
+    via
+    [simulation_db.save_simulation_json](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/simulation_db.py#L533),
+    [simulation_db.validate_serial](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/simulation_db.py#L793),
+    and
+    [simulation_db.read_simulation_json](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/simulation_db.py#L492)
+    via many API calls in server
+  - import_file via [api_importFile](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L297)
+  - new_simulation via [api_newSimulation](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L422)
+6a7c9027cb23c26ced5c3/sirepo/server.py#L651)
+  - prepare_for_client via
+    [api_copyNonSessionSimulation](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L63),
+    [api_copySimulation](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L97),
+    [api_importFile](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L297),
+    [api_newSimulation](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L422),
+    [api_saveSimulationData](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L494), and
+    [api_simulationData](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L507)
+  - prepare_for_save (srw only) via same calls as fixup_old_data
+  - python_source_for_model via [api_pythonSource](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L447)
+  - validate_file via [api_uploadFile](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/server.py#L651)
+- SRW unique case:
+  - [sirepo.template.srw.import_file](https://github.com/radiasoft/sirepo/blob/fff84e63327ff0c88036a7c9027cb23c26ced5c3/sirepo/template/srw.py#L530)
 creates a computeJob to import python. This was to isolate code before
 the introduction of statefullCompute.
-
-### Run
-
-runSimulation
-
-runStatus
-
-write_parameters
-
-downloadData get_data_file
-
-### Results
-
-
-Business Logic
-
-New Sim
-
-Import Input File
-
-Sim DB API
