@@ -19,9 +19,9 @@ The template APIs operate in a few general categories:
 
 - simulation - generating scripts/inputs to run the code in a
   run_dir. A run_dir is bound to a computeJob, which persists state across calls.
-- compute - running the code outside the contexd of a computeJob, but sometimes with a
+- compute - running the code outside the context of a computeJob, but sometimes with a
   tmp_dir and parsing the result.
-- export - exporting an zip archive of all the files needed for a simulation
+- export - exporting files for a simulation. Either individual files or a zip of everything needed for the simulation.
 - import - upload and parse file native format and Sirepo archive files to create new simulations
 - output - parsing the output from a computeJob for reports and graphs
 
