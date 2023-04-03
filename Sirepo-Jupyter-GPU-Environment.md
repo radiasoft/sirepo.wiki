@@ -11,7 +11,7 @@ As GPU-Jupyter is a shared server, you will see a folder with your name under `/
 ## Join the Slack
 Before using GPU-Jupyter, search for #gpu_jupyter and join the channel. Notice that the discussion topic lists the four available GPU's and their availability: `(0) empty (1) empty (2) empty (3) empty`
 
-Since this server is used across the company we reserve GPU's for use to avoid conflicting processes. Before running any applications or notebooks on the server please check for an available GPU and reserve it by changing the topic name.
+Since this server is used across the company we reserve GPU's for use to avoid conflicting processes. Before running any applications or notebooks on the server please check for an available GPU and reserve it by replacing 'none' with your name in the topic.
 
 If none are available feel free to message the channel to ask about availability. People usually know when they will be done with a GPU and occasionally forget to update availability after concluding use.
 
@@ -20,8 +20,6 @@ If none are available feel free to message the channel to ask about availability
 With a GPU reserved, the next step is to configure it as your visible GPU. To do so, set the CUDA_VISIBLE_DEVICES variable to the desired device ID.
 
 Device ID's are labelled 0-3, the full list can be seen using the `nvidia-smi` command.
-
-There are two main ways of setting visible devices:
 
 ### Set variable in script
 
