@@ -353,7 +353,6 @@ $ pip install -e .
 $ cd ../
 $ git clone https://github.com/radiasoft/sirepo.git
 $ pip install -e .
-$ ssh <username>@cori.nersc.gov
 ```
 Pull the shifter image `shifterimg pull docker:radiasoft/sirepo:dev`
 
