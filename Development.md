@@ -321,7 +321,7 @@ socat -d TCP-LISTEN:8001,fork,reuseaddr TCP:v.radia.run:8001
 The supervisor is started with:
 
 ```sh
-bash etc/run-supervisor.sh nersc 1.2.3.4 <nersc_user>
+bash etc/run-supervisor.sh nersc 1.2.3.4:8001 <nersc_user>
 ```
 
 To be able to reach Sirepo running on the remote server from the browser on your computer you'll want to setup
