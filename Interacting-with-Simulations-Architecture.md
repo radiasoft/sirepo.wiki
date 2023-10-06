@@ -21,7 +21,7 @@ Purely functional/stateless (no interaction with the db) but requires access to
 the code.
 
 # (B) stateful compute
-Read the sim dir (contains sirepo-data.json) or lib directory but not runDir.
+Read the lib directory but not connected to simulation
 
 # (C) analysis job
 Read/write from existing runDir and/or runDir(s) of other simulations.
