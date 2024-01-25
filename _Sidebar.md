@@ -20,7 +20,6 @@
 * [[Radia]]
 * [[Shadow]]
 * [[Synchrotron Radiation Workshop (SRW)]]
-* [[Synergia]]
 * [[Warp PBA]]
 * [[Warp VND]]
 * [[Zgoubi]]
