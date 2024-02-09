@@ -14,3 +14,30 @@ We no longer support py2 so if you see `from __future__` you can remove them.
 
 ## Strings
 We support ES6 so use template strings when you see fit. In the case of multiline strings they are preferred over our older syntax of `['foo', 'bar'].join('').
+
+## Arrow Functions
+We use arrow function notation when functions are assigned to a variable or used as anonymous arguments:
+```
+const f = (a, b) => {...};
+
+fWithFunctionArg(() => {...});
+```
+If a function does nothing but return an expression, we prefer the simpler
+```
+const f = (a) => 2 * a;
+```
+except when the expression is complex or is an object literal
+```
+const f = (a, b, c) => {
+    return [
+        (-b + Math.sqrt(b**2 - 4 * a * c)) / (2 * a),
+        (-b - Math.sqrt(b**2 - 4 * a * c)) / (2 * a),
+    ],
+}
+
+const g = () => {
+    return {x: 'X'};
+}
+```
+Note that although parentheses are optional for single-argument functions, we use them to ensure consistency and to simplify searches for functions; `const f = (a) => 2 * a;`, not `const f = a => 2 * a;`
+
