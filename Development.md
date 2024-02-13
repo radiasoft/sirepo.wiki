@@ -38,7 +38,7 @@ Once Vagrant is installed, run the [vagrant-sirepo-dev installer](https://github
 ```sh
 mkdir v
 cd v
-curl https://radia.run | vagrant_dev_no_nfs_src=1 bash -s vagrant-sirepo-dev
+curl https://radia.run | vagrant_dev_no_nfs_src=1 vagrant_dev_no_mounts=1 bash -s vagrant-sirepo-dev
 vagrant ssh
 ```
 
