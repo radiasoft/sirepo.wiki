@@ -13,21 +13,34 @@ We no longer support py2 so if you see `from __future__` you can remove them.
 # JavaScript
 
 ## Strings
-We support ES6 so use template strings when you see fit. In the case of multiline strings they are preferred over our older syntax of `['foo', 'bar'].join('').
+We support ES6 so use template strings when you see fit. In the case of multiline strings they are preferred over our older "join" syntax. Thus
+```javascript
+const s = `
+    foo
+    bar
+`;
+```
+not
+```javascript
+const s = [
+    'foo',
+    'bar',
+].join('');
+```
 
 ## Arrow Functions
 We use arrow function notation when functions are assigned to a variable or used as anonymous arguments:
-```
+```javascript
 const f = (a, b) => {...};
 
 fWithFunctionArg(() => {...});
 ```
 If a function does nothing but return an expression, we prefer the simpler
-```
+```javascript
 const f = (a) => 2 * a;
 ```
 except when the expression is complex or is an object literal
-```
+```javascript
 const f = (a, b, c) => {
     return [
         (-b + Math.sqrt(b**2 - 4 * a * c)) / (2 * a),
