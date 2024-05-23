@@ -163,7 +163,7 @@ sirepo development environment. To run sirepo locally, run:
 $ cd ~/src/radiasoft/sirepo
 $ sirepo service http
 ```
-For different modes of simple server execution, see etc/run.sh.
+For different modes of simple server execution, see [etc/run.sh](https://github.com/radiasoft/sirepo/blob/master/etc/run.sh).
 ## uWSGI and NGINX
 
 In production we use uWSGI and NGINX. To run the server using
