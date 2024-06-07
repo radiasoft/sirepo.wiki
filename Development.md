@@ -87,7 +87,7 @@ Once you have installed VirtualBox and Vagrant, create a directory, and use this
 ```ruby
 # -*-ruby-*-
 Vagrant.configure("2") do |config|
-    config.vm.box = "fedora/32-cloud-base"
+    config.vm.box = "generic/fedora36"
     config.vm.hostname = "v.radia.run"
     config.vm.network "private_network", ip: "10.10.10.10"
     config.vm.provider "virtualbox" do |v|
