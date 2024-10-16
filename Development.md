@@ -22,7 +22,7 @@ Once installed, [run the server](#simple-server-runner-execution).
 ## Server-side Technologies
 
 * [python](https://www.python.org/) programming language
-* [Flask](http://flask.pocoo.org/) lightweight web server framework
+* [Tornado](https://www.tornadoweb.org/en/stable/) async web server framework
 * [OpenMPI](https://www.open-mpi.org/) parallel computing
 
 ## Client-side Technologies
@@ -164,18 +164,7 @@ $ cd ~/src/radiasoft/sirepo
 $ sirepo service http
 ```
 For different modes of simple server execution, see [etc/run.sh](https://github.com/radiasoft/sirepo/blob/master/etc/run.sh).
-## uWSGI and NGINX
 
-In production we use uWSGI and NGINX. To run the server using
-this configuration in development
-```sh
-$ cd ~/src/radiasoft/sirepo
-$ sirepo service uwsgi
-# In a different terminal window
-$ sirepo service nginx-proxy
-# In another terminal window
-$ bash etc/run-supervisor.sh local
-```
 Navigate to v.radia.run:8080 (note: 8080 not the normal 8000)
 to access Sirepo.
 
@@ -198,8 +187,8 @@ drivers for multi-node execution environments.
 
 Job execution is handled by four process components:
 
-1. Flask server
-   [`sirepo service http`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/service.py)
+1. Tornado api server
+   [`sirepo service server`](https://github.com/radiasoft/sirepo/tree/master/sirepo/pkcli/service.py)
    which receives messages from the GUI
 
 2. Tornado supervisor
@@ -222,16 +211,10 @@ We can configure three of these environments for development automatically.
 
 ## Local Jobs
 
-The Flask server can be started manually for the local job driver by running:
+The tornado api server and job supervisor can be started with this command
 
 ```sh
-bash etc/run-server.sh local
-```
-
-The Tornado job supervisor separately for the local job driver by running:
-
-```sh
-bash etc/run-supervisor.sh local
+sirepo service http
 ```
 
 This is sufficient for a single node execution in development or in private network environment.
@@ -423,115 +406,26 @@ local host.
 This assumes you will be viewing notebooks in a web browser on your host machine.
 You may need to install jupyter lab yourself.  To do so, log in to the VM and enter:
 
-```
-pip install jupyterlab
-```
-
-You may see a warning similar to the following:
 
 ```
-ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
-ipywidgets 7.6.3 requires jupyterlab-widgets>=1.0.0; python_version >= "3.6", which is not installed.
+cd ~/src/radiasoft/sirepo
+bash etc/run.sh jupyterhub
 ```
 
-in which case enter:
+You can visit `http://<hostname>:8080/jupyter` to get to the jupyter UI. 
 
-```
-pip install jupyterlab-widgets
-```
+Jupyter is a "moderated" sim type. In development you are the user and moderator.
 
+At the login prompt enter `vagrant@localhost.localdomain`. Mail is delivered in `~/mail` in the VM.
 
-To run, enter
+Follow the links in the mail messages to moderate your user and give permission to access the Jupyter UI
 
-```
-jupyter lab --ip=0.0.0.0
-```
-
-You will see output like
-
-```
-[I 01:02:03.713 LabApp] JupyterLab extension loaded from /home/vagrant/.pyenv/versions/3.7.2/envs/py3/lib/python3.7/site-packages/jupyterlab
-[I 01:02:03.714 LabApp] JupyterLab application directory is /home/vagrant/.pyenv/versions/3.7.2/envs/py3/share/jupyter/lab
-[I 01:02:03.718 LabApp] Serving notebooks from local directory: /home/vagrant
-[I 01:02:03.718 LabApp] Jupyter Notebook 6.1.4 is running at:
-[I 01:02:03.719 LabApp] http://v4.radia.run:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
-[I 01:02:03.719 LabApp]  or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
-[I 01:02:03.720 LabApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
-[W 01:02:03.725 LabApp] No web browser found: could not locate runnable browser.
-[C 01:02:03.725 LabApp]
-
-    To access the notebook, open this file in a browser:
-        file:///home/vagrant/.local/share/jupyter/runtime/nbserver-14317-open.html
-    Or copy and paste one of these URLs:
-        http://v4.radia.run:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
-     or http://127.0.0.1:8888/?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a
-```
-
-Note that the URLs in the output above assume a browser running _on the VM_.  In particular ```file:///...``` and ```http://127.0.0.1:8888``` reference the guest (VM) and not the host (desktop) on which it is running.
-
-Following this example, navigate to ```http://v4.radia.run:8888/lab?token=7d606441da444e01736bdf1550991a4f39a7291f3632615a``` (or ```http://10.10.10.40:8888...``` if necessary  - see [Simple Server Execution](#simple-server-runner-execution) for more on networking) on your desktop browser. You can also go to ```http://v4.radia.run:8888/lab``` and enter the token when prompted.  This may be preferable if you want to bookmark the server page, as the token gets regenerated.  The browser will display the jupyter interface and you can begin running notebooks.
-
-
-_Note: the jupyter interface will not allow you to open directories above the one in which you started the server.  Run it from ```~``` or a directory containing the notebooks you wish to run_.
-
-To stop the server, type ctrl-C twice (or once, then ```y``` to confirm)
-
-### Troubleshooting
-
-During the course of development you may find that jupyterlab fails to build, especially if you change versions frequently to test.  One possible error for example would be
-
-```
-[webpack-cli] Error: Cannot find module '<my-module>/package.json'
-```
-
-even when that file appears to exist.  If that is the case, try
-
-```
- jupyter labextension list
-```
-
-which will list the installed lab extensions like so:
-
-```
-JupyterLab v<version>
-Known labextensions:
-   app dir: /home/vagrant/.pyenv/versions/<python_version>/envs/py3/share/jupyter/lab
-        <my-module> vx.x.x enabled OK*
-
-   local extensions:
-        <my-module>: <path_to_module>/<my-module>/js
-```
-
-If you also see
-
-```
-Uninstalled core extensions:
-    my-module
-```
-
-then jupyterlab is trying to incorporate a non-existent module into its build. Do
-
-```
-rm /home/vagrant/.pyenv/versions/<python version>/envs/py3/share/jupyter/lab/settings/build_config.json
-jupyter lab build
-```
-
-and the build should complete successfully.
 
 ## Developing Jupyterlab
 * We have a dedicated repo for developing jupyterlab extensions
 * See [rsjupyterlab repo](https://github.com/radiasoft/rsjupyterlab) for more
 
 ## Developing Jupyterhub
-
-### Running jupyterhub development server
-* You can do so with the bash script in sirepo/etc
-```
-bash etc/run.sh jupyterhub
-```
-and navigate to ``` v.radia.run:8080/jupyter```
-* You may be prompted for an email address. Use ```vagrant@x.x``` and then check your terminal for something along these lines ```http://v.radia.run:8000/auth-email-authorize/asdf932rijagoijw3```
-* Paste that URL into your browser it should take you to jupyterhub
 
 ### Updating Jupyterhub UI
 
