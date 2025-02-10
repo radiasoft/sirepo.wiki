@@ -283,8 +283,8 @@ bash etc/run-supervisor.sh sbatch v8.radia.run
 ## NERSC Jobs
 
 In order to run on cori.nersc.gov, you need to a socket open so that
-Cori can reach the server. This can be accomplished through a reverse proxy or `socat` running on a server with a public
-IP address.
+Perlmutter can reach the server. This can be accomplished through a
+reverse proxy or `socat` running on a server with a public IP address.
 
 You start the server basically the same way.
 
@@ -317,29 +317,80 @@ Host foo
 
 Then go to 127.0.0.1:8000 in your browser and traffic will be forwarded.
 
-The `<nersc_user>` must be a user that has a sirepo
-development environment setup on cori.nersc.gov.
+### Setup your NERSC development environment
 
-To setup the development environment on NERSC you'll need to do a few things.
+The Job Agent runs natively on NERSC so that it can submit to
+sbatch. The sbatch jobs themselves run inside Shifter so there's a bit
+of setup you have to do and keep in sync.
 
-SSH into nersc `ssh <username>@cori.nersc.gov`
+#### Login to Perlmutter
 
-Install a python environment `curl radia.run | bash -s nersc-pyenv`
+To setup the development environment on NERSC you'll first need to
+login to Perlmutter as you normally do, e.g.
 
-Install sirepo and pykern:
 ```sh
-$ mkdir -p ~/src/radiasoft/
-$ cd $_
-$ git clone https://github.com/radiasoft/pykern.git
-$ cd pykern
-$ pip install -e .
-$ cd ../
-$ git clone https://github.com/radiasoft/sirepo.git
-$ pip install -e .
+ssh <your-nersc-user>@perlmutter.nersc.gov
 ```
-Pull the shifter image `shifterimg pull docker:radiasoft/sirepo:dev`
 
-## Codeless Server Execution
+#### Install Pyenv
+
+You must install Pyenv to manage the Python installation. We have a
+convenient curl installer to do this:
+
+```sh
+curl https://radia.run | nersc_pyenv_root=~/.pyenv bash -s nersc-pyenv`.
+```
+
+This will output instructions to modify your `~/.bashrc`. Follow these
+instructions and then:
+
+```sh
+source ~/.bashrc.
+```
+
+Or, you can logout and login again.
+
+If all this succeeds, you should be able to execute
+
+```sh
+pyenv version-name
+py3
+```
+
+#### Install Pykern and Sirepo
+
+Install Sirepo and Pykern as editable pip installs:
+
+```sh
+# This location is required (see below)
+mkdir -p ~/src/radiasoft/
+cd ~/src/radiasoft/
+git clone https://github.com/radiasoft/pykern.git
+cd pykern
+pip install -e .
+cd ..
+# You can use your own fork if you like
+git clone https://github.com/radiasoft/sirepo.git
+cd sirepo
+pip install -e .
+```
+
+#### Setup Shifter
+
+The sbatch jobs run inside Shifter so you need to pull the image:
+
+```sh
+shifterimg pull docker:radiasoft/sirepo:dev
+```
+
+When the Job Agent runs, it will start Shifter, but the source code
+used for Sirepo and Pykern will come from `~/src/radiasoft` (if
+installed correctly above). This allows you to test changes outside
+the source of Sirepo. This is an imperfect mechanism as libraries will
+come from inside the container. However, the development Sirepo Docker
+image is updated weekly so it should be up to date enough.
+
+## "Codeless" Server Execution
 
 You can run Sirepo without any of the scientific codes:
 
@@ -412,7 +463,7 @@ cd ~/src/radiasoft/sirepo
 bash etc/run.sh jupyterhub
 ```
 
-You can visit `http://<hostname>:8080/jupyter` to get to the jupyter UI. 
+You can visit `http://<hostname>:8080/jupyter` to get to the jupyter UI.
 
 Jupyter is a "moderated" sim type. In development you are the user and moderator.
 
