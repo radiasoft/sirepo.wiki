@@ -569,14 +569,22 @@ You'll need to [register for Stripe](https://dashboard.stripe.com/register).
 In stripe you'll need to create two products 'Sirepo Basic' and 'Sirepo Premium'. You'll need
 to copy the price id's for these two products.
 
+Install the [Stripe CLI](https://docs.stripe.com/stripe-cli).
+
+Start the Stripe CLI:
+```
+stripe listen --forward-to localhost:8000/stripe-webhook
+```
+
+It will print out a message like `Your webhook signing secret is whsec_...`
+
 In your environment set:
 ```
+export SIREPO_PAYMENTS_STRIPE_WEBHOOK_SECRET=<secret_output_by_stripe_cli>
 export SIREPO_PAYMENTS_STRIPE_SECRET_KEY=<stripe_secret_api_key>
-export SIREPO_PAYMENTS_STRIPE_BASIC_PLAN_PRICE_ID=<price_id_from_above>
-export SIREPO_PAYMENTS_STRIPE_PREMIUM_PLAN_PRICE_ID=<price_id_from_above>
+export SIREPO_PAYMENTS_STRIPE_PLAN_BASIC_PRICE_ID=<price_id_from_above>
+export SIREPO_PAYMENTS_STRIPE_PLAN_PREMIUM_PRICE_ID=<price_id_from_above>
 export SIREPO_PAYMENTS_STRIPE_PUBLISHABLE_KEY=<stripe_publishable_key>
 ```
 
 You can then run `bash etc/run.sh payments` to start Sirepo with Stripe enabled. 
-
-You may want to use the Stripe CLI to interact with Sirepo during development (e.g., to trigger webhooks). You can read about how to install and use the CLI [in the Stripe docs](https://docs.stripe.com/stripe-cli).
