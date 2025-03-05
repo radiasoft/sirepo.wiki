@@ -588,3 +588,5 @@ export SIREPO_PAYMENTS_STRIPE_PUBLISHABLE_KEY=<stripe_publishable_key>
 ```
 
 You can then run `bash etc/run.sh payments` to start Sirepo with Stripe enabled. 
+
+You can use [fake credit card details provided by Stripe](https://docs.stripe.com/testing#testing-interactively).
